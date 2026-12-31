@@ -91,6 +91,7 @@
             transition: 0.3s ease-in-out;
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body class="text-gray-800 min-h-[100dvh] flex flex-col">
@@ -971,39 +972,217 @@
         // ===== POLYFILL HYBRID BETA: google.script.run -> fetch() ke Apps Script /exec =====
         const API_URL = 'https://script.google.com/macros/s/AKfycbw-4yYnFFU_w2CROQotTfdAbSYe7CwmJ4ciK6S8CQvlBpyHdb29nHf5n6qBWBiJLX1twA/exec';
 
-        function apiCall(action, payload = {}) {
-  if (action === 'catatAbsen') {
-    return (async () => {
-      await fetch(API_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, payload })
-      });
-      return { status: 'ok', message: 'Absen dikirim (no-cors)' };
-    })();
-  }
+        const SUPABASE_URL = 'https://oonmlamfkyznfyjzlpqe.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_B01j7akFBnlwrNtMkl4xSA_M-ZQDhGH';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-  return new Promise((resolve, reject) => {
-    const cbName = '__mahesaCb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
-    const script = document.createElement('script');
-    const cleanup = () => {
-      delete window[cbName];
-      if (script.parentNode) script.parentNode.removeChild(script);
-    };
-    window[cbName] = (data) => {
-      cleanup();
-      resolve(data);
-    };
-    script.onerror = () => {
-      cleanup();
-      reject(new Error('Gagal memuat API JSONP'));
-    };
-    const encodedPayload = encodeURIComponent(JSON.stringify(payload || {}));
-    script.src = `${API_URL}?action=${encodeURIComponent(action)}&payload=${encodedPayload}&callback=${cbName}`;
-    document.body.appendChild(script);
-  });
+function dataUrlToBlob(dataUrl) {
+  const [meta, base64] = String(dataUrl).split(',');
+  const mime = (meta.match(/:(.*?);/) || [])[1] || 'image/jpeg';
+  const bin = atob(base64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
 }
+
+function getNowWita() {
+  const formatted = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Makassar',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit'
+  }).format(new Date());
+  const [tanggal, waktu] = formatted.split(' ');
+  return { tanggal, waktu };
+}
+
+async function getActiveProfile() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return null;
+  const { data } = await sb.from('profiles').select('*').eq('id', user.id).single();
+  return data || null;
+}
+
+async function apiCall(action, payload = {}) {
+  try {
+    if (action === 'login' || action === 'prosesLogin') {
+      const rawUser = String(payload.username || '').trim().toLowerCase();
+      const email = rawUser.includes('@') ? rawUser : `${rawUser}@mahesa.local`;
+      const { data: authData, error: authErr } = await sb.auth.signInWithPassword({
+        email,
+        password: payload.password
+      });
+      if (authErr) return { status: 'error', message: 'Username atau password salah.' };
+
+      const { data: profile, error: profErr } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('id', authData.user.id)
+        .single();
+      if (profErr || !profile) return { status: 'error', message: 'Profil belum ada di tabel profiles.' };
+      if (profile.status_akun !== 'AKTIF') return { status: 'error', message: 'Akun nonaktif.' };
+
+      return { status: 'success', user: profile, profile };
+    }
+
+    if (action === 'logout') {
+      await sb.auth.signOut();
+      return { status: 'success' };
+    }
+
+    if (action === 'getAppConfig') {
+      const { data: geofence } = await sb.from('geofence_config').select('*').eq('id', 1).maybeSingle();
+      return { status: 'success', geofence };
+    }
+
+    if (action === 'saveGeofenceConfig') {
+      const { data, error } = await sb.from('geofence_config').upsert({
+        id: 1,
+        lat: Number(payload.lat),
+        lng: Number(payload.lng),
+        radius_meters: Number(payload.radius_meters ?? payload.radius ?? 100),
+        updated_at: new Date().toISOString()
+      }).select().single();
+      if (error) throw error;
+      return { status: 'success', data };
+    }
+
+    if (action === 'getDashboardData') {
+      const profile = await getActiveProfile();
+      if (!profile) return { status: 'error', message: 'Sesi habis, silakan login ulang.' };
+
+      const { data: logs } = await sb
+        .from('attendance_logs')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(50);
+      const { data: shifts } = await sb.from('shift_schedules').select('*').order('id');
+      const { data: geofence } = await sb.from('geofence_config').select('*').eq('id', 1).maybeSingle();
+
+      return { status: 'success', profile, logs: logs || [], shifts: shifts || [], geofence };
+    }
+
+    if (action === 'catatAbsen') {
+      const profile = await getActiveProfile();
+      if (!profile) return { status: 'error', message: 'Sesi habis, silakan login ulang.' };
+
+      const { tanggal, waktu } = getNowWita();
+      let fotoPath = null;
+      let fotoUrl = null;
+
+      if (payload.base64Data) {
+        const blob = dataUrlToBlob(payload.base64Data);
+        fotoPath = `${profile.username}/${tanggal}_${Date.now()}.jpg`;
+        const { error: upErr } = await sb.storage
+          .from('absensi-selfie')
+          .upload(fotoPath, blob, { contentType: 'image/jpeg', upsert: false });
+        if (upErr) throw upErr;
+
+        const { data: pub } = sb.storage.from('absensi-selfie').getPublicUrl(fotoPath);
+        fotoUrl = pub.publicUrl;
+      }
+
+      const { data, error } = await sb.from('attendance_logs').insert({
+        user_id: profile.id,
+        username: profile.username,
+        nama: profile.nama,
+        tipe: payload.tipe || 'CLOCK_IN',
+        tanggal_wita: tanggal,
+        waktu_wita: waktu,
+        lat: payload.lat ?? null,
+        lng: payload.lng ?? null,
+        jarak_meter: payload.jarakMeter ?? null,
+        in_radius: Boolean(payload.inRadius),
+        alasan_luar_radius: payload.alasan || null,
+        shift_label: payload.shiftOverride || payload.shiftLabel || null,
+        foto_path: fotoPath,
+        foto_url: fotoUrl
+      }).select().single();
+      if (error) throw error;
+
+      return { status: 'success', message: 'Absen dan foto selfie tersimpan.', data };
+    }
+
+    if (action === 'ajukanIzin') {
+      const profile = await getActiveProfile();
+      if (!profile) return { status: 'error', message: 'Sesi habis.' };
+      const { data, error } = await sb.from('leave_requests').insert({
+        user_id: profile.id,
+        tanggal_mulai: payload.mulai || payload.tanggalMulai,
+        tanggal_selesai: payload.selesai || payload.tanggalSelesai,
+        alasan: payload.alasan
+      }).select().single();
+      if (error) throw error;
+      return { status: 'success', data };
+    }
+
+    if (action === 'ajukanTukarShift') {
+      const profile = await getActiveProfile();
+      if (!profile) return { status: 'error', message: 'Sesi habis.' };
+      const { data: target } = await sb.from('profiles').select('id').eq('username', payload.targetUsername).single();
+      if (!target) return { status: 'error', message: 'Karyawan tujuan tukar shift tidak ditemukan.' };
+      const { data, error } = await sb.from('shift_swaps').insert({
+        requester_id: profile.id,
+        target_id: target.id,
+        tanggal_shift: payload.tanggalShift,
+        tanggal_pasangan: payload.tanggalPasangan || null,
+        alasan: payload.alasan || null
+      }).select().single();
+      if (error) throw error;
+      return { status: 'success', data };
+    }
+
+    if (action === 'getRekapFotoRadiusAdmin' || action === 'getRingkasanHarianAdmin') {
+      const { data, error } = await sb
+        .from('attendance_logs')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      return { status: 'success', rows: data || [], data: data || [] };
+    }
+
+    if (action === 'getKaryawanList') {
+      const { data, error } = await sb.from('profiles').select('*').order('nama');
+      if (error) throw error;
+      return { status: 'success', rows: data || [], data: data || [] };
+    }
+
+    if (action === 'getDaftarJadwalShift') {
+      const { data, error } = await sb.from('shift_schedules').select('*').order('id');
+      if (error) throw error;
+      return { status: 'success', rows: data || [], data: data || [] };
+    }
+
+    if (action === 'getDaftarGaji' || action === 'getSlipGajiData') {
+      const { data, error } = await sb.from('payroll_records').select('*').order('bulan_val', { ascending: false });
+      if (error) throw error;
+      return { status: 'success', rows: data || [], data: data || [] };
+    }
+
+    if (action === 'updateGajiKaryawan') {
+      const { data: prof } = await sb.from('profiles').select('id').eq('username', payload.username).single();
+      if (!prof) return { status: 'error', message: 'Profil tidak ditemukan.' };
+      const bulanVal = payload.bulanVal || getNowWita().tanggal.slice(0, 7);
+      const { data, error } = await sb.from('payroll_records').upsert({
+        user_id: prof.id,
+        bulan_val: bulanVal,
+        gapok: Number(payload.gapok || 0),
+        bonus: Number(payload.bonus || 0),
+        potongan: Number(payload.potongan || 0),
+        status_bayar: payload.statusBayar || 'BELUM',
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'user_id,bulan_val' }).select().single();
+      if (error) throw error;
+      return { status: 'success', data };
+    }
+
+    return { status: 'error', message: `Action belum dimigrasi ke Supabase: ${action}` };
+  } catch (err) {
+    console.error('Supabase apiCall error:', err);
+    return { status: 'error', message: err.message || String(err) };
+  }
+}
+
         const PARAM_MAP = {
             getAppConfig: () => ({}),
             saveGeofenceConfig: (payload) => payload,
