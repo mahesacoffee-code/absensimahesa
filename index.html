@@ -972,6 +972,18 @@
         const API_URL = 'https://script.google.com/macros/s/AKfycbw-4yYnFFU_w2CROQotTfdAbSYe7CwmJ4ciK6S8CQvlBpyHdb29nHf5n6qBWBiJLX1twA/exec';
 
         function apiCall(action, payload = {}) {
+  if (action === 'catatAbsen') {
+    return (async () => {
+      await fetch(API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, payload })
+      });
+      return { status: 'ok', message: 'Absen dikirim (no-cors)' };
+    })();
+  }
+
   return new Promise((resolve, reject) => {
     const cbName = '__mahesaCb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
     const script = document.createElement('script');
