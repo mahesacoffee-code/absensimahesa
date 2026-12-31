@@ -99,7 +99,7 @@
     <input type="file" id="cameraInput" accept="image/*" capture="user" class="hide"
         onchange="handleCameraChange(event)">
 
-    <!-- ================= LOGIN & REGISTER ================= -->
+    <!-- ================= LOGIN ================= -->
     <div id="loginScreen" class="flex-1 w-full flex items-center justify-center p-4 sm:p-6 md:p-10 bg-gradient-to-br from-red-50 via-gray-50 to-amber-50/40">
         <div class="w-full max-w-md md:max-w-lg p-6 sm:p-8 md:p-10 glass-card rounded-3xl">
             <div class="text-center mb-7">
@@ -135,45 +135,6 @@
                     class="w-full bg-red-800 hover:bg-red-900 active:scale-[0.99] text-white font-semibold py-3.5 rounded-xl transition-all shadow-md flex justify-center items-center text-base">
                     <span>Masuk Sekarang</span>
                 </button>
-                <div class="text-center pt-2">
-                    <p class="text-sm text-gray-600">Belum punya akun? <a href="#" onclick="toggleAuthMode('register')"
-                            class="text-red-800 font-semibold hover:underline">Daftar di sini</a></p>
-                </div>
-            </form>
-
-            <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4 hide">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1.5">Username Baru</label>
-                    <input type="text" id="regUsername" required
-                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-800 outline-none text-base"
-                        placeholder="masukan username / ID Karyawan">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1.5">Nama Lengkap</label>
-                    <input type="text" id="regNama" required
-                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-800 outline-none text-base"
-                        placeholder="Nama Lengkap">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
-                    <div class="relative">
-                        <input type="password" id="regPassword" required
-                            class="w-full px-4 py-3 pr-12 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-800 outline-none text-base"
-                            placeholder="********">
-                        <button type="button" onclick="togglePasswordVisibility('regPassword', 'iconEyeReg')"
-                            class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-gray-500 hover:text-red-800">
-                            <i id="iconEyeReg" data-lucide="eye" class="w-5 h-5"></i>
-                        </button>
-                    </div>
-                </div>
-                <button type="submit" id="btnRegister"
-                    class="w-full bg-red-800 hover:bg-red-900 text-white font-semibold py-3.5 rounded-xl transition-colors shadow-md flex justify-center items-center text-base">
-                    <span>Daftar Sekarang</span>
-                </button>
-                <div class="text-center pt-2">
-                    <p class="text-sm text-gray-600">Sudah punya akun? <a href="#" onclick="toggleAuthMode('login')"
-                            class="text-red-800 font-semibold hover:underline">Login di sini</a></p>
-                </div>
             </form>
         </div>
     </div>
@@ -203,7 +164,7 @@
                 <button onclick="switchTab('Home')" id="btnSideHome"
                     class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors nav-active-desktop">
                     <i data-lucide="home" class="w-5 h-5"></i>
-                    <span>Beranda & Absen</span>
+                    <span>Home</span>
                 </button>
                 <button onclick="switchTab('Tukar')" id="btnSideTukar"
                     class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-100 hover:bg-red-900 transition-colors">
@@ -213,12 +174,12 @@
                 <button onclick="switchTab('Izin')" id="btnSideIzin"
                     class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-100 hover:bg-red-900 transition-colors">
                     <i data-lucide="calendar-check" class="w-5 h-5"></i>
-                    <span>Pengajuan Izin</span>
+                    <span>Izin</span>
                 </button>
                 <button onclick="switchTab('Slip')" id="btnSideSlip"
                     class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-100 hover:bg-red-900 transition-colors">
                     <i data-lucide="wallet" class="w-5 h-5"></i>
-                    <span>Slip Gaji</span>
+                    <span>Gaji</span>
                 </button>
                 <button onclick="switchTab('Akun')" id="btnSideAkun"
                     class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-100 hover:bg-red-900 transition-colors">
@@ -228,7 +189,7 @@
                 <button onclick="switchTab('Admin')" id="btnSideAdmin"
                     class="hide w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-100 hover:bg-red-900 transition-colors">
                     <i data-lucide="shield" class="w-5 h-5"></i>
-                    <span>Panel Admin / Owner</span>
+                    <span>Admin</span>
                 </button>
             </nav>
 
@@ -236,7 +197,7 @@
                 <button onclick="logout()"
                     class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-red-900 hover:bg-red-800 text-sm font-medium transition-colors">
                     <i data-lucide="log-out" class="w-4 h-4"></i>
-                    <span>Keluar Akun</span>
+                    <span>Keluar</span>
                 </button>
             </div>
         </aside>
@@ -272,7 +233,7 @@
                 </div>
             </header>
 
-            <!-- MAIN CONTENT CONTAINER -->
+            <!-- MAIN CONTENT -->
             <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28 lg:py-8">
 
                 <!-- TAB: HOME -->
@@ -301,12 +262,12 @@
                                 <div class="flex-1 min-w-0">
                                     <p class="text-xs text-gray-500 font-medium">Jadwal Shift Hari Ini</p>
                                     <h4 id="shiftTodayDisplay" class="text-sm sm:text-base font-bold text-gray-900">Memuat jadwal...</h4>
-                                    <p id="batasClockOutInfo" class="text-[11px] text-gray-500 mt-0.5">Batas maksimal Clock Out hari ini: 23:59 WITA</p>
+                                    <p id="batasClockOutInfo" class="text-[11px] text-gray-500 mt-0.5">Batas maksimal Jam Keluar hari ini: 23:59 WITA</p>
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-gray-600 mb-1.5">Pilih / Sesuaikan Shift Hari Ini</label>
-                                <select id="shiftSelectToday" onchange="onShiftSelectTodayChange()"
+                                <label class="block text-xs font-medium text-gray-600 mb-1.5">Pilih / Sesuaikan Shift (Ganti Teman / Luar Jadwal)</label>
+                                <select id="shiftSelectToday" onchange="renderShiftBannerAndButtons()"
                                     class="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-800 outline-none text-sm bg-white">
                                     <option value="">-- Sesuai Jadwal Database --</option>
                                     <option value="Pagi">Pagi (08:45 - 17:00 | Toleransi s/d 09:00)</option>
@@ -325,16 +286,16 @@
                                 <button id="btnClockIn" onclick="triggerCamera('Clock In')"
                                     class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white py-4 px-2 rounded-xl font-semibold transition-all shadow-md flex flex-col items-center justify-center gap-1.5 text-sm sm:text-base text-center">
                                     <i data-lucide="camera" class="w-6 h-6"></i>
-                                    <span id="btnClockInLabel">Clock In</span>
+                                    <span id="btnClockInLabel">Jam Masuk</span>
                                 </button>
                                 <button id="btnClockOut" onclick="triggerCamera('Clock Out')"
                                     class="bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white py-4 px-2 rounded-xl font-semibold transition-all shadow-md flex flex-col items-center justify-center gap-1.5 text-sm sm:text-base text-center">
                                     <i data-lucide="camera" class="w-6 h-6"></i>
-                                    <span>Clock Out</span>
+                                    <span>Jam Keluar</span>
                                 </button>
                             </div>
                             <p class="text-center text-xs text-gray-400 mt-3">
-                                *Toleransi 15 menit setelah jam masuk • Batas Clock Out 23:59 (Sabtu-Minggu 00:30).
+                                *Toleransi 15 menit setelah jam masuk • Lewat batas berubah ungu (Terlambat) & potong gaji per menit.
                             </p>
                         </div>
                     </div>
@@ -356,7 +317,7 @@
                 <div id="tabTukar" class="hide tab-content grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
                     <div class="lg:col-span-5 glass-card p-5 sm:p-6 rounded-2xl">
                         <h3 class="font-semibold text-gray-800 mb-1 text-lg">Ajukan Tukar Shift</h3>
-                        <p class="text-xs text-gray-500 mb-4">Tukar shift langsung dengan rekan kerja.</p>
+                        <p class="text-xs text-gray-500 mb-4">Tukar shift hanya dengan rekan kerja sesama divisi (Barista ↔ Barista, Chef Kitchen ↔ Chef Kitchen).</p>
                         <form id="formTukarShift" onsubmit="handleAjukanTukarShift(event)" class="space-y-4">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
@@ -392,14 +353,11 @@
 
                     <div class="lg:col-span-7 space-y-5">
                         <div class="glass-card p-5 sm:p-6 rounded-2xl">
-                            <h3 class="font-semibold text-gray-800 mb-3 text-base flex items-center gap-2">
-                                <i data-lucide="bell-ring" class="w-4 h-4 text-red-800"></i> Permintaan Masuk (Perlu Persetujuan Anda)
-                            </h3>
+                            <h3 class="font-semibold text-gray-800 mb-3 text-base">Permintaan Masuk</h3>
                             <div id="tukarMasukList" class="space-y-3">
                                 <div class="text-center py-4 text-gray-400 text-sm">Tidak ada permintaan tukar shift masuk.</div>
                             </div>
                         </div>
-
                         <div class="glass-card p-5 sm:p-6 rounded-2xl">
                             <h3 class="font-semibold text-gray-800 mb-3 text-base">Riwayat Pertukaran Shift Saya</h3>
                             <div id="tukarSayaList" class="space-y-3">
@@ -417,28 +375,25 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-xs font-medium text-gray-600 mb-1">Mulai</label>
-                                    <input type="date" id="izinMulai" required
-                                        class="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-800 outline-none text-sm">
+                                    <input type="date" id="izinMulai" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-medium text-gray-600 mb-1">Selesai</label>
-                                    <input type="date" id="izinSelesai" required
-                                        class="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-800 outline-none text-sm">
+                                    <input type="date" id="izinSelesai" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm">
                                 </div>
                             </div>
                             <div>
                                 <label class="block text-xs font-medium text-gray-600 mb-1">Alasan Izin</label>
-                                <textarea id="izinAlasan" required rows="3"
-                                    class="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-800 outline-none text-sm"
-                                    placeholder="Sakit, keperluan mendesak..."></textarea>
+                                <textarea id="izinAlasan" required rows="3" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Sakit, keperluan mendesak..."></textarea>
                             </div>
-                            <button type="submit"
-                                class="w-full bg-red-800 hover:bg-red-900 text-white font-semibold py-3 rounded-xl transition-colors shadow-md">
+                            <p class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3">
+                                Jika mengajukan izin mohon konfirmasi ke atasan/pemilik/admin/manajer caffe shop untuk di setujui.
+                            </p>
+                            <button type="submit" class="w-full bg-red-800 hover:bg-red-900 text-white font-semibold py-3 rounded-xl transition-colors shadow-md">
                                 Kirim Pengajuan Izin
                             </button>
                         </form>
                     </div>
-
                     <div class="lg:col-span-7 glass-card p-5 sm:p-6 rounded-2xl">
                         <h3 class="font-semibold text-gray-800 mb-4 text-base">Status Izin</h3>
                         <div id="izinHistoryList" class="space-y-3">
@@ -455,15 +410,11 @@
                         </div>
                         <h3 class="font-semibold text-gray-800 text-xl mb-1">Slip Gaji Saya</h3>
                         <p class="text-sm text-gray-500 mb-6">Slip gaji dapat diunduh setelah status pembayaran dibayarkan oleh owner/admin.</p>
-
                         <div class="text-left mb-5">
                             <label class="block text-xs font-medium text-gray-600 mb-1.5">Pilih Bulan & Tahun</label>
-                            <input type="month" id="slipBulan" required
-                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-800 outline-none text-base">
+                            <input type="month" id="slipBulan" required class="w-full px-4 py-3 rounded-xl border border-gray-300 text-base">
                         </div>
-
-                        <button onclick="downloadSlipPDF()"
-                            class="w-full flex items-center justify-center gap-2 bg-red-800 hover:bg-red-900 text-white font-semibold py-3.5 rounded-xl transition-colors shadow-md">
+                        <button onclick="downloadSlipPDF()" class="w-full flex items-center justify-center gap-2 bg-red-800 hover:bg-red-900 text-white font-semibold py-3.5 rounded-xl transition-colors shadow-md">
                             <i data-lucide="download" class="w-5 h-5"></i> Cek & Download Slip PDF
                         </button>
                     </div>
@@ -472,192 +423,47 @@
                 <!-- TAB: PENGATURAN AKUN -->
                 <div id="tabAkun" class="hide tab-content max-w-xl mx-auto">
                     <div class="glass-card p-6 sm:p-8 rounded-2xl">
-                        <div class="flex items-center gap-3 mb-5">
-                            <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-800 flex items-center justify-center">
-                                <i data-lucide="user-cog" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-gray-900 text-lg">Pengaturan Akun Saya</h3>
-                                <p class="text-xs text-gray-500">Ubah username profil atau password login Anda.</p>
-                            </div>
-                        </div>
-
+                        <h3 class="font-bold text-gray-900 text-lg mb-1">Pengaturan Akun Saya</h3>
+                        <p class="text-xs text-gray-500 mb-5">Perubahan username tersimpan ke database Supabase; perubahan password memperbarui akun login Anda.</p>
                         <form id="formAkunMandiri" onsubmit="handleUpdateAkunMandiri(event)" class="space-y-4">
                             <div>
                                 <label class="block text-xs font-medium text-gray-600 mb-1">Username Baru</label>
-                                <input type="text" id="akunNewUsername" required
-                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-800 outline-none text-sm"
-                                    placeholder="Username baru">
+                                <input type="text" id="akunNewUsername" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-gray-600 mb-1">Password Saat Ini (Verifikasi)</label>
-                                <input type="password" id="akunOldPassword"
-                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-800 outline-none text-sm"
-                                    placeholder="Opsional jika hanya ganti username">
+                                <label class="block text-xs font-medium text-gray-600 mb-1">Password Saat Ini (Opsional)</label>
+                                <input type="password" id="akunOldPassword" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-medium text-gray-600 mb-1">Password Baru</label>
-                                <input type="password" id="akunNewPassword"
-                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-800 outline-none text-sm"
-                                    placeholder="Kosongkan jika tidak ganti password">
+                                <input type="password" id="akunNewPassword" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm" placeholder="Kosongkan jika tidak ganti password">
                             </div>
-                            <button type="submit"
-                                class="w-full bg-red-800 hover:bg-red-900 text-white font-semibold py-3.5 rounded-xl transition-colors shadow-md flex justify-center items-center gap-2">
-                                <i data-lucide="save" class="w-4 h-4"></i> Simpan Perubahan Akun
+                            <button type="submit" class="w-full bg-red-800 hover:bg-red-900 text-white font-semibold py-3.5 rounded-xl transition-colors shadow-md">
+                                Simpan Perubahan Akun
                             </button>
                         </form>
                     </div>
                 </div>
 
-                <!-- TAB: ADMIN & OWNER -->
+                <!-- TAB: ADMIN (Hanya untuk Admin / Owner / Management) -->
                 <div id="tabAdmin" class="hide space-y-5 tab-content">
-                    <div class="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto pb-2 border-b border-gray-200">
-                        <button onclick="switchAdminSubTab('Harian')" id="btnSubTabHarian" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-red-50 text-red-800 whitespace-nowrap border border-red-100">Harian</button>
-                        <button onclick="switchAdminSubTab('Geo')" id="btnSubTabGeo" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Lokasi</button>
-                        <button onclick="switchAdminSubTab('Karyawan')" id="btnSubTabKaryawan" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Karyawan</button>
-                        <button onclick="switchAdminSubTab('Shift')" id="btnSubTabShift" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Jadwal Shift</button>
-                        <button onclick="switchAdminSubTab('TukarLog')" id="btnSubTabTukarLog" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Tukar Shift</button>
-                        <button onclick="switchAdminSubTab('FotoRadius')" id="btnSubTabFotoRadius" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Foto & Radius</button>
-                        <button onclick="switchAdminSubTab('Izin')" id="btnSubTabIzin" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Persetujuan Izin</button>
-                        <button onclick="switchAdminSubTab('Gaji')" id="btnSubTabGaji" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Update Gaji</button>
-                        <button onclick="switchAdminSubTab('Rekap')" id="btnSubTabRekap" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Rekap Absen</button>
-                    </div>
-
-                    <div id="adminHarianBox" class="space-y-4">
-                        <div class="glass-card p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <p class="text-xs text-gray-500">Riwayat & Kontrol Kehadiran Tanggal</p>
-                                <p id="harianTanggalLabel" class="text-sm font-bold text-gray-900">-</p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="geserTanggalHarian(-1)" class="px-3 py-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-700">← Kemarin</button>
-                                <input type="date" id="harianTanggalPicker" onchange="loadRingkasanHarianAdmin(this.value)" class="px-3 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm bg-white font-medium">
-                                <button type="button" onclick="geserTanggalHarian(1)" class="px-3 py-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-700">Besok →</button>
-                                <button type="button" onclick="resetTanggalHarianHariIni()" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-xs font-semibold text-red-800">Hari Ini</button>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            <div class="glass-card p-4 rounded-2xl border-l-4 border-emerald-600"><p class="text-xs text-gray-500">Sudah Clock In</p><h4 id="countHadirToday" class="text-2xl font-bold text-emerald-700 mt-1">0</h4></div>
-                            <div class="glass-card p-4 rounded-2xl border-l-4 border-amber-500"><p class="text-xs text-gray-500">Belum Clock In</p><h4 id="countBelumToday" class="text-2xl font-bold text-amber-700 mt-1">0</h4></div>
-                            <div class="glass-card p-4 rounded-2xl border-l-4 border-gray-400"><p class="text-xs text-gray-500">Libur</p><h4 id="countLiburToday" class="text-2xl font-bold text-gray-700 mt-1">0</h4></div>
-                            <div class="glass-card p-4 rounded-2xl border-l-4 border-blue-500"><p class="text-xs text-gray-500">Izin</p><h4 id="countIzinToday" class="text-2xl font-bold text-blue-700 mt-1">0</h4></div>
-                        </div>
-
+                    <div class="glass-card p-5 rounded-2xl">
+                        <h3 class="font-semibold text-gray-800 text-base mb-2">Panel Admin / Owner</h3>
+                        <p class="text-xs text-gray-500 mb-4">Kelola lokasi geofence, divisi karyawan, dan persetujuan izin.</p>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="glass-card p-5 rounded-2xl"><h4 class="font-semibold text-gray-800 text-sm mb-3">Sudah Clock In & Status Clock Out</h4><div id="listHadirToday" class="space-y-2 text-xs text-gray-600">Memuat...</div></div>
-                            <div class="glass-card p-5 rounded-2xl"><h4 class="font-semibold text-gray-800 text-sm mb-3">Belum Clock In / Libur / Izin</h4><div id="listBelumToday" class="space-y-2 text-xs text-gray-600">Memuat...</div></div>
-                        </div>
-                    </div>
-
-                    <div id="adminGeoBox" class="hide max-w-3xl">
-                        <div class="glass-card p-5 sm:p-6 rounded-2xl">
-                            <h3 class="font-semibold text-gray-800 mb-4 flex items-center text-base"><i data-lucide="map-pin" class="w-5 h-5 mr-2 text-red-800"></i> Lokasi Absen Mahesa Coffee</h3>
-                            <div class="space-y-4">
-                                <div class="flex items-center justify-between bg-white p-3.5 rounded-xl border border-gray-200">
-                                    <div><p class="font-medium text-sm text-gray-800">Pembatasan Radius</p><p class="text-xs text-gray-500">Wajib di area koordinat Mahesa.</p></div>
-                                    <label class="relative inline-flex items-center cursor-pointer">
-                                        <input type="checkbox" id="geoStatus" class="sr-only peer" onchange="toggleGeoInput()">
-                                        <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-800"></div>
-                                    </label>
+                            <div class="p-4 rounded-xl border border-gray-100 bg-white space-y-3">
+                                <p class="text-sm font-bold text-gray-900">Lokasi Geofence Mahesa</p>
+                                <div id="map" class="w-full h-52 rounded-xl border border-gray-200"></div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <input type="number" step="any" id="geoLatInput" class="px-2.5 py-2 rounded-lg border text-xs">
+                                    <input type="number" step="any" id="geoLngInput" class="px-2.5 py-2 rounded-lg border text-xs">
+                                    <input type="number" id="geoRadius" class="px-2.5 py-2 rounded-lg border text-xs" placeholder="Radius (m)">
                                 </div>
-                                <div id="geoSettingsBox" class="space-y-3">
-                                    <div class="flex gap-2">
-                                        <input type="text" id="geoSearchInput" placeholder="Cari lokasi..." class="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-800 outline-none text-sm bg-white">
-                                        <button type="button" onclick="searchLocation()" class="bg-red-100 text-red-800 px-4 py-2.5 rounded-xl hover:bg-red-200 text-sm font-semibold">Cari</button>
-                                        <button type="button" onclick="getCurrentLocationAdmin()" class="bg-red-50 text-red-800 p-2.5 rounded-xl hover:bg-red-100" title="Lokasi Saat Ini"><i data-lucide="crosshair" class="w-5 h-5"></i></button>
-                                    </div>
-                                    <div id="map" class="w-full h-56 sm:h-72 rounded-xl border border-gray-300 relative z-0"></div>
-                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                        <div><label class="block text-xs font-medium text-gray-600 mb-1">Koordinat 1 (Lat)</label><input type="number" step="any" id="geoLatInput" oninput="updateMapFromInputs()" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white"></div>
-                                        <div><label class="block text-xs font-medium text-gray-600 mb-1">Koordinat 2 (Lng)</label><input type="number" step="any" id="geoLngInput" oninput="updateMapFromInputs()" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white"></div>
-                                        <div><label class="block text-xs font-medium text-gray-600 mb-1">Radius (Meter)</label><input type="number" id="geoRadius" oninput="updateMapCircle()" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white"></div>
-                                    </div>
-                                    <button type="button" onclick="saveGeofence()" class="w-full bg-red-800 hover:bg-red-900 text-white font-semibold py-3 rounded-xl shadow-md flex justify-center items-center gap-2"><i data-lucide="save" class="w-4 h-4"></i> Simpan Lokasi</button>
-                                </div>
+                                <button type="button" onclick="saveGeofence()" class="w-full bg-red-800 text-white py-2.5 rounded-xl text-xs font-semibold">Simpan Lokasi</button>
                             </div>
-                        </div>
-                    </div>
-
-                    <div id="adminKaryawanBox" class="hide grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                        <div class="lg:col-span-5 glass-card p-5 rounded-2xl">
-                            <h3 class="font-semibold text-gray-800 mb-4 flex items-center text-base"><i data-lucide="user-plus" class="w-4 h-4 mr-2 text-red-800"></i> Edit Profil Karyawan</h3>
-                            <form id="formKaryawanAdmin" onsubmit="handleKaryawanAdmin(event)" class="space-y-3">
-                                <input type="hidden" id="editKarFlag" value="">
-                                <div><label class="block text-xs font-medium text-gray-600 mb-1">Username</label><input type="text" id="adminKarUsername" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-800 outline-none text-sm" placeholder="Contoh: mhs09"></div>
-                                <div><label class="block text-xs font-medium text-gray-600 mb-1">Nama Lengkap</label><input type="text" id="adminKarNama" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-800 outline-none text-sm"></div>
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div><label class="block text-xs font-medium text-gray-600 mb-1">Jabatan / Role</label><select id="adminKarRole" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white"><option value="staff">Staff</option><option value="admin">Admin</option><option value="owner">Owner</option></select></div>
-                                    <div><label class="block text-xs font-medium text-gray-600 mb-1">Status Akun</label><select id="adminKarStatus" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white"><option value="Aktif">Aktif</option><option value="Nonaktif">Nonaktif</option></select></div>
-                                </div>
-                                <div class="flex gap-2 pt-1">
-                                    <button type="submit" id="btnSubmitKar" class="flex-1 bg-red-800 hover:bg-red-900 text-white font-semibold py-2.5 rounded-xl text-sm">Simpan Profil</button>
-                                    <button type="button" id="btnCancelKar" onclick="cancelEditKar()" class="hide bg-gray-100 text-gray-700 px-4 py-2.5 rounded-xl text-sm font-medium">Batal</button>
-                                </div>
-                            </form>
-                            <p class="text-[11px] text-gray-500 mt-3">Akun auth baru & reset password dikelola di Supabase Auth.</p>
-                        </div>
-
-                        <div class="lg:col-span-7 glass-card p-5 rounded-2xl">
-                            <h3 class="font-semibold text-gray-800 mb-3 flex items-center text-base"><i data-lucide="users" class="w-4 h-4 mr-2 text-red-800"></i> Daftar Akun Karyawan</h3>
-                            <div id="adminKaryawanCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3"><div class="text-center py-4 text-gray-400 text-sm">Memuat data...</div></div>
-                        </div>
-                    </div>
-
-                    <div id="adminShiftBox" class="hide">
-                        <div class="glass-card p-5 rounded-2xl space-y-3">
-                            <h3 class="font-semibold text-gray-800 flex items-center text-base"><i data-lucide="calendar" class="w-4 h-4 mr-2 text-red-800"></i> Daftar Master Shift</h3>
-                            <div class="overflow-x-auto max-h-[28rem] overflow-y-auto border border-gray-100 rounded-xl">
-                                <table class="w-full text-left text-xs sm:text-sm border-collapse">
-                                    <thead><tr class="bg-gray-50 border-b text-gray-600 sticky top-0"><th class="py-2.5 px-3">ID</th><th class="py-2.5 px-3">Shift</th><th class="py-2.5 px-3">Jam Masuk</th><th class="py-2.5 px-3">Jam Pulang</th><th class="py-2.5 px-3 text-center">Simpan</th></tr></thead>
-                                    <tbody id="adminShiftBody"><tr><td colspan="5" class="py-4 text-center text-gray-400">Memuat jadwal...</td></tr></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="adminTukarLogBox" class="hide"><div class="glass-card p-5 rounded-2xl space-y-3"><h3 class="font-semibold text-gray-800 flex items-center text-base"><i data-lucide="repeat" class="w-4 h-4 mr-2 text-red-800"></i> Riwayat Pertukaran Shift Antar-Karyawan</h3><div id="adminTukarLogList" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[30rem] overflow-y-auto"><div class="text-center py-4 text-gray-400 text-sm">Memuat log pertukaran...</div></div></div></div>
-
-                    <div id="adminFotoRadiusBox" class="hide">
-                        <div class="glass-card p-5 rounded-2xl space-y-4">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h3 class="font-semibold text-gray-800 flex items-center text-base"><i data-lucide="camera" class="w-4 h-4 mr-2 text-red-800"></i> Foto Selfie & Radius</h3>
-                                <select id="filterFotoRadius" onchange="loadFotoRadiusAdmin()" class="border border-gray-200 rounded-xl px-3 py-1.5 text-xs sm:text-sm bg-white"><option value="all">Semua Absen</option><option value="outside">Di Luar Radius Saja</option></select>
-                            </div>
-                            <div id="adminFotoRadiusList" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[32rem] overflow-y-auto"><div class="text-center py-4 text-gray-400 text-sm">Memuat data foto & lokasi...</div></div>
-                        </div>
-                    </div>
-
-                    <div id="adminIzinBox" class="hide max-w-3xl"><div class="glass-card p-5 rounded-2xl"><h3 class="font-semibold text-gray-800 mb-4 flex items-center text-base"><i data-lucide="shield-check" class="w-5 h-5 mr-2 text-red-800"></i> Persetujuan Izin</h3><div id="adminIzinList" class="space-y-3"><div class="text-center py-4 text-gray-400 text-sm">Memuat data...</div></div></div></div>
-
-                    <div id="adminGajiBox" class="hide max-w-2xl">
-                        <div class="glass-card p-5 sm:p-6 rounded-2xl">
-                            <h3 class="font-semibold text-gray-800 mb-4 flex items-center text-base"><i data-lucide="wallet" class="w-5 h-5 mr-2 text-red-800"></i> Update Gaji Karyawan</h3>
-                            <form id="formUpdateGaji" onsubmit="handleUpdateGaji(event)" class="space-y-4">
-                                <div><label class="block text-xs font-medium text-gray-600 mb-1">Pilih Karyawan</label><select id="adminPilihGajiUser" required onchange="onSelectGajiUser(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-800 outline-none text-sm bg-white"><option value="">-- Pilih Karyawan --</option></select></div>
-                                <div id="gajiRateInfo" class="bg-red-50 text-red-900 p-3.5 rounded-xl text-xs sm:text-sm space-y-1 hide"><p>Hari Kerja Efektif: <strong id="infoHariKerja">-</strong> hari</p><p>Gaji / Hari: <strong id="infoGajiHari">-</strong> • Gaji / Jam: <strong id="infoGajiJam">-</strong></p><p>Gaji / Menit: <strong id="infoGajiMenit">-</strong> • Total: <strong id="infoGajiTotal">-</strong></p></div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div><label class="block text-xs font-medium text-gray-600 mb-1">Gaji Pokok (Rp)</label><input type="number" id="adminGapok" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm"></div>
-                                    <div><label class="block text-xs font-medium text-gray-600 mb-1">Bonus (Rp)</label><input type="number" id="adminBonus" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm"></div>
-                                </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div><label class="block text-xs font-medium text-gray-600 mb-1">Potongan (Rp)</label><input type="number" id="adminPotongan" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm"></div>
-                                    <div><label class="block text-xs font-medium text-gray-600 mb-1">Status Pembayaran</label><select id="adminStatusBayar" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white"><option value="Belum Dibayar">Belum Dibayar</option><option value="Sudah Dibayar">Sudah Dibayar</option></select></div>
-                                </div>
-                                <button type="submit" class="w-full bg-red-800 hover:bg-red-900 text-white font-semibold py-3 rounded-xl shadow-md flex justify-center items-center gap-2"><i data-lucide="save" class="w-4 h-4"></i> Simpan Gaji</button>
-                            </form>
-                        </div>
-                    </div>
-
-                    <div id="adminRekapBox" class="hide max-w-2xl">
-                        <div class="glass-card p-5 sm:p-6 rounded-2xl">
-                            <h3 class="font-semibold text-gray-800 mb-4 flex items-center text-base"><i data-lucide="file-spreadsheet" class="w-5 h-5 mr-2 text-red-800"></i> Rekap Absen</h3>
-                            <div class="space-y-4">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div><label class="block text-xs font-medium text-gray-600 mb-1">Dari Tanggal</label><input type="date" id="rekapMulai" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm"></div>
-                                    <div><label class="block text-xs font-medium text-gray-600 mb-1">Sampai Tanggal</label><input type="date" id="rekapSelesai" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm"></div>
-                                </div>
-                                <button onclick="downloadRekapAbsenPDF()" class="w-full bg-red-800 hover:bg-red-900 text-white font-semibold py-3 rounded-xl shadow-md flex justify-center items-center gap-2"><i data-lucide="printer" class="w-4 h-4"></i> Cetak PDF Rekap</button>
+                            <div class="p-4 rounded-xl border border-gray-100 bg-white space-y-3">
+                                <p class="text-sm font-bold text-gray-900">Persetujuan Izin Pending</p>
+                                <div id="adminIzinList" class="space-y-2 text-xs text-gray-500">Memuat...</div>
                             </div>
                         </div>
                     </div>
@@ -667,116 +473,68 @@
             <!-- BOTTOM NAV MOBILE -->
             <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-gray-200 px-2 pt-2 safe-bottom z-20">
                 <div class="max-w-lg mx-auto flex justify-around items-center">
-                    <button onclick="switchTab('Home')" id="btnNavHome" class="flex flex-col items-center px-2.5 py-1.5 text-gray-400 nav-active-mobile transition-colors"><i data-lucide="home" class="w-5 h-5 mb-0.5"></i><span class="text-[11px] font-semibold">Home</span></button>
-                    <button onclick="switchTab('Tukar')" id="btnNavTukar" class="flex flex-col items-center px-2.5 py-1.5 text-gray-400 hover:text-red-800 transition-colors"><i data-lucide="repeat" class="w-5 h-5 mb-0.5"></i><span class="text-[11px] font-semibold">Tukar</span></button>
-                    <button onclick="switchTab('Izin')" id="btnNavIzin" class="flex flex-col items-center px-2.5 py-1.5 text-gray-400 hover:text-red-800 transition-colors"><i data-lucide="calendar-check" class="w-5 h-5 mb-0.5"></i><span class="text-[11px] font-semibold">Izin</span></button>
-                    <button onclick="switchTab('Slip')" id="btnNavSlip" class="flex flex-col items-center px-2.5 py-1.5 text-gray-400 hover:text-red-800 transition-colors"><i data-lucide="wallet" class="w-5 h-5 mb-0.5"></i><span class="text-[11px] font-semibold">Gaji</span></button>
-                    <button onclick="switchTab('Admin')" id="btnNavAdmin" class="hide flex flex-col items-center px-2.5 py-1.5 text-gray-400 hover:text-red-800 transition-colors"><i data-lucide="shield" class="w-5 h-5 mb-0.5"></i><span class="text-[11px] font-semibold">Admin</span></button>
+                    <button onclick="switchTab('Home')" id="btnNavHome" class="flex flex-col items-center px-2.5 py-1.5 text-gray-400 nav-active-mobile"><i data-lucide="home" class="w-5 h-5 mb-0.5"></i><span class="text-[11px] font-semibold">Home</span></button>
+                    <button onclick="switchTab('Tukar')" id="btnNavTukar" class="flex flex-col items-center px-2.5 py-1.5 text-gray-400"><i data-lucide="repeat" class="w-5 h-5 mb-0.5"></i><span class="text-[11px] font-semibold">Tukar</span></button>
+                    <button onclick="switchTab('Izin')" id="btnNavIzin" class="flex flex-col items-center px-2.5 py-1.5 text-gray-400"><i data-lucide="calendar-check" class="w-5 h-5 mb-0.5"></i><span class="text-[11px] font-semibold">Izin</span></button>
+                    <button onclick="switchTab('Slip')" id="btnNavSlip" class="flex flex-col items-center px-2.5 py-1.5 text-gray-400"><i data-lucide="wallet" class="w-5 h-5 mb-0.5"></i><span class="text-[11px] font-semibold">Gaji</span></button>
+                    <button onclick="switchTab('Admin')" id="btnNavAdmin" class="hide flex flex-col items-center px-2.5 py-1.5 text-gray-400"><i data-lucide="shield" class="w-5 h-5 mb-0.5"></i><span class="text-[11px] font-semibold">Admin</span></button>
                 </div>
             </nav>
         </div>
     </div>
 
-    <!-- TEMPLATE PDF -->
+    <!-- TEMPLATE PDF SLIP GAJI -->
     <div id="pdfContainer" class="hide" style="position: absolute; left: -9999px;">
-        <div id="slipTemplate" style="width: 680px; padding: 30px; box-sizing: border-box; background: white; font-family: sans-serif; color: #1f2937;">
-            <div style="text-align: center; border-bottom: 3px solid #991b1b; padding-bottom: 18px; margin-bottom: 24px;">
-                <h1 style="font-size: 26px; font-weight: bold; color: #991b1b; margin: 0;">ABSENSI MAHESA</h1>
+        <div id="slipTemplate" style="width: 680px; padding: 30px; background: white; font-family: sans-serif; color: #1f2937;">
+            <div style="text-align: center; border-bottom: 3px solid #991b1b; padding-bottom: 16px; margin-bottom: 20px;">
+                <h1 style="font-size: 24px; font-weight: bold; color: #991b1b; margin: 0;">ABSENSI MAHESA</h1>
                 <p style="font-size: 13px; color: #6b7280; margin-top: 4px;">Slip Gaji Karyawan Mahesa Coffee</p>
             </div>
-            <table style="width: 100%; margin-bottom: 24px; font-size: 14px;">
-                <tr><td style="width: 130px; font-weight: bold; padding: 4px 0;">Username</td><td>: <span id="pdfUsername"></span></td></tr>
-                <tr><td style="font-weight: bold; padding: 4px 0;">Nama</td><td>: <span id="pdfNama"></span></td></tr>
-                <tr><td style="font-weight: bold; padding: 4px 0;">Periode</td><td>: <span id="pdfPeriode"></span></td></tr>
-                <tr><td style="font-weight: bold; padding: 4px 0;">Status Bayar</td><td>: <span id="pdfStatusBayar"></span></td></tr>
+            <table style="width: 100%; margin-bottom: 20px; font-size: 14px;">
+                <tr><td style="width: 160px; font-weight: bold;">Username</td><td>: <span id="pdfUsername"></span></td></tr>
+                <tr><td style="font-weight: bold;">Nama</td><td>: <span id="pdfNama"></span></td></tr>
+                <tr><td style="font-weight: bold;">Periode</td><td>: <span id="pdfPeriode"></span></td></tr>
+                <tr><td style="font-weight: bold;">Hari Kerja Efektif</td><td>: <span id="pdfHariKerja"></span></td></tr>
+                <tr><td style="font-weight: bold;">Menit Terlambat</td><td>: <span id="pdfMenitTelat"></span></td></tr>
+                <tr><td style="font-weight: bold;">Status Bayar</td><td>: <span id="pdfStatusBayar"></span></td></tr>
             </table>
-            <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border: 1px solid #e5e7eb; margin-bottom: 20px;">
-                <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">PENERIMAAN & TARIF</h3>
-                <table style="width: 100%; font-size: 13px;">
-                    <tr><td>Gaji Pokok</td><td style="text-align: right;" id="pdfGapok"></td></tr>
-                    <tr><td>Bonus</td><td style="text-align: right;" id="pdfBonus"></td></tr>
-                    <tr><td>Hari Kerja Efektif</td><td style="text-align: right;" id="pdfHariKerja"></td></tr>
-                    <tr><td>Tarif / Hari</td><td style="text-align: right;" id="pdfGajiHari"></td></tr>
-                    <tr><td>Tarif / Jam (8 jam/hari)</td><td style="text-align: right;" id="pdfGajiJam"></td></tr>
-                    <tr><td>Tarif / Menit</td><td style="text-align: right;" id="pdfGajiMenit"></td></tr>
-                </table>
-            </div>
-            <div style="background: #fff1f2; padding: 16px; border-radius: 8px; border: 1px solid #fecdd3; margin-bottom: 20px;">
-                <table style="width: 100%; font-size: 14px; color: #be123c; font-weight: bold;">
-                    <tr><td>Potongan</td><td style="text-align: right;" id="pdfPotongan"></td></tr>
-                </table>
-            </div>
-            <div style="background: #fef2f2; padding: 18px; border-radius: 8px; border: 2px dashed #991b1b;">
-                <table style="width: 100%; font-size: 18px; font-weight: bold; color: #7f1d1d;">
-                    <tr><td>TOTAL DITERIMA</td><td style="text-align: right;" id="pdfTotal"></td></tr>
-                </table>
-            </div>
-            <div style="margin-top: 40px; text-align: right; font-size: 13px;">
-                <p>Mahesa Coffee, <span id="pdfTglCetak"></span></p>
-                <br><br>
-                <p style="font-weight: bold;">( Owner / Admin Mahesa Coffee )</p>
-            </div>
-        </div>
-
-        <div id="rekapTemplate" style="width: 680px; padding: 30px; box-sizing: border-box; background: white; font-family: sans-serif; color: #1f2937;">
-            <div style="text-align: center; border-bottom: 3px solid #991b1b; padding-bottom: 14px; margin-bottom: 18px;">
-                <h1 style="font-size: 24px; font-weight: bold; color: #991b1b; margin: 0;">ABSENSI MAHESA</h1>
-                <p style="font-size: 13px; color: #6b7280; margin-top: 4px;">Rekap Absensi Karyawan Mahesa Coffee</p>
-                <p style="font-size: 13px; font-weight: bold; margin-top: 4px;">Periode: <span id="pdfRekapPeriode"></span></p>
-            </div>
             <table class="pdf-table">
-                <thead>
-                    <tr>
-                        <th>Username</th>
-                        <th>Nama</th>
-                        <th style="text-align: center;">Hadir</th>
-                        <th style="text-align: center;">Terlambat</th>
-                        <th style="text-align: center;">Luar Radius</th>
-                        <th style="text-align: center;">Izin</th>
-                    </tr>
-                </thead>
-                <tbody id="pdfRekapBody"></tbody>
+                <tr><td>Gaji Pokok</td><td style="text-align:right;" id="pdfGapok"></td></tr>
+                <tr><td>Bonus</td><td style="text-align:right;" id="pdfBonus"></td></tr>
+                <tr><td>Potongan Lain</td><td style="text-align:right;" id="pdfPotongan"></td></tr>
+                <tr><td>Potongan Keterlambatan</td><td style="text-align:right;" id="pdfPotonganMenit"></td></tr>
+                <tr><td><strong>TOTAL DITERIMA</strong></td><td style="text-align:right;"><strong id="pdfTotal"></strong></td></tr>
             </table>
-            <div style="margin-top: 30px; text-align: right; font-size: 12px;">
-                <p>Dicetak: <span id="pdfRekapTgl"></span> WITA</p>
-            </div>
         </div>
     </div>
 
     <script>
-        // ================= SUPABASE ADAPTER =================
         const SUPABASE_URL = 'https://oonmlamfkyznfyjzlpoe.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_B01j7akFBnlwrNtMkl4xSA_M-ZQDhGH';
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-        const CACHE_KEY = 'absensi_mahesa_user_supabase_v1';
+        const CACHE_KEY = 'absensi_mahesa_supabase_v2';
+        const SHIFT_PRESETS = {
+            Pagi: { jamMasuk: '08:45', jamPulang: '17:00' },
+            Middle: { jamMasuk: '11:00', jamPulang: '21:00' },
+            Malam: { jamMasuk: '16:00', jamPulang: '23:00' }
+        };
+
         let currentUser = null;
         let currentAbsenType = '';
         let lastAbsenToday = 'Belum Absen';
         let clockInTodayLate = false;
         let isSabtuLintasMinggu = false;
-        let batasClockOutHariIni = '23:59';
         let jadwalDbToday = null;
         let appGlobalConfig = {};
-        let gajiListCache = [];
-        let activeHarianDate = '';
+        let adminMap = null, geoMarker = null, geoCircle = null;
 
-        let adminMap = null;
-        let geoMarker = null;
-        let geoCircle = null;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
 
-        function dataUrlToBlob(dataUrl) {
-            const raw = String(dataUrl || '').trim();
-            if (!raw || raw.startsWith('http://') || raw.startsWith('https://')) return null;
-            const parts = raw.split(',');
-            const base64 = (parts.length > 1 ? parts[1] : parts[0]).replace(/\s+/g, '');
-            if (!base64) return null;
-            const mimeMatch = raw.match(/data:(.*?);base64/i);
-            const mime = (mimeMatch && mimeMatch[1]) || 'image/jpeg';
-            const bin = atob(base64);
-            const arr = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-            return new Blob([arr], { type: mime });
+        function hasAdminAccess(role, divisi) {
+            const r = String(role || '').trim().toLowerCase();
+            const d = String(divisi || '').trim().toUpperCase();
+            return r === 'admin' || r === 'owner' || r === 'manager' || d === 'MANAGEMENT';
         }
 
         function getNowWita() {
@@ -789,13 +547,53 @@
             return { tanggal, waktu };
         }
 
+        function jamToMinClient(jamStr) {
+            if (!jamStr) return null;
+            const m = String(jamStr).trim().match(/(\d{1,2})[:.](\d{2})/);
+            return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null;
+        }
+
+        function getNowMinutesWita() {
+            const parts = new Date().toLocaleTimeString('en-GB', {
+                timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit', hour12: false
+            }).split(':');
+            return parts.length < 2 ? null : parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+        }
+
+        function formatRupiah(num) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(num || 0));
+        }
+
+        function togglePasswordVisibility(inputId, iconId) {
+            const inp = document.getElementById(inputId);
+            if (!inp) return;
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+            const icon = document.getElementById(iconId);
+            if (icon && typeof lucide !== 'undefined') {
+                icon.setAttribute('data-lucide', inp.type === 'password' ? 'eye' : 'eye-off');
+                lucide.createIcons();
+            }
+        }
+
+        function dataUrlToBlob(dataUrl) {
+            const raw = String(dataUrl || '').trim();
+            if (!raw || raw.startsWith('http://') || raw.startsWith('https://')) return null;
+            const parts = raw.split(',');
+            const base64 = (parts.length > 1 ? parts[1] : parts[0]).replace(/\s+/g, '');
+            if (!base64) return null;
+            const mime = (raw.match(/data:(.*?);base64/i) || [])[1] || 'image/jpeg';
+            const bin = atob(base64);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            return new Blob([arr], { type: mime });
+        }
+
         function haversineMeters(lat1, lng1, lat2, lng2) {
             if ([lat1, lng1, lat2, lng2].some(v => v === null || v === undefined || Number.isNaN(Number(v)))) return null;
-            const R = 6371000;
-            const toRad = d => (d * Math.PI) / 180;
+            const R = 6371000, toRad = d => (d * Math.PI) / 180;
             const dLat = toRad(Number(lat2) - Number(lat1));
             const dLng = toRad(Number(lng2) - Number(lng1));
-            const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(Number(lat1))) * Math.cos(toRad(Number(lat2))) * Math.sin(dLng / 2) ** 2;
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
             return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
         }
 
@@ -806,597 +604,13 @@
             return data || null;
         }
 
-        async function apiCall(action, payload = {}) {
-            try {
-                if (action === 'prosesLogin' || action === 'login') {
-                    const rawUser = String(payload.username || '').trim().toLowerCase();
-                    const email = rawUser.includes('@') ? rawUser : `${rawUser}@mahesa.local`;
-                    const { data: authData, error: authErr } = await sb.auth.signInWithPassword({
-                        email,
-                        password: payload.password
-                    });
-                    if (authErr) return { status: 'error', message: 'Username atau password salah.' };
-
-                    const { data: profile, error: profErr } = await sb.from('profiles').select('*').eq('id', authData.user.id).single();
-                    if (profErr || !profile) return { status: 'error', message: 'Profil belum ada di tabel profiles.' };
-                    if (String(profile.status_akun).toUpperCase() !== 'AKTIF') return { status: 'inactive', message: 'Akun nonaktif.' };
-
-                    const userObj = {
-                        id: profile.id,
-                        username: profile.username,
-                        nama: profile.nama,
-                        role: String(profile.role || 'STAFF').toLowerCase(),
-                        status: profile.status_akun
-                    };
-                    return { status: 'success', user: userObj, profile: userObj };
-                }
-
-                if (action === 'logout') {
-                    await sb.auth.signOut();
-                    return { status: 'success' };
-                }
-
-                if (action === 'getAppConfig') {
-                    const { data: geo } = await sb.from('geofence_config').select('*').eq('id', 1).maybeSingle();
-                    return {
-                        status: 'success',
-                        data: {
-                            nama: 'Absensi Mahesa',
-                            deskripsi: 'Link Absensi Karyawan Mahesa',
-                            geoAktif: true,
-                            geoLat: geo ? geo.lat : -2.3340669,
-                            geoLng: geo ? geo.lng : 115.4596245,
-                            geoRadius: geo ? geo.radius_meters : 100
-                        }
-                    };
-                }
-
-                if (action === 'saveGeofenceConfig') {
-                    const { data, error } = await sb.from('geofence_config').upsert({
-                        id: 1,
-                        lat: Number(payload.lat),
-                        lng: Number(payload.lng),
-                        radius_meters: Number(payload.radius ?? payload.radius_meters ?? 100),
-                        updated_at: new Date().toISOString()
-                    }).select().single();
-                    if (error) throw error;
-                    return { status: 'success', message: 'Lokasi geofence tersimpan.', data };
-                }
-
-                if (action === 'getDashboardData') {
-                    const profile = await getActiveProfile();
-                    if (!profile) return { status: 'inactive', message: 'Sesi habis, silakan login ulang.' };
-
-                    const { tanggal } = getNowWita();
-                    const { data: logs } = await sb.from('attendance_logs').select('*').order('created_at', { ascending: false }).limit(50);
-                    const { data: shifts } = await sb.from('shift_schedules').select('*').order('id');
-                    const { data: leaves } = await sb.from('leave_requests').select('*').order('created_at', { ascending: false }).limit(50);
-                    const { data: swaps } = await sb.from('shift_swaps').select('*').order('created_at', { ascending: false }).limit(50);
-                    const { data: profiles } = await sb.from('profiles').select('id, username, nama, role, status_akun').order('nama');
-
-                    const myLogs = (logs || []).filter(r => r.user_id === profile.id || r.username === profile.username);
-                    const todayLogs = myLogs.filter(r => r.tanggal_wita === tanggal);
-                    const hasIn = todayLogs.some(r => String(r.tipe).toUpperCase().includes('IN'));
-                    const hasOut = todayLogs.some(r => String(r.tipe).toUpperCase().includes('OUT'));
-                    const statusAbsenHariIni = hasOut ? 'Clock Out' : (hasIn ? 'Clock In' : 'Belum Absen');
-
-                    const riwayatAbsen = myLogs.map(r => ({
-                        tipe: String(r.tipe).toUpperCase().includes('OUT') ? 'Clock Out' : 'Clock In',
-                        shift: r.shift_label || '-',
-                        tanggal: r.tanggal_wita,
-                        waktu: r.waktu_wita,
-                        statusWaktu: r.in_radius === false ? 'Luar Radius' : 'Tepat Waktu',
-                        statusRadius: r.in_radius === false ? 'Di Luar Radius' : 'Dalam Radius',
-                        fotoUrl: r.foto_url || '-'
-                    }));
-
-                    const myLeaves = (leaves || []).filter(l => l.user_id === profile.id);
-                    const riwayatIzin = myLeaves.map(l => ({
-                        mulai: l.tanggal_mulai,
-                        selesai: l.tanggal_selesai,
-                        alasan: l.alasan,
-                        status: l.status || 'Pending'
-                    }));
-
-                    const pendingIzinAdmin = (leaves || []).filter(l => String(l.status || 'Pending').toUpperCase() === 'PENDING').map(l => {
-                        const prof = (profiles || []).find(p => p.id === l.user_id) || {};
-                        return {
-                            rowId: l.id,
-                            username: prof.username || '-',
-                            nama: prof.nama || '-',
-                            mulai: l.tanggal_mulai,
-                            selesai: l.tanggal_selesai,
-                            alasan: l.alasan
-                        };
-                    });
-
-                    const rekanList = (profiles || []).filter(p => p.id !== profile.id && String(p.status_akun).toUpperCase() === 'AKTIF');
-
-                    const tukarMasuk = (swaps || []).filter(s => s.target_id === profile.id && String(s.status).toUpperCase() === 'PENDING').map(s => {
-                        const reqP = (profiles || []).find(p => p.id === s.requester_id) || {};
-                        return {
-                            rowId: s.id,
-                            pengajuUsername: reqP.username || '-',
-                            pengajuNama: reqP.nama || '-',
-                            tanggal: s.tanggal_shift,
-                            tanggalPasangan: s.tanggal_pasangan,
-                            shiftPengaju: 'Shift',
-                            shiftTarget: 'Shift',
-                            alasan: s.alasan || '-'
-                        };
-                    });
-
-                    const tukarSaya = (swaps || []).filter(s => s.requester_id === profile.id || s.target_id === profile.id).map(s => {
-                        const reqP = (profiles || []).find(p => p.id === s.requester_id) || {};
-                        const tgtP = (profiles || []).find(p => p.id === s.target_id) || {};
-                        return {
-                            tanggal: s.tanggal_shift,
-                            tanggalPasangan: s.tanggal_pasangan,
-                            pengajuNama: reqP.nama || '-',
-                            targetNama: tgtP.nama || '-',
-                            shiftPengaju: 'Shift',
-                            shiftTarget: 'Shift',
-                            alasan: s.alasan || '-',
-                            status: s.status || 'Pending'
-                        };
-                    });
-
-                    const firstShift = (shifts && shifts[0]) ? {
-                        shift: shifts[0].nama_shift,
-                        jamMasuk: String(shifts[0].jam_masuk || '').slice(0, 5),
-                        jamPulang: String(shifts[0].jam_pulang || '').slice(0, 5)
-                    } : null;
-
-                    return {
-                        status: 'success',
-                        data: {
-                            role: String(profile.role || 'STAFF').toLowerCase(),
-                            jadwalHariIni: firstShift,
-                            statusAbsenHariIni,
-                            clockInTodayLate: false,
-                            isSabtuLintasMinggu: false,
-                            batasClockOutHariIni: '23:59',
-                            rekanList,
-                            tukarMasuk,
-                            tukarSaya,
-                            riwayatAbsen,
-                            riwayatIzin,
-                            pendingIzinAdmin
-                        }
-                    };
-                }
-
-                if (action === 'catatAbsen') {
-                    const profile = await getActiveProfile();
-                    if (!profile) return { status: 'error', message: 'Sesi habis, silakan login ulang.' };
-
-                    const { tanggal, waktu } = getNowWita();
-                    const { data: geo } = await sb.from('geofence_config').select('*').eq('id', 1).maybeSingle();
-                    const jarakMeter = geo ? haversineMeters(payload.lat, payload.lng, geo.lat, geo.lng) : null;
-                    const radiusMax = geo ? Number(geo.radius_meters || 100) : 100;
-                    const inRadius = jarakMeter === null ? true : jarakMeter <= radiusMax;
-
-                    if (!inRadius && !payload.alasan) {
-                        return { status: 'out_of_radius', message: `Jarak Anda ${jarakMeter} m dari outlet.`, maks: radiusMax };
-                    }
-
-                    let fotoPath = null;
-                    let fotoUrl = null;
-                    const blob = dataUrlToBlob(payload.base64Data);
-                    if (blob) {
-                        fotoPath = `${profile.username}/${tanggal}_${Date.now()}.jpg`;
-                        const { error: upErr } = await sb.storage.from('absensi-selfie').upload(fotoPath, blob, {
-                            contentType: blob.type || 'image/jpeg',
-                            upsert: false
-                        });
-                        if (upErr) throw upErr;
-                        const { data: pub } = sb.storage.from('absensi-selfie').getPublicUrl(fotoPath);
-                        fotoUrl = pub.publicUrl;
-                    }
-
-                    const tipeDb = String(payload.tipe || '').toUpperCase().includes('OUT') ? 'CLOCK_OUT' : 'CLOCK_IN';
-                    const { error: insErr } = await sb.from('attendance_logs').insert({
-                        user_id: profile.id,
-                        username: profile.username,
-                        nama: profile.nama,
-                        tipe: tipeDb,
-                        tanggal_wita: tanggal,
-                        waktu_wita: waktu,
-                        lat: payload.lat ?? null,
-                        lng: payload.lng ?? null,
-                        jarak_meter: jarakMeter,
-                        in_radius: inRadius,
-                        alasan_luar_radius: payload.alasan || null,
-                        shift_label: payload.shiftOverride || null,
-                        foto_path: fotoPath,
-                        foto_url: fotoUrl
-                    });
-                    if (insErr) throw insErr;
-
-                    return { status: 'success', isLate: false, message: `${payload.tipe} berhasil tercatat di Supabase.` };
-                }
-
-                if (action === 'ajukanIzin') {
-                    const profile = await getActiveProfile();
-                    if (!profile) return { status: 'error', message: 'Sesi habis.' };
-                    const { error } = await sb.from('leave_requests').insert({
-                        user_id: profile.id,
-                        tanggal_mulai: payload.mulai,
-                        tanggal_selesai: payload.selesai,
-                        alasan: payload.alasan
-                    });
-                    if (error) throw error;
-                    return { status: 'success', message: 'Pengajuan izin terkirim.' };
-                }
-
-                if (action === 'prosesIzinAdmin') {
-                    const { error } = await sb.from('leave_requests').update({ status: payload.status }).eq('id', payload.rowId);
-                    if (error) throw error;
-                    return { status: 'success', message: `Izin di-${payload.status}.` };
-                }
-
-                if (action === 'ajukanTukarShift') {
-                    const profile = await getActiveProfile();
-                    if (!profile) return { status: 'error', message: 'Sesi habis.' };
-                    const { data: target } = await sb.from('profiles').select('id').eq('username', payload.targetUsername).single();
-                    if (!target) return { status: 'error', message: 'Rekan kerja tidak ditemukan.' };
-                    const { error } = await sb.from('shift_swaps').insert({
-                        requester_id: profile.id,
-                        target_id: target.id,
-                        tanggal_shift: payload.tanggalShift,
-                        tanggal_pasangan: payload.tanggalPasangan || null,
-                        alasan: payload.alasan
-                    });
-                    if (error) throw error;
-                    return { status: 'success', message: 'Permintaan tukar shift terkirim.' };
-                }
-
-                if (action === 'responTukarShift') {
-                    const { error } = await sb.from('shift_swaps').update({ status: payload.keputusan }).eq('id', payload.rowId);
-                    if (error) throw error;
-                    return { status: 'success', message: `Tukar shift ${payload.keputusan}.` };
-                }
-
-                if (action === 'updateAkunMandiri') {
-                    const profile = await getActiveProfile();
-                    if (!profile) return { status: 'error', message: 'Sesi habis.' };
-
-                    const newUsername = String(payload.newUsername || '').trim().toLowerCase();
-                    if (newUsername && newUsername !== profile.username) {
-                        const { error: uErr } = await sb.from('profiles').update({ username: newUsername }).eq('id', profile.id);
-                        if (uErr) throw uErr;
-                    }
-                    if (payload.newPassword) {
-                        const { error: pErr } = await sb.auth.updateUser({ password: payload.newPassword });
-                        if (pErr) throw pErr;
-                    }
-                    const updated = await getActiveProfile();
-                    return {
-                        status: 'success',
-                        message: 'Akun berhasil diperbarui.',
-                        user: {
-                            id: updated.id,
-                            username: updated.username,
-                            nama: updated.nama,
-                            role: String(updated.role || 'STAFF').toLowerCase(),
-                            status: updated.status_akun
-                        }
-                    };
-                }
-
-                if (action === 'getKaryawanList') {
-                    const { data, error } = await sb.from('profiles').select('*').order('nama');
-                    if (error) throw error;
-                    return {
-                        status: 'success',
-                        data: (data || []).map(p => ({
-                            username: p.username,
-                            nama: p.nama,
-                            password: '••••••••',
-                            role: String(p.role || 'STAFF').toLowerCase(),
-                            status: p.status_akun === 'NONAKTIF' ? 'Nonaktif' : 'Aktif'
-                        }))
-                    };
-                }
-
-                if (action === 'setRoleKaryawanAdmin') {
-                    const { error } = await sb.from('profiles').update({ role: String(payload.newRole).toUpperCase() }).eq('username', payload.username);
-                    if (error) throw error;
-                    return { status: 'success', message: 'Role berhasil diubah.' };
-                }
-
-                if (action === 'toggleStatusKaryawanAdmin') {
-                    const st = String(payload.newStatus).toUpperCase() === 'NONAKTIF' ? 'NONAKTIF' : 'AKTIF';
-                    const { error } = await sb.from('profiles').update({ status_akun: st }).eq('username', payload.username);
-                    if (error) throw error;
-                    return { status: 'success', message: 'Status akun diperbarui.' };
-                }
-
-                if (action === 'saveKaryawanAdmin') {
-                    const { error } = await sb.from('profiles').update({
-                        nama: payload.nama,
-                        role: String(payload.role).toUpperCase(),
-                        status_akun: String(payload.statusAkun).toUpperCase() === 'NONAKTIF' ? 'NONAKTIF' : 'AKTIF'
-                    }).eq('username', payload.username);
-                    if (error) throw error;
-                    return { status: 'success', message: 'Profil karyawan tersimpan.' };
-                }
-
-                if (action === 'deleteKaryawanAdmin') {
-                    const { error } = await sb.from('profiles').delete().eq('username', payload.username);
-                    if (error) throw error;
-                    return { status: 'success', message: 'Profil dihapus.' };
-                }
-
-                if (action === 'getDaftarJadwalShift') {
-                    const { data, error } = await sb.from('shift_schedules').select('*').order('id');
-                    if (error) throw error;
-                    return {
-                        status: 'success',
-                        data: (data || []).map(s => ({
-                            rowId: s.id,
-                            shift: s.nama_shift,
-                            jamMasuk: String(s.jam_masuk || '').slice(0, 5),
-                            jamPulang: String(s.jam_pulang || '').slice(0, 5)
-                        }))
-                    };
-                }
-
-                if (action === 'updateJadwalShiftRow') {
-                    const { error } = await sb.from('shift_schedules').update({ nama_shift: payload.shiftNama }).eq('id', payload.rowId);
-                    if (error) throw error;
-                    return { status: 'success', message: 'Shift tersimpan.' };
-                }
-
-                if (action === 'getDaftarGaji') {
-                    const { data: profs } = await sb.from('profiles').select('id, username, nama');
-                    const { data: pays } = await sb.from('payroll_records').select('*');
-                    const list = (profs || []).map(p => {
-                        const pay = (pays || []).find(x => x.user_id === p.id) || {};
-                        const gapok = Number(pay.gapok || 0);
-                        const bonus = Number(pay.bonus || 0);
-                        const potongan = Number(pay.potongan || 0);
-                        const total = gapok + bonus - potongan;
-                        return {
-                            username: p.username,
-                            nama: p.nama,
-                            hariKerja: 26,
-                            gajiPerHari: Math.round(gapok / 26),
-                            gajiPerJam: Math.round(gapok / 26 / 8),
-                            gajiPerMenit: Math.round(gapok / 26 / 8 / 60),
-                            gapok,
-                            bonus,
-                            potongan,
-                            totalDiterima: total,
-                            statusBayar: pay.status_bayar === 'LUNAS' ? 'Sudah Dibayar' : 'Belum Dibayar'
-                        };
-                    });
-                    return { status: 'success', data: list };
-                }
-
-                if (action === 'updateGajiKaryawan') {
-                    const { data: prof } = await sb.from('profiles').select('id').eq('username', payload.username).single();
-                    if (!prof) return { status: 'error', message: 'Karyawan tidak ditemukan.' };
-                    const bulanVal = getNowWita().tanggal.slice(0, 7);
-                    const statusDb = payload.statusBayar === 'Sudah Dibayar' ? 'LUNAS' : 'BELUM';
-                    const { error } = await sb.from('payroll_records').upsert({
-                        user_id: prof.id,
-                        bulan_val: bulanVal,
-                        gapok: Number(payload.gapok || 0),
-                        bonus: Number(payload.bonus || 0),
-                        potongan: Number(payload.potongan || 0),
-                        status_bayar: statusDb,
-                        updated_at: new Date().toISOString()
-                    }, { onConflict: 'user_id,bulan_val' });
-                    if (error) throw error;
-                    return { status: 'success', message: 'Gaji tersimpan.' };
-                }
-
-                if (action === 'getSlipGajiData') {
-                    const profile = await getActiveProfile();
-                    const { data: pay } = await sb.from('payroll_records').select('*').eq('user_id', profile.id).eq('bulan_val', payload.bulanVal).maybeSingle();
-                    if (!pay) return { status: 'unpaid', message: 'Data slip gaji untuk bulan tersebut belum tersedia.' };
-                    if (pay.status_bayar !== 'LUNAS') return { status: 'unpaid', message: 'Slip gaji masih berstatus Belum Dibayar.' };
-                    const gapok = Number(pay.gapok || 0);
-                    const bonus = Number(pay.bonus || 0);
-                    const potongan = Number(pay.potongan || 0);
-                    return {
-                        status: 'success',
-                        data: {
-                            username: profile.username,
-                            nama: profile.nama,
-                            periode: payload.bulanVal,
-                            statusBayar: 'Sudah Dibayar',
-                            gajiPokok: gapok,
-                            bonus,
-                            potongan,
-                            hariKerja: 26,
-                            gajiPerHari: Math.round(gapok / 26),
-                            gajiPerJam: Math.round(gapok / 26 / 8),
-                            gajiPerMenit: Math.round(gapok / 26 / 8 / 60),
-                            totalDiterima: gapok + bonus - potongan,
-                            tanggalCetak: getNowWita().tanggal
-                        }
-                    };
-                }
-
-                if (action === 'getRingkasanHarianAdmin') {
-                    const tgl = payload.tanggalTarget || getNowWita().tanggal;
-                    const { data: profs } = await sb.from('profiles').select('id, username, nama, status_akun');
-                    const { data: logs } = await sb.from('attendance_logs').select('*').eq('tanggal_wita', tgl);
-                    const { data: leaves } = await sb.from('leave_requests').select('*').lte('tanggal_mulai', tgl).gte('tanggal_selesai', tgl);
-
-                    const hadir = [];
-                    const belumClockIn = [];
-                    const izin = [];
-
-                    (profs || []).filter(p => String(p.status_akun).toUpperCase() === 'AKTIF').forEach(p => {
-                        const pLogs = (logs || []).filter(l => l.user_id === p.id);
-                        const inLog = pLogs.find(l => String(l.tipe).toUpperCase().includes('IN'));
-                        const outLog = pLogs.find(l => String(l.tipe).toUpperCase().includes('OUT'));
-                        const isLeave = (leaves || []).some(l => l.user_id === p.id && String(l.status || '').toUpperCase() === 'APPROVED');
-
-                        if (inLog) {
-                            hadir.push({
-                                username: p.username,
-                                nama: p.nama,
-                                shift: inLog.shift_label || '-',
-                                jamClockIn: inLog.waktu_wita,
-                                jamClockOut: outLog ? outLog.waktu_wita : '',
-                                sudahClockOut: Boolean(outLog),
-                                statusWaktu: inLog.in_radius === false ? 'Luar Radius' : 'Tepat Waktu'
-                            });
-                        } else if (isLeave) {
-                            izin.push({ username: p.username, nama: p.nama });
-                        } else {
-                            belumClockIn.push({ username: p.username, nama: p.nama, shift: 'Shift', jamMasuk: '08:45' });
-                        }
-                    });
-
-                    return { status: 'success', data: { tanggal: tgl, hadir, belumClockIn, libur: [], izin } };
-                }
-
-                if (action === 'koreksiAbsenHarianAdmin') {
-                    const { data: prof } = await sb.from('profiles').select('id, username, nama').eq('username', payload.username).single();
-                    if (!prof) return { status: 'error', message: 'Profil tidak ditemukan.' };
-                    if (payload.jamClockIn) {
-                        await sb.from('attendance_logs').insert({
-                            user_id: prof.id, username: prof.username, nama: prof.nama,
-                            tipe: 'CLOCK_IN', tanggal_wita: payload.tanggalStr, waktu_wita: `${payload.jamClockIn}:00`,
-                            in_radius: true, alasan_luar_radius: payload.catatanAdmin || 'Koreksi Admin'
-                        });
-                    }
-                    if (payload.jamClockOut) {
-                        await sb.from('attendance_logs').insert({
-                            user_id: prof.id, username: prof.username, nama: prof.nama,
-                            tipe: 'CLOCK_OUT', tanggal_wita: payload.tanggalStr, waktu_wita: `${payload.jamClockOut}:00`,
-                            in_radius: true, alasan_luar_radius: payload.catatanAdmin || 'Koreksi Admin'
-                        });
-                    }
-                    return { status: 'success', message: 'Absensi berhasil dikoreksi.' };
-                }
-
-                if (action === 'getRekapFotoRadiusAdmin') {
-                    let q = sb.from('attendance_logs').select('*').order('created_at', { ascending: false }).limit(100);
-                    if (payload.filterMode === 'outside') q = q.eq('in_radius', false);
-                    const { data, error } = await q;
-                    if (error) throw error;
-                    return {
-                        status: 'success',
-                        data: (data || []).map(r => ({
-                            nama: r.nama,
-                            username: r.username,
-                            tanggal: r.tanggal_wita,
-                            waktu: r.waktu_wita,
-                            tipe: String(r.tipe).toUpperCase().includes('OUT') ? 'Clock Out' : 'Clock In',
-                            shift: r.shift_label || '-',
-                            statusRadius: r.in_radius === false ? 'Di Luar Radius' : 'Dalam Radius',
-                            statusWaktu: r.jarak_meter !== null ? `Jarak: ${r.jarak_meter} m` : '-',
-                            keterangan: r.alasan_luar_radius || '-',
-                            fotoThumb: r.foto_url || '',
-                            fotoLink: r.foto_url || '#',
-                            lokasiUrl: (r.lat && r.lng) ? `https://maps.google.com/?q=${r.lat},${r.lng}` : '-'
-                        }))
-                    };
-                }
-
-                if (action === 'getRiwayatTukarShiftAdmin') {
-                    const { data: swaps } = await sb.from('shift_swaps').select('*').order('created_at', { ascending: false }).limit(100);
-                    const { data: profs } = await sb.from('profiles').select('id, nama');
-                    return {
-                        status: 'success',
-                        data: (swaps || []).map(s => {
-                            const reqP = (profs || []).find(p => p.id === s.requester_id) || {};
-                            const tgtP = (profs || []).find(p => p.id === s.target_id) || {};
-                            return {
-                                tanggal: s.tanggal_shift,
-                                tanggalPasangan: s.tanggal_pasangan,
-                                pengajuNama: reqP.nama || '-',
-                                targetNama: tgtP.nama || '-',
-                                shiftPengaju: 'Shift',
-                                shiftTarget: 'Shift',
-                                alasan: s.alasan || '-',
-                                status: s.status || 'Pending',
-                                waktuRespon: String(s.created_at || '').slice(0, 10)
-                            };
-                        })
-                    };
-                }
-
-                if (action === 'getRekapAbsen') {
-                    const { data: profs } = await sb.from('profiles').select('id, username, nama');
-                    const { data: logs } = await sb.from('attendance_logs').select('*').gte('tanggal_wita', payload.startStr).lte('tanggal_wita', payload.endStr);
-                    const { data: leaves } = await sb.from('leave_requests').select('*').gte('tanggal_mulai', payload.startStr).lte('tanggal_selesai', payload.endStr);
-                    const data = (profs || []).map(p => {
-                        const pLogs = (logs || []).filter(l => l.user_id === p.id && String(l.tipe).toUpperCase().includes('IN'));
-                        const luar = pLogs.filter(l => l.in_radius === false).length;
-                        const izinHari = (leaves || []).filter(l => l.user_id === p.id && String(l.status).toUpperCase() === 'APPROVED').length;
-                        return { username: p.username, nama: p.nama, hadir: pLogs.length, terlambatKali: 0, menitTerlambat: 0, luarRadius: luar, izinHari };
-                    });
-                    return { status: 'success', data };
-                }
-
-                return { status: 'error', message: `Action tidak dikenali: ${action}` };
-            } catch (err) {
-                console.error('Supabase apiCall error:', err);
-                return { status: 'error', message: err.message || String(err) };
-            }
-        }
-
-        // ================= UI & DASHBOARD LOGIC =================
-        if (typeof lucide !== 'undefined') lucide.createIcons();
-
-        function hasAdminAccess(role) {
-            const r = String(role || '').trim().toLowerCase();
-            return r === 'admin' || r === 'owner';
-        }
-
-        function getTodayWitaStr() {
-            return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Makassar' });
-        }
-
-        function jamToMinClient(jamStr) {
-            if (!jamStr) return null;
-            const m = String(jamStr).trim().match(/(\d{1,2})[:.](\d{2})/);
-            if (!m) return null;
-            return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
-        }
-
-        function getNowMinutesWita() {
-            const parts = new Date().toLocaleTimeString('en-GB', {
-                timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit', hour12: false
-            }).split(':');
-            return parts.length < 2 ? null : parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
-        }
-
-        function togglePasswordVisibility(inputId, iconId) {
-            const inp = document.getElementById(inputId);
-            if (!inp) return;
-            const isPwd = inp.type === 'password';
-            inp.type = isPwd ? 'text' : 'password';
-            const icon = document.getElementById(iconId);
-            if (icon && typeof lucide !== 'undefined') {
-                icon.setAttribute('data-lucide', isPwd ? 'eye-off' : 'eye');
-                lucide.createIcons();
-            }
-        }
-
-        function formatRupiah(num) {
-            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(num || 0));
-        }
-
-        function toggleAuthMode(mode) {
-            document.getElementById('loginForm').classList.toggle('hide', mode === 'register');
-            document.getElementById('registerForm').classList.toggle('hide', mode !== 'register');
-        }
-
         window.onload = async function () {
-            const cfg = await apiCall('getAppConfig');
-            if (cfg && cfg.status === 'success' && cfg.data) {
-                appGlobalConfig = cfg.data;
-                document.getElementById('geoStatus').checked = Boolean(cfg.data.geoAktif);
-                document.getElementById('geoRadius').value = cfg.data.geoRadius || 100;
-            }
+            const { data: geo } = await sb.from('geofence_config').select('*').eq('id', 1).maybeSingle();
+            appGlobalConfig = {
+                geoLat: geo?.lat ?? -2.3340669,
+                geoLng: geo?.lng ?? 115.4596245,
+                geoRadius: geo?.radius_meters ?? 100
+            };
 
             setInterval(() => {
                 const el = document.getElementById('liveClock');
@@ -1408,261 +622,188 @@
             if (session) {
                 const prof = await getActiveProfile();
                 if (prof && String(prof.status_akun).toUpperCase() === 'AKTIF') {
-                    currentUser = { id: prof.id, username: prof.username, nama: prof.nama, role: String(prof.role || 'STAFF').toLowerCase(), status: prof.status_akun };
+                    currentUser = prof;
                     localStorage.setItem(CACHE_KEY, JSON.stringify(currentUser));
                     enterApp();
-                    return;
-                }
-            }
-
-            const cached = localStorage.getItem(CACHE_KEY);
-            if (cached) {
-                try {
-                    currentUser = JSON.parse(cached);
-                    if (currentUser && currentUser.username) enterApp();
-                } catch (_) {
-                    localStorage.removeItem(CACHE_KEY);
                 }
             }
         };
 
+        async function handleLogin(e) {
+            e.preventDefault();
+            const rawUser = document.getElementById('loginUsername').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+            const email = rawUser.includes('@') ? rawUser : `${rawUser}@mahesa.local`;
+            const btn = document.getElementById('btnLogin');
+            btn.innerHTML = '<span>Memeriksa...</span>';
+
+            const { data, error } = await sb.auth.signInWithPassword({ email, password });
+            btn.innerHTML = '<span>Masuk Sekarang</span>';
+            if (error) return Swal.fire({ icon: 'error', title: 'Login Gagal', text: 'Username atau password salah.' });
+
+            const { data: prof } = await sb.from('profiles').select('*').eq('id', data.user.id).single();
+            if (!prof || String(prof.status_akun).toUpperCase() !== 'AKTIF') {
+                return Swal.fire({ icon: 'error', title: 'Akses Ditolak', text: 'Profil tidak aktif atau belum terdaftar.' });
+            }
+            currentUser = prof;
+            localStorage.setItem(CACHE_KEY, JSON.stringify(currentUser));
+            enterApp();
+        }
+
         function enterApp() {
-            const dispName = (currentUser && (currentUser.nama || currentUser.username)) || 'User';
-            const dispRole = (currentUser && currentUser.role) || 'staff';
+            const dispName = currentUser.nama || currentUser.username;
+            const dispRole = String(currentUser.role || 'staff').toLowerCase();
             document.getElementById('userNameDisplay').innerText = dispName;
             document.getElementById('userNameSidebar').innerText = dispName;
             document.getElementById('userRoleBadge').innerText = dispRole;
             document.getElementById('userRoleBadgeSidebar').innerText = dispRole;
 
-            const showAdmin = hasAdminAccess(dispRole);
+            const showAdmin = hasAdminAccess(currentUser.role, currentUser.divisi);
             document.getElementById('btnNavAdmin').classList.toggle('hide', !showAdmin);
             document.getElementById('btnSideAdmin').classList.toggle('hide', !showAdmin);
-
             document.getElementById('akunNewUsername').value = currentUser.username || '';
-            if (!activeHarianDate) activeHarianDate = getTodayWitaStr();
-            document.getElementById('harianTanggalPicker').value = activeHarianDate;
+
+            const slipInp = document.getElementById('slipBulan');
+            if (slipInp && !slipInp.value) slipInp.value = getNowWita().tanggal.slice(0, 7);
 
             document.getElementById('loginScreen').classList.add('hide');
             document.getElementById('appScreen').classList.remove('hide');
-
-            const slipInp = document.getElementById('slipBulan');
-            if (slipInp && !slipInp.value) slipInp.value = new Date().toISOString().substring(0, 7);
             if (typeof lucide !== 'undefined') lucide.createIcons();
             syncDashboard();
         }
 
         function switchTab(tabName) {
+            if (tabName === 'Admin' && !hasAdminAccess(currentUser?.role, currentUser?.divisi)) return;
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hide'));
             ['Home', 'Tukar', 'Izin', 'Slip', 'Akun', 'Admin'].forEach(t => {
-                const btnMob = document.getElementById('btnNav' + t);
-                if (btnMob) { btnMob.classList.remove('nav-active-mobile', 'text-red-800'); btnMob.classList.add('text-gray-400'); }
-                const btnSide = document.getElementById('btnSide' + t);
-                if (btnSide) { btnSide.classList.remove('nav-active-desktop'); btnSide.classList.add('text-red-100', 'hover:bg-red-900'); }
+                const m = document.getElementById('btnNav' + t);
+                const s = document.getElementById('btnSide' + t);
+                if (m) { m.classList.remove('nav-active-mobile'); m.classList.add('text-gray-400'); }
+                if (s) { s.classList.remove('nav-active-desktop'); s.classList.add('text-red-100', 'hover:bg-red-900'); }
             });
             document.getElementById('tab' + tabName).classList.remove('hide');
-            const actMob = document.getElementById('btnNav' + tabName);
-            if (actMob) { actMob.classList.remove('text-gray-400'); actMob.classList.add('nav-active-mobile'); }
-            const actSide = document.getElementById('btnSide' + tabName);
-            if (actSide) { actSide.classList.remove('text-red-100', 'hover:bg-red-900'); actSide.classList.add('nav-active-desktop'); }
+            document.getElementById('btnNav' + tabName)?.classList.add('nav-active-mobile');
+            document.getElementById('btnSide' + tabName)?.classList.add('nav-active-desktop');
 
-            if (tabName === 'Home' || tabName === 'Izin' || tabName === 'Tukar') syncDashboard();
-            if (tabName === 'Admin' && currentUser && hasAdminAccess(currentUser.role)) {
-                syncAdmin();
-                setTimeout(() => { initAdminMap(); if (typeof lucide !== 'undefined') lucide.createIcons(); }, 250);
-            }
-        }
-
-        function switchAdminSubTab(sub) {
-            ['Harian', 'Geo', 'Karyawan', 'Shift', 'TukarLog', 'FotoRadius', 'Izin', 'Gaji', 'Rekap'].forEach(s => {
-                document.getElementById('admin' + s + 'Box').classList.add('hide');
-                const btn = document.getElementById('btnSubTab' + s);
-                btn.classList.remove('bg-red-50', 'text-red-800', 'border-red-100');
-                btn.classList.add('bg-white', 'text-gray-600', 'border-gray-200');
-            });
-            document.getElementById('admin' + sub + 'Box').classList.remove('hide');
-            const active = document.getElementById('btnSubTab' + sub);
-            active.classList.remove('bg-white', 'text-gray-600', 'border-gray-200');
-            active.classList.add('bg-red-50', 'text-red-800', 'border-red-100');
-            if (sub === 'Geo') setTimeout(() => initAdminMap(), 200);
-            if (sub === 'FotoRadius') loadFotoRadiusAdmin();
-            if (sub === 'TukarLog') loadTukarLogAdmin();
-            if (sub === 'Harian') loadRingkasanHarianAdmin(activeHarianDate);
-        }
-
-        async function handleLogin(e) {
-            e.preventDefault();
-            const u = document.getElementById('loginUsername').value;
-            const p = document.getElementById('loginPassword').value;
-            const btn = document.getElementById('btnLogin');
-            btn.innerHTML = '<span>Memeriksa...</span>';
-            const res = await apiCall('prosesLogin', { username: u, password: p });
-            btn.innerHTML = '<span>Masuk Sekarang</span>';
-            if (res && res.status === 'success' && res.user) {
-                currentUser = res.user;
-                localStorage.setItem(CACHE_KEY, JSON.stringify(currentUser));
-                enterApp();
+            if (tabName === 'Admin') {
+                setTimeout(() => initAdminMap(), 200);
+                loadPendingLeavesAdmin();
             } else {
-                Swal.fire({ icon: 'error', title: 'Login Gagal', text: res ? res.message : 'Cek kembali akun Anda' });
+                syncDashboard();
             }
-        }
-
-        function handleRegister() {
-            Swal.fire({ icon: 'info', title: 'Pendaftaran Akun', text: 'Pembuatan akun baru dilakukan oleh Owner/Admin di Supabase Auth.' });
-        }
-
-        async function handleUpdateAkunMandiri(e) {
-            e.preventDefault();
-            const newU = document.getElementById('akunNewUsername').value;
-            const oldP = document.getElementById('akunOldPassword').value;
-            const newP = document.getElementById('akunNewPassword').value;
-            Swal.fire({ title: 'Memperbarui Akun...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-            const res = await apiCall('updateAkunMandiri', { currentPassword: oldP, newUsername: newU, newPassword: newP });
-            if (res && res.status === 'success' && res.user) {
-                currentUser = res.user;
-                localStorage.setItem(CACHE_KEY, JSON.stringify(currentUser));
-                document.getElementById('akunOldPassword').value = '';
-                document.getElementById('akunNewPassword').value = '';
-                Swal.fire({ icon: 'success', title: 'Berhasil', text: res.message, timer: 1600, showConfirmButton: false });
-                enterApp();
-            } else {
-                Swal.fire({ icon: 'error', title: 'Gagal', text: res ? res.message : 'Gagal memperbarui akun' });
-            }
-        }
-
-        async function logout() {
-            await apiCall('logout');
-            currentUser = null;
-            localStorage.removeItem(CACHE_KEY);
-            document.getElementById('loginForm').reset();
-            document.getElementById('appScreen').classList.add('hide');
-            document.getElementById('loginScreen').classList.remove('hide');
-            switchTab('Home');
         }
 
         function renderShiftBannerAndButtons() {
             const selVal = document.getElementById('shiftSelectToday').value;
-            const activeShift = selVal || (jadwalDbToday ? jadwalDbToday.shift : 'Tanpa Jadwal');
-            const jamMasuk = selVal === 'Pagi' ? '08:45' : selVal === 'Middle' ? '11:00' : selVal === 'Malam' ? '16:00' : selVal === 'LIBUR' ? '' : (jadwalDbToday ? jadwalDbToday.jamMasuk : '');
-            const jamPulang = selVal === 'Pagi' ? '17:00' : selVal === 'Middle' ? '21:00' : selVal === 'Malam' ? '23:00' : selVal === 'LIBUR' ? '' : (jadwalDbToday ? jadwalDbToday.jamPulang : '');
+            const preset = SHIFT_PRESETS[selVal];
+            const activeShift = selVal || jadwalDbToday?.shift || 'Tanpa Jadwal';
+            const jamMasuk = preset?.jamMasuk || jadwalDbToday?.jamMasuk || '';
+            const jamPulang = preset?.jamPulang || jadwalDbToday?.jamPulang || '';
 
-            const dispEl = document.getElementById('shiftTodayDisplay');
+            const disp = document.getElementById('shiftTodayDisplay');
             const btnIn = document.getElementById('btnClockIn');
             const lblIn = document.getElementById('btnClockInLabel');
             const btnOut = document.getElementById('btnClockOut');
-            document.getElementById('batasClockOutInfo').innerText = 'Batas maksimal Clock Out hari ini: ' + batasClockOutHariIni + ' WITA';
 
             if (String(activeShift).toUpperCase() === 'LIBUR' && !isSabtuLintasMinggu) {
-                dispEl.innerText = 'LIBUR (Tidak Ada Jam Kerja)';
+                disp.innerText = 'LIBUR (Tidak Ada Jam Kerja)';
                 btnIn.disabled = true; btnOut.disabled = true;
                 return;
             }
             btnIn.disabled = false; btnOut.disabled = false;
-            dispEl.innerText = (jamMasuk && jamPulang) ? `${activeShift} (${jamMasuk} - ${jamPulang})` : activeShift;
-            lblIn.innerText = clockInTodayLate ? 'Clock In (Terlambat)' : 'Clock In';
-        }
+            disp.innerText = (jamMasuk && jamPulang) ? `${activeShift} (${jamMasuk} - ${jamPulang})` : activeShift;
 
-        function onShiftSelectTodayChange() { renderShiftBannerAndButtons(); }
+            const mMasuk = jamToMinClient(jamMasuk);
+            const mNow = getNowMinutesWita();
+            const isLate = (mMasuk !== null && mNow !== null && mNow > mMasuk + 15) || clockInTodayLate;
+
+            if (isLate && lastAbsenToday !== 'Clock In') {
+                btnIn.className = 'bg-purple-700 hover:bg-purple-800 active:scale-[0.98] text-white py-4 px-2 rounded-xl font-semibold transition-all shadow-md flex flex-col items-center justify-center gap-1.5 text-sm sm:text-base text-center';
+                lblIn.innerText = 'Terlambat';
+            } else {
+                btnIn.className = 'bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white py-4 px-2 rounded-xl font-semibold transition-all shadow-md flex flex-col items-center justify-center gap-1.5 text-sm sm:text-base text-center';
+                lblIn.innerText = 'Jam Masuk';
+            }
+        }
 
         async function syncDashboard() {
             if (!currentUser) return;
-            renderShiftBannerAndButtons();
-            const res = await apiCall('getDashboardData', {});
-            if (!res) return;
-            if (res.status === 'inactive') {
-                Swal.fire({ icon: 'error', title: 'Sesi Berakhir', text: res.message }).then(() => logout());
-                return;
+            const { tanggal } = getNowWita();
+            const { data: shifts } = await sb.from('shift_schedules').select('*').order('id');
+            if (shifts && shifts[0]) {
+                jadwalDbToday = {
+                    shift: shifts[0].nama_shift,
+                    jamMasuk: String(shifts[0].jam_masuk || '').slice(0, 5),
+                    jamPulang: String(shifts[0].jam_pulang || '').slice(0, 5)
+                };
             }
-            if (res.status !== 'success' || !res.data) return;
 
-            jadwalDbToday = res.data.jadwalHariIni || null;
-            lastAbsenToday = res.data.statusAbsenHariIni || 'Belum Absen';
+            const { data: logs } = await sb.from('attendance_logs').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false }).limit(50);
+            const todayLogs = (logs || []).filter(r => r.tanggal_wita === tanggal);
+            const hasIn = todayLogs.some(r => String(r.tipe).toUpperCase().includes('IN'));
+            const hasOut = todayLogs.some(r => String(r.tipe).toUpperCase().includes('OUT'));
+            lastAbsenToday = hasOut ? 'Jam Keluar' : (hasIn ? 'Clock In' : 'Belum Absen');
+            clockInTodayLate = todayLogs.some(r => String(r.tipe).toUpperCase().includes('IN') && Number(r.menit_terlambat || 0) > 0);
             document.getElementById('statusAbsenBadge').innerText = lastAbsenToday;
             renderShiftBannerAndButtons();
 
-            const rekanSel = document.getElementById('tukarTargetUser');
-            rekanSel.innerHTML = '<option value="">-- Pilih Rekan Kerja --</option>';
-            (res.data.rekanList || []).forEach(rk => {
-                rekanSel.innerHTML += `<option value="${rk.username}">${rk.nama} (@${rk.username})</option>`;
-            });
-
-            const masukBox = document.getElementById('tukarMasukList');
-            masukBox.innerHTML = (res.data.tukarMasuk || []).length === 0
-                ? '<div class="text-center py-4 text-gray-400 text-sm">Tidak ada permintaan tukar shift masuk.</div>'
-                : res.data.tukarMasuk.map(item => `
-                    <div class="p-4 border border-amber-200 rounded-xl bg-amber-50/40 space-y-2.5">
-                        <p class="text-sm font-bold text-gray-900">${item.pengajuNama} (@${item.pengajuUsername}) • ${item.tanggal}</p>
-                        <p class="text-xs text-gray-700 bg-white p-2 rounded-lg">"${item.alasan}"</p>
-                        <div class="flex gap-2">
-                            <button onclick="prosesTukarShift(${item.rowId}, 'APPROVED')" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg text-xs font-semibold">ACC</button>
-                            <button onclick="prosesTukarShift(${item.rowId}, 'REJECTED')" class="flex-1 bg-rose-600 text-white py-2 rounded-lg text-xs font-semibold">Tolak</button>
-                        </div>
-                    </div>`).join('');
-
-            const sayaBox = document.getElementById('tukarSayaList');
-            sayaBox.innerHTML = (res.data.tukarSaya || []).length === 0
-                ? '<div class="text-center py-4 text-gray-400 text-sm">Belum ada riwayat tukar shift.</div>'
-                : res.data.tukarSaya.map(item => `
-                    <div class="p-3.5 border border-gray-100 rounded-xl bg-white flex justify-between items-center">
-                        <div><p class="text-sm font-semibold">${item.tanggal} • ${item.pengajuNama} ↔ ${item.targetNama}</p><p class="text-xs text-gray-500">${item.alasan}</p></div>
-                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-gray-100">${item.status}</span>
-                    </div>`).join('');
-
-            const hist = document.getElementById('historyList');
-            hist.innerHTML = (res.data.riwayatAbsen || []).length === 0
+            // Privasi Foto: hanya Admin/Owner/Management
+            const canSeePhoto = hasAdminAccess(currentUser.role, currentUser.divisi);
+            document.getElementById('historyList').innerHTML = (logs || []).length === 0
                 ? '<div class="text-center py-6 text-gray-400 text-sm">Belum ada absen.</div>'
-                : res.data.riwayatAbsen.map(item => `
-                    <div class="p-3.5 border border-gray-100 rounded-xl flex justify-between items-center bg-white">
-                        <div>
-                            <p class="text-sm font-semibold text-gray-800">${item.tipe} - <span class="text-xs text-gray-500">${item.shift}</span> ${item.fotoUrl && item.fotoUrl !== '-' ? `<a href="${item.fotoUrl}" target="_blank" class="ml-1.5 text-red-800 underline text-xs">Foto</a>` : ''}</p>
-                            <p class="text-xs text-gray-500">${item.tanggal} • ${item.statusRadius}</p>
-                        </div>
-                        <span class="text-sm font-bold ${item.tipe === 'Clock In' ? 'text-emerald-700' : 'text-rose-700'}">${item.waktu}</span>
-                    </div>`).join('');
-
-            const izinBox = document.getElementById('izinHistoryList');
-            izinBox.innerHTML = (res.data.riwayatIzin || []).length === 0
-                ? '<div class="text-center py-6 text-gray-400 text-sm">Belum ada pengajuan izin.</div>'
-                : res.data.riwayatIzin.map(item => `
-                    <div class="p-3.5 border border-gray-100 rounded-xl flex justify-between items-center bg-white">
-                        <div><p class="text-sm font-semibold">${item.mulai} s/d ${item.selesai}</p><p class="text-xs text-gray-500">${item.alasan}</p></div>
-                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-gray-100">${item.status}</span>
-                    </div>`).join('');
-
-            if (hasAdminAccess(currentUser.role)) {
-                const admIzin = document.getElementById('adminIzinList');
-                admIzin.innerHTML = (res.data.pendingIzinAdmin || []).length === 0
-                    ? '<div class="text-center py-4 text-gray-400 text-sm">Tidak ada izin pending.</div>'
-                    : res.data.pendingIzinAdmin.map(item => `
-                        <div class="p-4 border border-gray-100 rounded-xl bg-white space-y-2.5">
-                            <p class="text-sm font-bold">${item.nama} (@${item.username}) • ${item.mulai} s/d ${item.selesai}</p>
-                            <p class="text-xs text-gray-600 bg-gray-50 p-2 rounded-lg">"${item.alasan}"</p>
-                            <div class="flex gap-2">
-                                <button onclick="prosesIzin(${item.rowId}, 'APPROVED')" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg text-xs font-semibold">ACC</button>
-                                <button onclick="prosesIzin(${item.rowId}, 'REJECTED')" class="flex-1 bg-rose-600 text-white py-2 rounded-lg text-xs font-semibold">Tolak</button>
+                : logs.map(item => {
+                    const tipeLabel = String(item.tipe).toUpperCase().includes('OUT') ? 'Keluar' : 'Masuk';
+                    const areaLabel = item.in_radius === false ? 'Di luar area Mahesa' : 'Dalam lingkup Mahesa';
+                    const fotoLink = (canSeePhoto && item.foto_url) ? `<a href="${item.foto_url}" target="_blank" class="ml-1.5 text-red-800 underline text-xs">Foto</a>` : '';
+                    return `
+                        <div class="p-3.5 border border-gray-100 rounded-xl flex justify-between items-center bg-white">
+                            <div>
+                                <p class="text-sm font-semibold text-gray-800">${tipeLabel} ${fotoLink}</p>
+                                <p class="text-xs text-gray-500">${item.tanggal_wita} • ${areaLabel}</p>
                             </div>
-                        </div>`).join('');
-            }
-        }
+                            <span class="text-sm font-bold ${tipeLabel === 'Masuk' ? 'text-emerald-700' : 'text-rose-700'}">${item.waktu_wita}</span>
+                        </div>`;
+                }).join('');
 
-        async function handleAjukanTukarShift(e) {
-            e.preventDefault();
-            const res = await apiCall('ajukanTukarShift', {
-                tanggalShift: document.getElementById('tukarTanggal').value,
-                tanggalPasangan: document.getElementById('tukarTanggalPasangan').value,
-                targetUsername: document.getElementById('tukarTargetUser').value,
-                alasan: document.getElementById('tukarAlasan').value
-            });
-            if (res.status === 'success') {
-                Swal.fire({ icon: 'success', title: 'Terkirim', text: res.message, timer: 1500, showConfirmButton: false });
-                document.getElementById('formTukarShift').reset();
-                syncDashboard();
-            } else Swal.fire({ icon: 'error', title: 'Gagal', text: res.message });
-        }
+            // Filter rekan tukar shift sesuai divisi
+            const { data: rekan } = await sb.from('profiles').select('id, username, nama, divisi, status_akun').neq('id', currentUser.id).eq('status_akun', 'AKTIF');
+            const myDiv = String(currentUser.divisi || '').toUpperCase();
+            const rekanFiltered = (rekan || []).filter(r => !myDiv || myDiv === 'MANAGEMENT' || String(r.divisi || '').toUpperCase() === myDiv);
+            document.getElementById('tukarTargetUser').innerHTML = '<option value="">-- Pilih Rekan Kerja --</option>' +
+                rekanFiltered.map(r => `<option value="${r.id}">${r.nama} (@${r.username})</option>`).join('');
 
-        async function prosesTukarShift(rowId, keputusan) {
-            const res = await apiCall('responTukarShift', { rowId, keputusan });
-            if (res.status === 'success') { Swal.fire({ icon: 'success', title: 'Selesai', text: res.message, timer: 1400, showConfirmButton: false }); syncDashboard(); }
-            else Swal.fire({ icon: 'error', title: 'Gagal', text: res.message });
+            // Izin saya
+            const { data: leaves } = await sb.from('leave_requests').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false });
+            document.getElementById('izinHistoryList').innerHTML = (leaves || []).length === 0
+                ? '<div class="text-center py-6 text-gray-400 text-sm">Belum ada pengajuan izin.</div>'
+                : leaves.map(l => `
+                    <div class="p-3.5 border border-gray-100 rounded-xl flex justify-between items-center bg-white">
+                        <div><p class="text-sm font-semibold">${l.tanggal_mulai} s/d ${l.tanggal_selesai}</p><p class="text-xs text-gray-500">${l.alasan}</p></div>
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-gray-100">${l.status || 'PENDING'}</span>
+                    </div>`).join('');
+
+            // Tukar shift masuk & riwayat
+            const { data: swaps } = await sb.from('shift_swaps').select('*').or(`requester_id.eq.${currentUser.id},target_id.eq.${currentUser.id}`).order('created_at', { ascending: false });
+            const masuk = (swaps || []).filter(s => s.target_id === currentUser.id && String(s.status).toUpperCase() === 'PENDING');
+            document.getElementById('tukarMasukList').innerHTML = masuk.length === 0
+                ? '<div class="text-center py-4 text-gray-400 text-sm">Tidak ada permintaan tukar shift masuk.</div>'
+                : masuk.map(s => `
+                    <div class="p-3.5 border border-amber-200 rounded-xl bg-amber-50/40 space-y-2">
+                        <p class="text-xs font-bold">Tanggal: ${s.tanggal_shift} ${s.tanggal_pasangan ? '(Libur: ' + s.tanggal_pasangan + ')' : ''}</p>
+                        <p class="text-xs text-gray-700">${s.alasan || '-'}</p>
+                        <div class="flex gap-2">
+                            <button onclick="responTukar(${s.id}, 'APPROVED')" class="flex-1 bg-emerald-600 text-white py-1.5 rounded-lg text-xs font-semibold">ACC</button>
+                            <button onclick="responTukar(${s.id}, 'REJECTED')" class="flex-1 bg-rose-600 text-white py-1.5 rounded-lg text-xs font-semibold">Tolak</button>
+                        </div>
+                    </div>`).join('');
+
+            document.getElementById('tukarSayaList').innerHTML = (swaps || []).length === 0
+                ? '<div class="text-center py-4 text-gray-400 text-sm">Belum ada riwayat tukar shift.</div>'
+                : swaps.map(s => `
+                    <div class="p-3 border border-gray-100 rounded-xl bg-white flex justify-between items-center">
+                        <div><p class="text-xs font-semibold">${s.tanggal_shift}</p><p class="text-xs text-gray-500">${s.alasan || '-'}</p></div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-gray-100">${s.status}</span>
+                    </div>`).join('');
         }
 
         function triggerCamera(tipe) {
@@ -1680,9 +821,8 @@
                 img.onload = () => {
                     const canvas = document.createElement('canvas');
                     const maxW = 600;
-                    const scale = img.width > maxW ? (maxW / img.width) : 1;
-                    canvas.width = img.width * scale;
-                    canvas.height = img.height * scale;
+                    const scale = img.width > maxW ? maxW / img.width : 1;
+                    canvas.width = img.width * scale; canvas.height = img.height * scale;
                     canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
                     const b64 = canvas.toDataURL('image/jpeg', 0.6).split(',')[1];
                     navigator.geolocation.getCurrentPosition(
@@ -1697,318 +837,203 @@
         }
 
         async function kirimAbsen(b64, lat, lng, alasan) {
-            const shiftOv = document.getElementById('shiftSelectToday').value || '';
-            const res = await apiCall('catatAbsen', { tipe: currentAbsenType, base64Data: b64, lat, lng, alasan, shiftOverride: shiftOv });
-            document.getElementById('cameraInput').value = '';
-            if (res.status === 'success') {
-                Swal.fire({ icon: 'success', title: 'Absensi Berhasil', text: res.message, confirmButtonColor: '#991b1b' });
-                syncDashboard();
-            } else if (res.status === 'out_of_radius') {
-                const r = await Swal.fire({ title: 'Di Luar Radius Mahesa', text: res.message, icon: 'warning', showCancelButton: true, confirmButtonText: 'Isi Alasan' });
+            const { tanggal, waktu } = getNowWita();
+            const jarak = haversineMeters(lat, lng, appGlobalConfig.geoLat, appGlobalConfig.geoLng);
+            const inRadius = jarak === null ? true : jarak <= (appGlobalConfig.geoRadius || 100);
+            if (!inRadius && !alasan) {
+                const r = await Swal.fire({ title: 'Di Luar Area Mahesa', text: `Jarak ${jarak} m`, icon: 'warning', showCancelButton: true, confirmButtonText: 'Isi Alasan' });
                 if (r.isConfirmed) {
                     const inp = await Swal.fire({ title: 'Alasan Di Luar Radius', input: 'text', showCancelButton: true });
-                    if (inp.isConfirmed && inp.value) kirimAbsen(b64, lat, lng, inp.value);
+                    if (inp.isConfirmed && inp.value) return kirimAbsen(b64, lat, lng, inp.value);
                 }
-            } else {
-                Swal.fire({ icon: 'error', title: 'Gagal', text: res.message });
+                document.getElementById('cameraInput').value = '';
+                return;
             }
+
+            let fotoPath = null, fotoUrl = null;
+            const blob = dataUrlToBlob(b64);
+            if (blob) {
+                fotoPath = `${currentUser.username}/${tanggal}_${Date.now()}.jpg`;
+                const { error: upErr } = await sb.storage.from('absensi-selfie').upload(fotoPath, blob, { contentType: 'image/jpeg', upsert: false });
+                if (upErr) { Swal.close(); return Swal.fire({ icon: 'error', title: 'Upload Gagal', text: upErr.message }); }
+                fotoUrl = sb.storage.from('absensi-selfie').getPublicUrl(fotoPath).data.publicUrl;
+            }
+
+            const selVal = document.getElementById('shiftSelectToday').value;
+            const jamMasukStr = SHIFT_PRESETS[selVal]?.jamMasuk || jadwalDbToday?.jamMasuk || '';
+            const mMasuk = jamToMinClient(jamMasukStr);
+            const mNow = getNowMinutesWita();
+            const isIn = !String(currentAbsenType).toUpperCase().includes('OUT');
+            const menitTerlambat = (isIn && mMasuk !== null && mNow !== null && mNow > mMasuk + 15) ? (mNow - mMasuk) : 0;
+
+            const { error } = await sb.from('attendance_logs').insert({
+                user_id: currentUser.id,
+                username: currentUser.username,
+                nama: currentUser.nama,
+                tipe: isIn ? 'CLOCK_IN' : 'CLOCK_OUT',
+                tanggal_wita: tanggal,
+                waktu_wita: waktu,
+                lat, lng,
+                jarak_meter: jarak,
+                in_radius: inRadius,
+                alasan_luar_radius: alasan || null,
+                shift_label: selVal || jadwalDbToday?.shift || null,
+                jam_masuk_jadwal: jamMasukStr ? `${jamMasukStr}:00` : null,
+                menit_terlambat: menitTerlambat,
+                foto_path: fotoPath,
+                foto_url: fotoUrl
+            });
+
+            document.getElementById('cameraInput').value = '';
+            Swal.close();
+            if (error) return Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
+            Swal.fire({ icon: 'success', title: 'Tercatat', text: menitTerlambat > 0 ? `Terlambat ${menitTerlambat} menit.` : 'Absensi tersimpan.', confirmButtonColor: '#991b1b' });
+            syncDashboard();
+        }
+
+        async function handleAjukanTukarShift(e) {
+            e.preventDefault();
+            const { error } = await sb.from('shift_swaps').insert({
+                requester_id: currentUser.id,
+                target_id: document.getElementById('tukarTargetUser').value,
+                tanggal_shift: document.getElementById('tukarTanggal').value,
+                tanggal_pasangan: document.getElementById('tukarTanggalPasangan').value || null,
+                alasan: document.getElementById('tukarAlasan').value,
+                divisi_snapshot: currentUser.divisi || null
+            });
+            if (error) return Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
+            document.getElementById('formTukarShift').reset();
+            Swal.fire({ icon: 'success', title: 'Terkirim', timer: 1400, showConfirmButton: false });
+            syncDashboard();
+        }
+
+        async function responTukar(id, status) {
+            const { error } = await sb.from('shift_swaps').update({ status }).eq('id', id);
+            if (error) return Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
+            syncDashboard();
         }
 
         async function handleIzin(e) {
             e.preventDefault();
-            const res = await apiCall('ajukanIzin', {
-                mulai: document.getElementById('izinMulai').value,
-                selesai: document.getElementById('izinSelesai').value,
+            const { error } = await sb.from('leave_requests').insert({
+                user_id: currentUser.id,
+                tanggal_mulai: document.getElementById('izinMulai').value,
+                tanggal_selesai: document.getElementById('izinSelesai').value,
                 alasan: document.getElementById('izinAlasan').value
             });
-            if (res.status === 'success') { Swal.fire({ icon: 'success', title: 'Terkirim', timer: 1400, showConfirmButton: false }); document.getElementById('formIzin').reset(); syncDashboard(); }
-            else Swal.fire({ icon: 'error', title: 'Gagal', text: res.message });
+            if (error) return Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
+            document.getElementById('formIzin').reset();
+            Swal.fire({ icon: 'success', title: 'Terkirim', timer: 1400, showConfirmButton: false });
+            syncDashboard();
         }
 
-        async function prosesIzin(rowId, status) {
-            const res = await apiCall('prosesIzinAdmin', { rowId, status });
-            if (res.status === 'success') { Swal.fire({ icon: 'success', title: 'Selesai', timer: 1400, showConfirmButton: false }); syncDashboard(); }
+        async function handleUpdateAkunMandiri(e) {
+            e.preventDefault();
+            const newUsername = document.getElementById('akunNewUsername').value.trim().toLowerCase();
+            const newPassword = document.getElementById('akunNewPassword').value;
+
+            const { error: uErr } = await sb.from('profiles').update({ username: newUsername }).eq('id', currentUser.id);
+            if (uErr) return Swal.fire({ icon: 'error', title: 'Gagal', text: uErr.message });
+
+            if (newPassword) {
+                const { error: pErr } = await sb.auth.updateUser({ password: newPassword });
+                if (pErr) return Swal.fire({ icon: 'error', title: 'Gagal Password', text: pErr.message });
+            }
+
+            currentUser.username = newUsername;
+            localStorage.setItem(CACHE_KEY, JSON.stringify(currentUser));
+            document.getElementById('akunOldPassword').value = '';
+            document.getElementById('akunNewPassword').value = '';
+            Swal.fire({ icon: 'success', title: 'Tersimpan', timer: 1400, showConfirmButton: false });
         }
 
         async function downloadSlipPDF() {
             const bulanVal = document.getElementById('slipBulan').value;
             if (!bulanVal) return;
-            const res = await apiCall('getSlipGajiData', { bulanVal });
-            if (res.status !== 'success') return Swal.fire({ icon: 'info', title: 'Info', text: res.message });
-            const d = res.data;
-            document.getElementById('pdfUsername').innerText = d.username;
-            document.getElementById('pdfNama').innerText = d.nama;
-            document.getElementById('pdfPeriode').innerText = d.periode;
-            document.getElementById('pdfStatusBayar').innerText = d.statusBayar;
-            document.getElementById('pdfGapok').innerText = formatRupiah(d.gajiPokok);
-            document.getElementById('pdfBonus').innerText = formatRupiah(d.bonus);
-            document.getElementById('pdfHariKerja').innerText = d.hariKerja + ' hari';
-            document.getElementById('pdfGajiHari').innerText = formatRupiah(d.gajiPerHari);
-            document.getElementById('pdfGajiJam').innerText = formatRupiah(d.gajiPerJam);
-            document.getElementById('pdfGajiMenit').innerText = formatRupiah(d.gajiPerMenit);
-            document.getElementById('pdfPotongan').innerText = formatRupiah(d.potongan);
-            document.getElementById('pdfTotal').innerText = formatRupiah(d.totalDiterima);
-            document.getElementById('pdfTglCetak').innerText = d.tanggalCetak;
-            html2pdf().set({ margin: 0, filename: `Slip_Gaji_${d.username}_${bulanVal}.pdf`, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'a4' } }).from(document.getElementById('slipTemplate')).save();
-        }
-
-        function geserTanggalHarian(delta) {
-            const dt = new Date((activeHarianDate || getTodayWitaStr()) + 'T12:00:00');
-            dt.setDate(dt.getDate() + delta);
-            activeHarianDate = dt.toISOString().substring(0, 10);
-            document.getElementById('harianTanggalPicker').value = activeHarianDate;
-            loadRingkasanHarianAdmin(activeHarianDate);
-        }
-
-        function resetTanggalHarianHariIni() {
-            activeHarianDate = getTodayWitaStr();
-            document.getElementById('harianTanggalPicker').value = activeHarianDate;
-            loadRingkasanHarianAdmin(activeHarianDate);
-        }
-
-        async function bukaFormKoreksiAbsen(username, nama, tanggalStr, jamIn, jamOut) {
-            const r = await Swal.fire({
-                title: 'Edit Clock In / Clock Out',
-                html: `<p class="text-xs text-gray-600 mb-2">${nama} (@${username}) • ${tanggalStr}</p>
-                       <input type="time" id="swalJamIn" value="${jamIn || ''}" class="swal2-input">
-                       <input type="time" id="swalJamOut" value="${jamOut || ''}" class="swal2-input">
-                       <input type="text" id="swalKetAbsen" placeholder="Catatan koreksi" class="swal2-input">`,
-                showCancelButton: true, confirmButtonColor: '#991b1b',
-                preConfirm: () => ({ inVal: document.getElementById('swalJamIn').value, outVal: document.getElementById('swalJamOut').value, ketVal: document.getElementById('swalKetAbsen').value })
-            });
-            if (r.isConfirmed && r.value) {
-                const res = await apiCall('koreksiAbsenHarianAdmin', { username, tanggalStr, jamClockIn: r.value.inVal, jamClockOut: r.value.outVal, catatanAdmin: r.value.ketVal });
-                if (res.status === 'success') { Swal.fire({ icon: 'success', title: 'Tersimpan', timer: 1300, showConfirmButton: false }); loadRingkasanHarianAdmin(tanggalStr); }
+            const { data: pay } = await sb.from('payroll_records').select('*').eq('user_id', currentUser.id).eq('bulan_val', bulanVal).maybeSingle();
+            if (!pay || pay.status_bayar !== 'LUNAS') {
+                return Swal.fire({ icon: 'info', title: 'Belum Dibayarkan', text: 'Slip gaji belum tersedia atau belum ditandai lunas oleh owner/admin.' });
             }
-        }
+            const gapok = Number(pay.gapok || 0);
+            const bonus = Number(pay.bonus || 0);
+            const potongan = Number(pay.potongan || 0);
+            const potMenit = Number(pay.nominal_potongan_menit || 0);
+            const total = gapok + bonus - potongan - potMenit;
 
-        async function syncAdmin() {
-            loadRingkasanHarianAdmin(activeHarianDate || getTodayWitaStr());
-            const kar = await apiCall('getKaryawanList');
-            if (kar.status === 'success') {
-                document.getElementById('adminKaryawanCards').innerHTML = kar.data.map(k => `
-                    <div class="p-3.5 border border-gray-100 rounded-xl bg-white space-y-2">
-                        <div class="flex justify-between"><div><p class="text-sm font-bold">${k.nama} <span class="text-xs text-gray-500">(@${k.username})</span></p></div><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${k.status === 'Aktif' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${k.status}</span></div>
-                        <div class="flex flex-wrap gap-1.5 pt-1 border-t">
-                            <select onchange="ubahRoleKar('${k.username}', this.value)" class="border rounded-lg px-2 py-1 text-xs">
-                                <option value="staff" ${k.role === 'staff' ? 'selected' : ''}>Staff</option>
-                                <option value="admin" ${k.role === 'admin' ? 'selected' : ''}>Admin</option>
-                                <option value="owner" ${k.role === 'owner' ? 'selected' : ''}>Owner</option>
-                            </select>
-                            <button onclick="mulaiEditKar('${k.username}','${k.nama}','${k.role}','${k.status}')" class="bg-blue-100 text-blue-700 px-2.5 py-1 rounded-lg text-xs">Edit</button>
-                            <button onclick="toggleStatusAkun('${k.username}','${k.status === 'Aktif' ? 'Nonaktif' : 'Aktif'}')" class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg text-xs">${k.status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan'}</button>
-                        </div>
-                    </div>`).join('');
-            }
+            document.getElementById('pdfUsername').innerText = currentUser.username;
+            document.getElementById('pdfNama').innerText = currentUser.nama;
+            document.getElementById('pdfPeriode').innerText = bulanVal;
+            document.getElementById('pdfHariKerja').innerText = `${pay.hari_kerja_efektif || 26} hari`;
+            document.getElementById('pdfMenitTelat').innerText = `${pay.menit_potongan || 0} menit`;
+            document.getElementById('pdfStatusBayar').innerText = 'Sudah Dibayar';
+            document.getElementById('pdfGapok').innerText = formatRupiah(gapok);
+            document.getElementById('pdfBonus').innerText = formatRupiah(bonus);
+            document.getElementById('pdfPotongan').innerText = formatRupiah(potongan);
+            document.getElementById('pdfPotonganMenit').innerText = formatRupiah(potMenit);
+            document.getElementById('pdfTotal').innerText = formatRupiah(total);
 
-            const sh = await apiCall('getDaftarJadwalShift');
-            if (sh.status === 'success') {
-                document.getElementById('adminShiftBody').innerHTML = sh.data.map(s => `
-                    <tr class="border-b"><td class="py-2 px-3">${s.rowId}</td><td class="py-2 px-3"><input id="shiftRowSel_${s.rowId}" value="${s.shift}" class="border rounded px-2 py-1 text-xs"></td><td class="py-2 px-3">${s.jamMasuk}</td><td class="py-2 px-3">${s.jamPulang}</td><td class="py-2 px-3 text-center"><button onclick="simpanShiftRow(${s.rowId})" class="bg-red-800 text-white px-3 py-1 rounded-lg text-xs">Simpan</button></td></tr>`).join('');
-            }
-
-            const gj = await apiCall('getDaftarGaji');
-            if (gj.status === 'success') {
-                gajiListCache = gj.data;
-                document.getElementById('adminPilihGajiUser').innerHTML = '<option value="">-- Pilih Karyawan --</option>' + gj.data.map(g => `<option value="${g.username}">${g.nama} (${g.username})</option>`).join('');
-            }
-
-            loadFotoRadiusAdmin();
-            loadTukarLogAdmin();
-        }
-
-        async function loadRingkasanHarianAdmin(tglParam) {
-            const tglTarget = tglParam || activeHarianDate || getTodayWitaStr();
-            activeHarianDate = tglTarget;
-            document.getElementById('harianTanggalLabel').innerText = tglTarget + ' WITA';
-            const res = await apiCall('getRingkasanHarianAdmin', { tanggalTarget: tglTarget });
-            if (!res || res.status !== 'success') return;
-            const d = res.data;
-            document.getElementById('countHadirToday').innerText = d.hadir.length;
-            document.getElementById('countBelumToday').innerText = d.belumClockIn.length;
-            document.getElementById('countLiburToday').innerText = d.libur.length;
-            document.getElementById('countIzinToday').innerText = d.izin.length;
-
-            document.getElementById('listHadirToday').innerHTML = d.hadir.length === 0 ? '<p class="text-gray-400">Belum ada yang Clock In.</p>' : d.hadir.map(x => `
-                <div class="p-2.5 rounded-xl bg-gray-50 flex justify-between items-center gap-2">
-                    <div><p class="font-bold text-gray-800">${x.nama}</p><p class="text-[11px]">In: ${x.jamClockIn} • ${x.sudahClockOut ? 'Out: ' + x.jamClockOut : 'Belum Out'}</p></div>
-                    <button type="button" onclick="bukaFormKoreksiAbsen('${x.username}','${x.nama}','${d.tanggal}','${x.jamClockIn}','${x.jamClockOut}')" class="px-2.5 py-1 rounded-lg bg-red-800 text-white text-[11px] font-semibold">Edit In/Out</button>
-                </div>`).join('');
-
-            document.getElementById('listBelumToday').innerHTML = d.belumClockIn.map(x => `
-                <div class="flex justify-between items-center p-2 rounded-lg bg-amber-50/60">
-                    <span><strong>${x.nama}</strong></span>
-                    <button type="button" onclick="bukaFormKoreksiAbsen('${x.username}','${x.nama}','${d.tanggal}','08:45','')" class="px-2 py-1 rounded-lg bg-red-800 text-white text-[11px] font-semibold">Input In/Out</button>
-                </div>`).join('') || '<p class="text-gray-400">Semua sudah hadir.</p>';
-        }
-
-        async function loadTukarLogAdmin() {
-            const res = await apiCall('getRiwayatTukarShiftAdmin');
-            if (res.status === 'success') {
-                document.getElementById('adminTukarLogList').innerHTML = (res.data || []).map(item => `
-                    <div class="p-3.5 border rounded-xl bg-white space-y-1">
-                        <p class="text-xs font-bold">${item.tanggal} • ${item.pengajuNama} ↔ ${item.targetNama}</p>
-                        <p class="text-[11px] text-gray-500">Status: ${item.status} • ${item.alasan}</p>
-                    </div>`).join('') || '<div class="text-center py-4 text-gray-400 text-sm">Belum ada riwayat.</div>';
-            }
-        }
-
-        async function loadFotoRadiusAdmin() {
-            const mode = document.getElementById('filterFotoRadius').value || 'all';
-            const res = await apiCall('getRekapFotoRadiusAdmin', { filterMode: mode });
-            if (res.status === 'success') {
-                document.getElementById('adminFotoRadiusList').innerHTML = (res.data || []).map(item => `
-                    <div class="p-3.5 border rounded-xl bg-white flex gap-3 items-start">
-                        ${item.fotoThumb ? `<a href="${item.fotoLink}" target="_blank"><img src="${item.fotoThumb}" class="w-16 h-16 object-cover rounded-xl border"></a>` : '<div class="w-16 h-16 rounded-xl bg-gray-100 flex items-center justify-center text-[10px] text-gray-400">No Foto</div>'}
-                        <div class="flex-1 min-w-0">
-                            <p class="text-sm font-bold truncate">${item.nama} (@${item.username})</p>
-                            <p class="text-xs text-gray-600">${item.tanggal} • ${item.waktu} • ${item.tipe}</p>
-                            <p class="text-xs text-gray-500">${item.statusRadius} • ${item.statusWaktu}</p>
-                            ${item.lokasiUrl !== '-' ? `<a href="${item.lokasiUrl}" target="_blank" class="text-red-800 underline text-xs">Maps</a>` : ''}
-                        </div>
-                    </div>`).join('') || '<div class="text-center py-4 text-gray-400 text-sm">Belum ada data.</div>';
-            }
-        }
-
-        async function ubahRoleKar(username, newRole) { await apiCall('setRoleKaryawanAdmin', { username, newRole }); syncAdmin(); }
-        async function toggleStatusAkun(username, newStatus) { await apiCall('toggleStatusKaryawanAdmin', { username, newStatus }); syncAdmin(); }
-        async function simpanShiftRow(rowId) { await apiCall('updateJadwalShiftRow', { rowId, shiftNama: document.getElementById('shiftRowSel_' + rowId).value }); syncAdmin(); }
-
-        function mulaiEditKar(u, n, r, st) {
-            document.getElementById('editKarFlag').value = u;
-            document.getElementById('adminKarUsername').value = u;
-            document.getElementById('adminKarUsername').disabled = true;
-            document.getElementById('adminKarNama').value = n;
-            document.getElementById('adminKarRole').value = r || 'staff';
-            document.getElementById('adminKarStatus').value = st || 'Aktif';
-            document.getElementById('btnCancelKar').classList.remove('hide');
-        }
-
-        function cancelEditKar() {
-            document.getElementById('editKarFlag').value = '';
-            document.getElementById('adminKarUsername').value = '';
-            document.getElementById('adminKarUsername').disabled = false;
-            document.getElementById('adminKarNama').value = '';
-            document.getElementById('btnCancelKar').classList.add('hide');
-        }
-
-        async function handleKaryawanAdmin(e) {
-            e.preventDefault();
-            const res = await apiCall('saveKaryawanAdmin', {
-                username: document.getElementById('adminKarUsername').value,
-                nama: document.getElementById('adminKarNama').value,
-                role: document.getElementById('adminKarRole').value,
-                statusAkun: document.getElementById('adminKarStatus').value
-            });
-            if (res.status === 'success') { Swal.fire({ icon: 'success', title: 'Tersimpan', timer: 1300, showConfirmButton: false }); cancelEditKar(); syncAdmin(); }
-        }
-
-        function onSelectGajiUser(u) {
-            const g = gajiListCache.find(x => x.username === u);
-            if (!g) return;
-            document.getElementById('gajiRateInfo').classList.remove('hide');
-            document.getElementById('infoHariKerja').innerText = g.hariKerja;
-            document.getElementById('infoGajiHari').innerText = formatRupiah(g.gajiPerHari);
-            document.getElementById('infoGajiJam').innerText = formatRupiah(g.gajiPerJam);
-            document.getElementById('infoGajiMenit').innerText = formatRupiah(g.gajiPerMenit);
-            document.getElementById('infoGajiTotal').innerText = formatRupiah(g.totalDiterima);
-            document.getElementById('adminGapok').value = g.gapok;
-            document.getElementById('adminBonus').value = g.bonus;
-            document.getElementById('adminPotongan').value = g.potongan;
-            document.getElementById('adminStatusBayar').value = g.statusBayar;
-        }
-
-        async function handleUpdateGaji(e) {
-            e.preventDefault();
-            const res = await apiCall('updateGajiKaryawan', {
-                username: document.getElementById('adminPilihGajiUser').value,
-                gapok: document.getElementById('adminGapok').value,
-                bonus: document.getElementById('adminBonus').value,
-                potongan: document.getElementById('adminPotongan').value,
-                statusBayar: document.getElementById('adminStatusBayar').value
-            });
-            if (res.status === 'success') { Swal.fire({ icon: 'success', title: 'Tersimpan', timer: 1300, showConfirmButton: false }); syncAdmin(); }
-        }
-
-        function toggleGeoInput() {
-            const checked = document.getElementById('geoStatus').checked;
-            document.getElementById('geoSettingsBox').classList.toggle('opacity-50-pointer-none', !checked);
+            html2pdf().set({ margin: 0.2, filename: `Slip_Gaji_${currentUser.username}_${bulanVal}.pdf`, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'a4' } })
+                .from(document.getElementById('slipTemplate')).save();
         }
 
         function initAdminMap() {
             if (typeof L === 'undefined') return;
             if (adminMap) { adminMap.invalidateSize(); return; }
-            const lat = appGlobalConfig.geoLat || -2.3340669;
-            const lng = appGlobalConfig.geoLng || 115.4596245;
-            const rad = appGlobalConfig.geoRadius || 100;
+            const lat = appGlobalConfig.geoLat, lng = appGlobalConfig.geoLng, rad = appGlobalConfig.geoRadius;
             document.getElementById('geoLatInput').value = lat;
             document.getElementById('geoLngInput').value = lng;
+            document.getElementById('geoRadius').value = rad;
             adminMap = L.map('map').setView([lat, lng], 17);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(adminMap);
             geoMarker = L.marker([lat, lng], { draggable: true }).addTo(adminMap);
             geoCircle = L.circle([lat, lng], { radius: rad, color: '#991b1b', fillColor: '#991b1b', fillOpacity: 0.2 }).addTo(adminMap);
             geoMarker.on('dragend', e => {
-                const pos = e.target.getLatLng();
-                geoCircle.setLatLng(pos);
-                document.getElementById('geoLatInput').value = pos.lat;
-                document.getElementById('geoLngInput').value = pos.lng;
+                const p = e.target.getLatLng();
+                geoCircle.setLatLng(p);
+                document.getElementById('geoLatInput').value = p.lat;
+                document.getElementById('geoLngInput').value = p.lng;
             });
-        }
-
-        function getCurrentLocationAdmin() {
-            navigator.geolocation.getCurrentPosition(pos => {
-                const ll = new L.LatLng(pos.coords.latitude, pos.coords.longitude);
-                adminMap.setView(ll, 17); geoMarker.setLatLng(ll); geoCircle.setLatLng(ll);
-                document.getElementById('geoLatInput').value = ll.lat; document.getElementById('geoLngInput').value = ll.lng;
-            });
-        }
-
-        function updateMapFromInputs() {
-            const lat = parseFloat(document.getElementById('geoLatInput').value);
-            const lng = parseFloat(document.getElementById('geoLngInput').value);
-            if (!isNaN(lat) && !isNaN(lng) && adminMap) {
-                const ll = new L.LatLng(lat, lng);
-                adminMap.setView(ll); geoMarker.setLatLng(ll); geoCircle.setLatLng(ll);
-            }
-        }
-
-        function updateMapCircle() { if (geoCircle) geoCircle.setRadius(parseInt(document.getElementById('geoRadius').value, 10) || 100); }
-
-        function searchLocation() {
-            const q = document.getElementById('geoSearchInput').value;
-            if (!q) return;
-            fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q))
-                .then(r => r.json()).then(d => {
-                    if (d && d[0]) {
-                        const ll = new L.LatLng(d[0].lat, d[0].lon);
-                        adminMap.setView(ll, 17); geoMarker.setLatLng(ll); geoCircle.setLatLng(ll);
-                        document.getElementById('geoLatInput').value = ll.lat; document.getElementById('geoLngInput').value = ll.lng;
-                    }
-                });
         }
 
         async function saveGeofence() {
-            const payload = {
-                lat: parseFloat(document.getElementById('geoLatInput').value),
-                lng: parseFloat(document.getElementById('geoLngInput').value),
-                radius: parseInt(document.getElementById('geoRadius').value, 10) || 100
-            };
-            const res = await apiCall('saveGeofenceConfig', payload);
-            if (res.status === 'success') { appGlobalConfig = Object.assign({}, appGlobalConfig, payload); Swal.fire({ icon: 'success', title: 'Tersimpan', timer: 1300, showConfirmButton: false }); }
+            const lat = parseFloat(document.getElementById('geoLatInput').value);
+            const lng = parseFloat(document.getElementById('geoLngInput').value);
+            const radius_meters = parseInt(document.getElementById('geoRadius').value, 10) || 100;
+            const { error } = await sb.from('geofence_config').upsert({ id: 1, lat, lng, radius_meters, updated_at: new Date().toISOString() });
+            if (error) return Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
+            appGlobalConfig = { geoLat: lat, geoLng: lng, geoRadius: radius_meters };
+            geoCircle?.setLatLng([lat, lng]).setRadius(radius_meters);
+            Swal.fire({ icon: 'success', title: 'Lokasi Tersimpan', timer: 1300, showConfirmButton: false });
         }
 
-        async function downloadRekapAbsenPDF() {
-            const s = document.getElementById('rekapMulai').value;
-            const e = document.getElementById('rekapSelesai').value;
-            if (!s || !e) return;
-            const res = await apiCall('getRekapAbsen', { startStr: s, endStr: e });
-            if (res.status !== 'success') return;
-            document.getElementById('pdfRekapBody').innerHTML = res.data.map(item => `
-                <tr><td>${item.username}</td><td>${item.nama}</td><td style="text-align:center;">${item.hadir}x</td><td style="text-align:center;">${item.terlambatKali}x</td><td style="text-align:center;">${item.luarRadius}x</td><td style="text-align:center;">${item.izinHari} hari</td></tr>`).join('');
-            document.getElementById('pdfRekapPeriode').innerText = `${s} s/d ${e}`;
-            document.getElementById('pdfRekapTgl').innerText = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Makassar' });
-            html2pdf().set({ margin: 0.4, filename: `Rekap_Absensi_Mahesa_${s}_sd_${e}.pdf`, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'a4' } }).from(document.getElementById('rekapTemplate')).save();
+        async function loadPendingLeavesAdmin() {
+            const { data } = await sb.from('leave_requests').select('*').eq('status', 'PENDING').order('created_at', { ascending: false });
+            document.getElementById('adminIzinList').innerHTML = !(data && data.length)
+                ? '<p class="text-gray-400">Tidak ada izin pending.</p>'
+                : data.map(l => `
+                    <div class="p-3 border rounded-xl space-y-2">
+                        <p class="font-semibold text-gray-800">${l.tanggal_mulai} s/d ${l.tanggal_selesai}</p>
+                        <p class="text-gray-600">${l.alasan}</p>
+                        <div class="flex gap-2">
+                            <button onclick="setLeaveStatus(${l.id}, 'APPROVED')" class="flex-1 bg-emerald-600 text-white py-1.5 rounded-lg font-semibold">ACC</button>
+                            <button onclick="setLeaveStatus(${l.id}, 'REJECTED')" class="flex-1 bg-rose-600 text-white py-1.5 rounded-lg font-semibold">Tolak</button>
+                        </div>
+                    </div>`).join('');
+        }
+
+        async function setLeaveStatus(id, status) {
+            await sb.from('leave_requests').update({ status }).eq('id', id);
+            loadPendingLeavesAdmin();
+        }
+
+        async function logout() {
+            await sb.auth.signOut();
+            currentUser = null;
+            localStorage.removeItem(CACHE_KEY);
+            document.getElementById('appScreen').classList.add('hide');
+            document.getElementById('loginScreen').classList.remove('hide');
         }
     </script>
 </body>
+
 </html>
