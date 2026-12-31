@@ -1250,55 +1250,6 @@
             ].join('') || '<p class="text-gray-400">Semua sudah hadir.</p>';
         }
 
-        async function loadKaryawanAdmin() {
-            const { data } = await sb.from('profiles').select('*').order('nama');
-            document.getElementById('adminKaryawanCards').innerHTML = !(data && data.length)
-                ? '<p class="text-gray-400 text-sm">Belum ada data karyawan.</p>'
-                : data.map(k => {
-                    const roleVal = String(k.role || 'STAFF').toUpperCase();
-                    const divVal = String(k.divisi || 'BARISTA').toUpperCase();
-                    const stVal = String(k.status_akun || 'AKTIF').toUpperCase();
-                    return `
-                        <div class="p-4 border border-gray-100 rounded-xl bg-white space-y-3">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <p class="text-sm font-bold text-gray-900">${k.nama}</p>
-                                    <p class="text-xs text-gray-500">@${k.username}</p>
-                                </div>
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stVal === 'AKTIF' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${stVal}</span>
-                            </div>
-                            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-gray-100">
-                                <div>
-                                    <label class="block text-[10px] text-gray-500 mb-0.5">Role</label>
-                                    <select onchange="updateKaryawanField('${k.id}', 'role', this.value)" class="w-full border rounded-lg px-1.5 py-1 text-xs bg-white font-semibold">
-                                        <option value="BARISTA" ${roleVal === 'BARISTA' ? 'selected' : ''}>Barista</option>
-                                        <option value="KITCHEN" ${roleVal === 'KITCHEN' ? 'selected' : ''}>Chef Kitchen</option>
-                                        <option value="STAFF" ${roleVal === 'STAFF' ? 'selected' : ''}>Staff</option>
-                                        <option value="ADMIN" ${roleVal === 'ADMIN' ? 'selected' : ''}>Admin</option>
-                                        <option value="MANAGER" ${roleVal === 'MANAGER' ? 'selected' : ''}>Manager</option>
-                                        <option value="OWNER" ${roleVal === 'OWNER' ? 'selected' : ''}>Owner</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-[10px] text-gray-500 mb-0.5">Divisi</label>
-                                    <select onchange="updateKaryawanField('${k.id}', 'divisi', this.value)" class="w-full border rounded-lg px-1.5 py-1 text-xs bg-white">
-                                        <option value="BARISTA" ${divVal === 'BARISTA' ? 'selected' : ''}>BARISTA</option>
-                                        <option value="KITCHEN" ${divVal === 'KITCHEN' ? 'selected' : ''}>KITCHEN</option>
-                                        <option value="MANAGEMENT" ${divVal === 'MANAGEMENT' ? 'selected' : ''}>MANAGEMENT</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-[10px] text-gray-500 mb-0.5">Status</label>
-                                    <select onchange="updateKaryawanField('${k.id}', 'status_akun', this.value)" class="w-full border rounded-lg px-1.5 py-1 text-xs bg-white">
-                                        <option value="AKTIF" ${stVal === 'AKTIF' ? 'selected' : ''}>AKTIF</option>
-                                        <option value="NONAKTIF" ${stVal === 'NONAKTIF' ? 'selected' : ''}>NONAKTIF</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>`;
-                }).join('');
-        }
-
         async function updateKaryawanField(id, field, value) {
             const payload = {};
             payload[field] = value;
@@ -1653,6 +1604,129 @@ async function saveGajiRealtime(e) {
     Swal.fire({ icon: 'success', title: 'Tersimpan', text: 'Rekap gaji & slip PDF karyawan sudah tersinkron.', timer: 1400, showConfirmButton: false });
     loadGajiAdminWorkspace();
 }
+        async function loadKaryawanAdmin() {
+    const box = document.getElementById('adminKaryawanCards');
+    if (!box) return;
+
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) {
+        box.innerHTML = '<div class="p-3 rounded-xl bg-amber-50 text-amber-800 text-xs">Sesi login belum siap. Silakan refresh atau login ulang.</div>';
+        return;
+    }
+
+    let { data, error } = await sb
+        .from('profiles')
+        .select('id, username, nama, role, divisi, status_akun')
+        .order('username', { ascending: true });
+
+    if (error) {
+        box.innerHTML = `<div class="p-3 rounded-xl bg-rose-50 text-rose-800 text-xs">Error profiles: ${error.message}</div>`;
+        return;
+    }
+
+    if (!data || !data.length) {
+        box.innerHTML = `
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2">
+                <p class="font-semibold">Data profiles terbaca kosong (0 baris).</p>
+                <p>Biasanya karena RLS policy SELECT di <code>public.profiles</code> belum mengizinkan baca semua baris untuk admin/owner.</p>
+                <button type="button" onclick="loadKaryawanAdmin()" class="px-3 py-1.5 rounded-lg bg-red-800 text-white font-semibold">Coba Muat Ulang</button>
+            </div>`;
+        return;
+    }
+
+    // Render kartu karyawan seperti sebelumnya
+    renderKaryawanCards(data);
+}
+function renderKaryawanCards(data) {
+    const box = document.getElementById('adminKaryawanCards');
+    if (!box) return;
+
+    box.innerHTML = data.map(k => {
+        const roleVal = String(k.role || 'STAFF').toUpperCase();
+        const divVal = String(k.divisi || 'BARISTA').toUpperCase();
+        const stVal = String(k.status_akun || 'AKTIF').toUpperCase();
+        const isSelf = currentUser && k.id === currentUser.id;
+        const deleteBtn = isSelf
+            ? ''
+            : `<button type="button" onclick="hapusKaryawanAdmin('${k.id}', '${String(k.nama || '').replace(/'/g, "\\'")}', '${k.username}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-semibold">Hapus</button>`;
+
+        return `
+            <div class="p-4 border border-gray-100 rounded-xl bg-white space-y-3">
+                <div class="flex justify-between items-start gap-2">
+                    <div>
+                        <p class="text-sm font-bold text-gray-900">${k.nama || k.username}</p>
+                        <p class="text-xs text-gray-500">@${k.username}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stVal === 'AKTIF' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${stVal}</span>
+                        ${deleteBtn}
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-gray-100">
+                    <div>
+                        <label class="block text-[10px] text-gray-500 mb-0.5">Role</label>
+                        <select onchange="updateKaryawanField('${k.id}', 'role', this.value)" class="w-full border rounded-lg px-1.5 py-1 text-xs bg-white font-semibold">
+                            <option value="BARISTA" ${roleVal === 'BARISTA' ? 'selected' : ''}>Barista</option>
+                            <option value="KITCHEN" ${roleVal === 'KITCHEN' ? 'selected' : ''}>Chef Kitchen</option>
+                            <option value="STAFF" ${roleVal === 'STAFF' ? 'selected' : ''}>Staff</option>
+                            <option value="ADMIN" ${roleVal === 'ADMIN' ? 'selected' : ''}>Admin</option>
+                            <option value="MANAGER" ${roleVal === 'MANAGER' ? 'selected' : ''}>Manager</option>
+                            <option value="OWNER" ${roleVal === 'OWNER' ? 'selected' : ''}>Owner</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-gray-500 mb-0.5">Divisi</label>
+                        <select onchange="updateKaryawanField('${k.id}', 'divisi', this.value)" class="w-full border rounded-lg px-1.5 py-1 text-xs bg-white">
+                            <option value="BARISTA" ${divVal === 'BARISTA' ? 'selected' : ''}>BARISTA</option>
+                            <option value="KITCHEN" ${divVal === 'KITCHEN' ? 'selected' : ''}>KITCHEN</option>
+                            <option value="MANAGEMENT" ${divVal === 'MANAGEMENT' ? 'selected' : ''}>MANAGEMENT</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-gray-500 mb-0.5">Status</label>
+                        <select onchange="updateKaryawanField('${k.id}', 'status_akun', this.value)" class="w-full border rounded-lg px-1.5 py-1 text-xs bg-white">
+                            <option value="AKTIF" ${stVal === 'AKTIF' ? 'selected' : ''}>AKTIF</option>
+                            <option value="NONAKTIF" ${stVal === 'NONAKTIF' ? 'selected' : ''}>NONAKTIF</option>
+                        </select>
+                    </div>
+                </div>
+            </div>`;
+    }).join('');
+}
+
+async function loadKaryawanAdmin() {
+    const box = document.getElementById('adminKaryawanCards');
+    if (!box) return;
+
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) {
+        box.innerHTML = '<div class="p-3 rounded-xl bg-amber-50 text-amber-800 text-xs">Sesi login belum siap. Silakan refresh atau login ulang.</div>';
+        return;
+    }
+
+    const { data, error } = await sb
+        .from('profiles')
+        .select('id, username, nama, role, divisi, status_akun')
+        .order('username', { ascending: true });
+
+    if (error) {
+        box.innerHTML = `<div class="p-3 rounded-xl bg-rose-50 text-rose-800 text-xs">Error profiles: ${error.message}</div>`;
+        return;
+    }
+
+    if (!data || !data.length) {
+        box.innerHTML = `
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2">
+                <p class="font-semibold">Data profiles terbaca kosong (0 baris).</p>
+                <p>Biasanya karena RLS policy SELECT di <code>public.profiles</code> belum mengizinkan baca semua baris untuk admin/owner.</p>
+                <button type="button" onclick="loadKaryawanAdmin()" class="px-3 py-1.5 rounded-lg bg-red-800 text-white font-semibold">Coba Muat Ulang</button>
+            </div>`;
+        return;
+    }
+
+    renderKaryawanCards(data);
+}
+
     </script>
 </body>
 
