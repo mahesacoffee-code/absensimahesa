@@ -861,29 +861,44 @@
         }
 
         function enterApp() {
-            const dispName = currentUser.nama || currentUser.username;
-            const dispRole = String(currentUser.role || 'staff').toLowerCase();
-            document.getElementById('userNameDisplay').innerText = dispName;
-            document.getElementById('userNameSidebar').innerText = dispName;
-            document.getElementById('userRoleBadge').innerText = dispRole;
-            document.getElementById('userRoleBadgeSidebar').innerText = dispRole;
+    if (!currentUser) return;
+    const dispName = currentUser.nama || currentUser.username || 'User';
+    const dispRole = String(currentUser.role || 'staff').toLowerCase();
 
-            const showAdmin = hasAdminAccess(currentUser.role, currentUser.divisi);
-            document.getElementById('btnNavAdmin').classList.toggle('hide', !showAdmin);
-            document.getElementById('btnSideAdmin').classList.toggle('hide', !showAdmin);
-            document.getElementById('akunNewUsername').value = currentUser.username || '';
+    const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = val;
+    };
 
-            const nowBulan = getNowWita().tanggal.slice(0, 7);
-            document.getElementById('slipBulan').value = document.getElementById('slipBulan').value || nowBulan;
-            document.getElementById('adminGajiBulan').value = document.getElementById('adminGajiBulan').value || nowBulan;
-            activeHarianDate = activeHarianDate || getNowWita().tanggal;
-            document.getElementById('harianTanggalPicker').value = activeHarianDate;
+    setText('userNameDisplay', dispName);
+    setText('userNameSidebar', dispName);
+    setText('userRoleBadge', dispRole);
+    setText('userRoleBadgeSidebar', dispRole);
 
-            document.getElementById('loginScreen').classList.add('hide');
-            document.getElementById('appScreen').classList.remove('hide');
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-            syncDashboard();
-        }
+    const showAdmin = hasAdminAccess(currentUser.role, currentUser.divisi);
+    document.getElementById('btnNavAdmin')?.classList.toggle('hide', !showAdmin);
+    document.getElementById('btnSideAdmin')?.classList.toggle('hide', !showAdmin);
+
+    const akunInp = document.getElementById('akunNewUsername');
+    if (akunInp) akunInp.value = currentUser.username || '';
+
+    const nowBulan = getNowWita().tanggal.slice(0, 7);
+    const slipInp = document.getElementById('slipBulan');
+    if (slipInp && !slipInp.value) slipInp.value = nowBulan;
+
+    const gajiBulanInp = document.getElementById('adminGajiBulan') || document.getElementById('gajiPeriodePicker');
+    if (gajiBulanInp && !gajiBulanInp.value) gajiBulanInp.value = nowBulan;
+
+    activeHarianDate = activeHarianDate || getNowWita().tanggal;
+    const harianPicker = document.getElementById('harianTanggalPicker');
+    if (harianPicker) harianPicker.value = activeHarianDate;
+
+    document.getElementById('loginScreen')?.classList.add('hide');
+    document.getElementById('appScreen')?.classList.remove('hide');
+
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+    syncDashboard();
+}
 
         function switchTab(tabName) {
             if (tabName === 'Admin' && !hasAdminAccess(currentUser?.role, currentUser?.divisi)) return;
