@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Absensi Mahesa - Mahesa Coffee</title>
+    <title>Absensi Mahesa - Mahesa Coffee (Beta)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -967,8 +967,79 @@
     </div>
 
     <script>
+        
+        // ===== POLYFILL HYBRID BETA: google.script.run -> fetch() ke Apps Script /exec =====
+        const API_URL = 'https://script.google.com/macros/s/AKfycbw-4yYnFFU_w2CR0QotTfdAbSYe7CwmJ4ciK6S8CQvlBpyHdb29nHf5n6qBWBiJLX1twA/exec';
+
+        async function apiCall(action, payload = {}) {
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action, payload }),
+                redirect: 'follow'
+            });
+            const text = await res.text();
+            return JSON.parse(text);
+        }
+
+        const PARAM_MAP = {
+            getAppConfig: () => ({}),
+            saveGeofenceConfig: (payload) => payload,
+            prosesLogin: (username, password) => ({ username, password }),
+            daftarKaryawan: (username, nama, password) => ({ username, nama, password }),
+            updateAkunMandiri: (oldUsername, currentPassword, newUsername, newPassword) => ({ oldUsername, currentPassword, newUsername, newPassword }),
+            getDashboardData: (username) => ({ username }),
+            ajukanTukarShift: (pengajuUsername, targetUsername, tanggalShift, alasan, tanggalPasangan) => ({ pengajuUsername, targetUsername, tanggalShift, alasan, tanggalPasangan }),
+            responTukarShift: (rowId, targetUsername, keputusan) => ({ rowId, targetUsername, keputusan }),
+            catatAbsen: (username, nama, tipe, base64Data, lat, lng, alasan, shiftOverride) => ({ username, nama, tipe, base64Data, lat, lng, alasan, shiftOverride }),
+            ajukanIzin: (username, nama, mulai, selesai, alasan) => ({ username, nama, mulai, selesai, alasan }),
+            prosesIzinAdmin: (rowId, status, adminNama) => ({ rowId, status, adminNama }),
+            getSlipGajiData: (username, nama, bulanVal) => ({ username, nama, bulanVal }),
+            koreksiAbsenHarianAdmin: (username, tanggalStr, jamClockIn, jamClockOut, catatanAdmin, adminUsername) => ({ username, tanggalStr, jamClockIn, jamClockOut, catatanAdmin, adminUsername }),
+            getKaryawanList: () => ({}),
+            getDaftarJadwalShift: () => ({}),
+            getDaftarGaji: () => ({}),
+            getRingkasanHarianAdmin: (tanggalTarget) => ({ tanggalTarget }),
+            getRiwayatTukarShiftAdmin: () => ({}),
+            getRekapFotoRadiusAdmin: (filterMode) => ({ filterMode }),
+            setRoleKaryawanAdmin: (username, newRole) => ({ username, newRole }),
+            toggleStatusKaryawanAdmin: (username, newStatus) => ({ username, newStatus }),
+            resetPasswordKaryawanAdmin: (username, newPassword) => ({ username, newPassword }),
+            importJadwalDariPaste: () => ({}),
+            updateJadwalShiftRow: (rowId, shiftNama, jamMasuk, jamPulang) => ({ rowId, shiftNama, jamMasuk, jamPulang }),
+            saveKaryawanAdmin: (username, nama, password, role, statusAkun, isEdit) => ({ username, nama, password, role, statusAkun, isEdit }),
+            deleteKaryawanAdmin: (username) => ({ username }),
+            updateGajiKaryawan: (username, gapok, bonus, potongan, statusBayar) => ({ username, gapok, bonus, potongan, statusBayar }),
+            getRekapAbsen: (startStr, endStr) => ({ startStr, endStr })
+        };
+
+        function makeGasRunner(onSuccess = () => {}, onFailure = (err) => console.error(err)) {
+            return new Proxy({}, {
+                get(_, prop) {
+                    if (prop === 'withSuccessHandler') {
+                        return (fn) => makeGasRunner(fn, onFailure);
+                    }
+                    if (prop === 'withFailureHandler') {
+                        return (fn) => makeGasRunner(onSuccess, fn);
+                    }
+                    return (...args) => {
+                        const mapper = PARAM_MAP[prop];
+                        const payload = mapper ? mapper(...args) : {};
+                        apiCall(prop, payload)
+                            .then(data => onSuccess(data))
+                            .catch(err => onFailure(err));
+                    };
+                }
+            });
+        }
+
+        if (typeof window.google === 'undefined') {
+            window.google = { script: { get run() { return makeGasRunner(); } } };
+        }
+        // ===== END POLYFILL =====
+
         if (typeof lucide !== 'undefined') lucide.createIcons();
-        const CACHE_KEY = 'absensi_mahesa_user_v5_6';
+        const CACHE_KEY = 'absensi_mahesa_user_v5_6_beta';
         let currentUser = null;
         let currentAbsenType = '';
         let lastAbsenToday = 'Belum Absen';
