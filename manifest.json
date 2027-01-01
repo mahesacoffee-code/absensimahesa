@@ -1,0 +1,25 @@
+{
+  "name": "Absensi Mahesa",
+  "short_name": "Absen Mahesa",
+  "description": "Sistem Absensi & Penggajian Karyawan Mahesa Coffee",
+  "start_url": "/absensimahesa/",
+  "scope": "/absensimahesa/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f4f6",
+  "theme_color": "#991b1b",
+  "icons": [
+    {
+      "src": "https://lh3.googleusercontent.com/d/1jmrudgfrWJ6VHI_4vPl3rZulQfWHGM7o",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://lh3.googleusercontent.com/d/1jmrudgfrWJ6VHI_4vPl3rZulQfWHGM7o",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
