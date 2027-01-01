@@ -448,7 +448,7 @@
                     </div>
                 </div>
 
-                <!-- TAB: ADMIN & OWNER (LENGKAP 10 SUB-MENU) -->
+                <!-- TAB: ADMIN & OWNER -->
                 <div id="tabAdmin" class="hide space-y-5 tab-content">
                     <div class="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto pb-2 border-b border-gray-200">
                         <button onclick="switchAdminSubTab('Harian')" id="btnSubTabHarian" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-red-50 text-red-800 whitespace-nowrap border border-red-100">Harian</button>
@@ -509,10 +509,22 @@
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div>
                                     <h3 class="font-semibold text-gray-800 text-base">Daftar Karyawan & Pengaturan Role / Divisi</h3>
-                                    <p class="text-xs text-gray-500">Ubah role di sini untuk membuka/menutup akses fitur tertentu (misalnya <strong>Admin/Owner/Manager</strong> dapat melihat menu Admin & foto absen).</p>
+                                    <p class="text-xs text-gray-500">Tambah akun staf baru atau ubah role/divisi secara langsung.</p>
                                 </div>
                                 <button type="button" onclick="loadKaryawanAdmin()" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-800 text-xs font-semibold">Refresh</button>
                             </div>
+                            <form id="formTambahKaryawan" onsubmit="handleTambahKaryawan(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mb-4 p-4 rounded-xl bg-gray-50 border border-gray-100">
+                                <input type="text" id="newKarUsername" required placeholder="username (mis. budi)" class="px-3 py-2 rounded-xl border text-xs bg-white">
+                                <input type="text" id="newKarNama" required placeholder="Nama Lengkap" class="px-3 py-2 rounded-xl border text-xs bg-white">
+                                <input type="password" id="newKarPassword" required minlength="6" placeholder="Password (min 6)" class="px-3 py-2 rounded-xl border text-xs bg-white">
+                                <select id="newKarDivisi" class="px-3 py-2 rounded-xl border text-xs bg-white">
+                                    <option value="BARISTA">BARISTA</option>
+                                    <option value="KITCHEN">KITCHEN</option>
+                                    <option value="SOSMED">SOSMED</option>
+                                    <option value="MANAGEMENT">MANAGEMENT</option>
+                                </select>
+                                <button type="submit" class="bg-red-800 hover:bg-red-900 text-white font-semibold rounded-xl text-xs py-2">+ Tambah Karyawan</button>
+                            </form>
                             <div id="adminKaryawanCards" class="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <div class="text-center py-4 text-gray-400 text-sm">Memuat data karyawan...</div>
                             </div>
@@ -554,7 +566,7 @@
                         </div>
                     </div>
 
-                    <!-- 5. JADWAL KARYAWAN (IMPORT EXCEL & EXPORT PDF WA) -->
+                    <!-- 5. JADWAL KARYAWAN -->
                     <div id="adminJadwalKaryawanBox" class="hide space-y-4">
                         <div class="glass-card p-5 rounded-2xl space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -790,6 +802,9 @@
         const SUPABASE_URL = 'https://oonmlamfkyznfyjzlpoe.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_B01j7akFBnlwrNtMkl4xSA_M-ZQDhGH';
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        const sbAuthHelper = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+            auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+        });
 
         const CACHE_KEY = 'absensi_mahesa_supabase_v3';
         const SHIFT_PRESETS = {
@@ -1409,6 +1424,33 @@
             renderKaryawanCards(data);
         }
 
+        async function handleTambahKaryawan(e) {
+            e.preventDefault();
+            const username = document.getElementById('newKarUsername').value.trim().toLowerCase();
+            const nama = document.getElementById('newKarNama').value.trim();
+            const password = document.getElementById('newKarPassword').value;
+            const divisi = document.getElementById('newKarDivisi').value;
+            const email = `${username}@mahesa.local`;
+
+            const { data, error } = await sbAuthHelper.auth.signUp({
+                email,
+                password,
+                options: { data: { username, nama, role: 'STAFF', divisi } }
+            });
+            if (error) return Swal.fire({ icon: 'error', title: 'Gagal Buat Akun', text: error.message });
+
+            if (data?.user?.id) {
+                const { error: pErr } = await sb.from('profiles').upsert({
+                    id: data.user.id, username, nama, role: 'STAFF', divisi, status_akun: 'AKTIF'
+                }, { onConflict: 'id' });
+                if (pErr) return Swal.fire({ icon: 'warning', title: 'Auth OK, Profil Gagal', text: pErr.message });
+            }
+
+            document.getElementById('formTambahKaryawan').reset();
+            Swal.fire({ icon: 'success', title: 'Karyawan Ditambahkan', text: `${nama} (@${username}) siap login.`, timer: 1500, showConfirmButton: false });
+            loadKaryawanAdmin();
+        }
+
         async function updateKaryawanField(id, field, value) {
             const payload = {};
             payload[field] = value;
@@ -1424,37 +1466,41 @@
         }
 
         async function loadShiftAdmin() {
-            const { data } = await sb.from('shift_schedules').select('*').order('id').limit(30);
+            const { data, error } = await sb.from('shift_masters').select('*').order('id');
+            if (error) {
+                document.getElementById('adminShiftBody').innerHTML = `<tr><td colspan="5" class="py-3 text-center text-rose-600 text-xs">${error.message}</td></tr>`;
+                return;
+            }
             document.getElementById('adminShiftBody').innerHTML = (data || []).length
                 ? (data || []).map(s => `
                     <tr class="border-b">
                         <td class="py-2 px-3">${s.id}</td>
-                        <td class="py-2 px-3"><input id="shiftNama_${s.id}" value="${s.shift_nama || s.nama_shift || ''}" class="border rounded px-2 py-1 text-xs"></td>
-                        <td class="py-2 px-3">${s.tanggal || '-'}</td>
-                        <td class="py-2 px-3">${s.nama_staf || '-'}</td>
-                        <td class="py-2 px-3 text-center"><button onclick="saveShiftAdmin('${s.id}')" class="bg-red-800 text-white px-3 py-1 rounded-lg text-xs">Simpan</button></td>
+                        <td class="py-2 px-3"><input id="shiftNama_${s.id}" value="${s.nama_shift}" class="border rounded px-2 py-1 text-xs"></td>
+                        <td class="py-2 px-3"><input id="shiftMasuk_${s.id}" type="time" value="${String(s.jam_masuk || '').slice(0,5)}" class="border rounded px-2 py-1 text-xs"></td>
+                        <td class="py-2 px-3"><input id="shiftPulang_${s.id}" type="time" value="${String(s.jam_pulang || '').slice(0,5)}" class="border rounded px-2 py-1 text-xs"></td>
+                        <td class="py-2 px-3 text-center"><button onclick="saveShiftAdmin(${s.id})" class="bg-red-800 text-white px-3 py-1 rounded-lg text-xs">Simpan</button></td>
                     </tr>`).join('')
-                : '<tr><td colspan="5" class="py-4 text-center text-gray-400">Belum ada data shift.</td></tr>';
+                : '<tr><td colspan="5" class="py-4 text-center text-gray-400">Belum ada master shift.</td></tr>';
         }
 
         async function handleTambahShift(e) {
             e.preventDefault();
-            const nama = document.getElementById('newShiftNama').value.trim();
-            const masuk = document.getElementById('newShiftMasuk').value;
-            const pulang = document.getElementById('newShiftPulang').value;
-            if (!nama) return;
-            SHIFT_PRESETS[nama] = { jamMasuk: masuk, jamPulang: pulang };
-            const opt = document.createElement('option');
-            opt.value = nama;
-            opt.textContent = `${nama} (${masuk} - ${pulang})`;
-            document.getElementById('shiftSelectToday')?.appendChild(opt);
+            const nama_shift = document.getElementById('newShiftNama').value.trim();
+            const jam_masuk = document.getElementById('newShiftMasuk').value;
+            const jam_pulang = document.getElementById('newShiftPulang').value;
+            const { error } = await sb.from('shift_masters').insert({ nama_shift, jam_masuk, jam_pulang, aktif: true });
+            if (error) return Swal.fire({ icon: 'error', title: 'Gagal Simpan Shift', text: error.message });
+            SHIFT_PRESETS[nama_shift] = { jamMasuk: jam_masuk, jamPulang: jam_pulang };
             document.getElementById('formTambahShift').reset();
-            Swal.fire({ icon: 'success', title: 'Shift Ditambahkan', text: `${nama} (${masuk} - ${pulang}) siap dipakai.`, timer: 1400, showConfirmButton: false });
+            Swal.fire({ icon: 'success', title: 'Tersimpan di Supabase', timer: 1300, showConfirmButton: false });
+            loadShiftAdmin();
         }
 
         async function saveShiftAdmin(id) {
-            const shift_nama = document.getElementById('shiftNama_' + id).value;
-            const { error } = await sb.from('shift_schedules').update({ shift_nama }).eq('id', id);
+            const nama_shift = document.getElementById('shiftNama_' + id).value.trim();
+            const jam_masuk = document.getElementById('shiftMasuk_' + id).value;
+            const jam_pulang = document.getElementById('shiftPulang_' + id).value;
+            const { error } = await sb.from('shift_masters').update({ nama_shift, jam_masuk, jam_pulang }).eq('id', id);
             if (error) return Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
             Swal.fire({ icon: 'success', title: 'Tersimpan', timer: 1000, showConfirmButton: false });
         }
@@ -1540,10 +1586,6 @@
         async function setLeaveStatus(id, status) {
             await sb.from('leave_requests').update({ status }).eq('id', id);
             loadPendingLeavesAdmin();
-        }
-
-        async function loadGajiUsersAdmin() {
-            return loadGajiAdminWorkspace();
         }
 
         async function loadGajiAdminWorkspace() {
