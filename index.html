@@ -5,6 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Absensi Mahesa - Mahesa Coffee</title>
+        <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#991b1b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Absen Mahesa">
+    <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1jmrudgfrWJ6VHI_4vPl3rZulQfWHGM7o">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -1725,6 +1732,12 @@ async function loadKaryawanAdmin() {
     }
 
     renderKaryawanCards(data);
+}
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+            .catch(err => console.log('SW gagal terdaftar:', err));
+    });
 }
 
     </script>
