@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Absensi Mahesa - Mahesa Coffee</title>
-        <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#991b1b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -448,13 +448,14 @@
                     </div>
                 </div>
 
-                <!-- TAB: ADMIN & OWNER (LENGKAP 9 SUB-MENU) -->
+                <!-- TAB: ADMIN & OWNER (LENGKAP 10 SUB-MENU) -->
                 <div id="tabAdmin" class="hide space-y-5 tab-content">
                     <div class="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto pb-2 border-b border-gray-200">
                         <button onclick="switchAdminSubTab('Harian')" id="btnSubTabHarian" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-red-50 text-red-800 whitespace-nowrap border border-red-100">Harian</button>
                         <button onclick="switchAdminSubTab('Geo')" id="btnSubTabGeo" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Lokasi</button>
                         <button onclick="switchAdminSubTab('Karyawan')" id="btnSubTabKaryawan" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Karyawan</button>
-                        <button onclick="switchAdminSubTab('Shift')" id="btnSubTabShift" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Jadwal Shift</button>
+                        <button onclick="switchAdminSubTab('Shift')" id="btnSubTabShift" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Master Shift</button>
+                        <button onclick="switchAdminSubTab('JadwalKaryawan')" id="btnSubTabJadwalKaryawan" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Jadwal Karyawan</button>
                         <button onclick="switchAdminSubTab('TukarLog')" id="btnSubTabTukarLog" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Tukar Shift</button>
                         <button onclick="switchAdminSubTab('FotoRadius')" id="btnSubTabFotoRadius" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Foto & Radius</button>
                         <button onclick="switchAdminSubTab('Izin')" id="btnSubTabIzin" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-gray-600 whitespace-nowrap border border-gray-200">Persetujuan Izin</button>
@@ -502,21 +503,48 @@
                         </div>
                     </div>
 
-                    <!-- 3. KARYAWAN (UBAH ROLE & DIVISI) -->
+                    <!-- 3. KARYAWAN -->
                     <div id="adminKaryawanBox" class="hide space-y-4">
                         <div class="glass-card p-5 rounded-2xl">
-                            <h3 class="font-semibold text-gray-800 text-base mb-1">Daftar Karyawan & Pengaturan Role / Divisi</h3>
-                            <p class="text-xs text-gray-500 mb-4">Ubah role di sini untuk membuka/menutup akses fitur tertentu (misalnya <strong>Admin/Owner/Manager</strong> dapat melihat menu Admin & foto absen).</p>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div>
+                                    <h3 class="font-semibold text-gray-800 text-base">Daftar Karyawan & Pengaturan Role / Divisi</h3>
+                                    <p class="text-xs text-gray-500">Ubah role di sini untuk membuka/menutup akses fitur tertentu (misalnya <strong>Admin/Owner/Manager</strong> dapat melihat menu Admin & foto absen).</p>
+                                </div>
+                                <button type="button" onclick="loadKaryawanAdmin()" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-800 text-xs font-semibold">Refresh</button>
+                            </div>
                             <div id="adminKaryawanCards" class="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <div class="text-center py-4 text-gray-400 text-sm">Memuat data karyawan...</div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 4. JADWAL SHIFT -->
+                    <!-- 4. MASTER SHIFT -->
                     <div id="adminShiftBox" class="hide">
-                        <div class="glass-card p-5 rounded-2xl space-y-3">
+                        <div class="glass-card p-5 rounded-2xl space-y-4">
                             <h3 class="font-semibold text-gray-800 text-base">Daftar Master Shift</h3>
+                            <form id="formTambahShift" onsubmit="handleTambahShift(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-gray-50 border border-gray-100">
+                                <div>
+                                    <label class="block text-xs text-gray-600 mb-1">Nama Shift</label>
+                                    <input type="text" id="newShiftNama" required placeholder="Contoh: Middle"
+                                        class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-gray-600 mb-1">Jam Masuk</label>
+                                    <input type="time" id="newShiftMasuk" required value="11:00"
+                                        class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-gray-600 mb-1">Jam Pulang</label>
+                                    <input type="time" id="newShiftPulang" required value="21:00"
+                                        class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+                                </div>
+                                <div class="flex items-end">
+                                    <button type="submit" class="w-full bg-red-800 hover:bg-red-900 text-white font-semibold py-2 px-4 rounded-xl text-sm">
+                                        + Tambah Shift
+                                    </button>
+                                </div>
+                            </form>
                             <div class="overflow-x-auto border rounded-xl">
                                 <table class="w-full text-left text-xs sm:text-sm border-collapse">
                                     <thead><tr class="bg-gray-50 border-b"><th class="py-2 px-3">ID</th><th class="py-2 px-3">Nama Shift</th><th class="py-2 px-3">Jam Masuk</th><th class="py-2 px-3">Jam Pulang</th><th class="py-2 px-3 text-center">Simpan</th></tr></thead>
@@ -526,7 +554,35 @@
                         </div>
                     </div>
 
-                    <!-- 5. LOG TUKAR SHIFT -->
+                    <!-- 5. JADWAL KARYAWAN (IMPORT EXCEL & EXPORT PDF WA) -->
+                    <div id="adminJadwalKaryawanBox" class="hide space-y-4">
+                        <div class="glass-card p-5 rounded-2xl space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="font-semibold text-gray-800 text-base">Jadwal Karyawan & Piket Kebersihan (Import Excel)</h3>
+                                    <p class="text-xs text-gray-500">Kolom: <code>tanggal</code>, <code>nama_staf</code>, <code>divisi</code>, <code>shift_nama</code>, <code>piket_toilet</code>.</p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <input type="month" id="jadwalPdfPeriode" class="px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white">
+                                    <button type="button" onclick="downloadTemplateJadwalExcel()" class="px-3 py-2 rounded-xl bg-gray-900 text-white text-xs font-semibold">
+                                        Download Template .xlsx
+                                    </button>
+                                    <button type="button" onclick="exportJadwalPdfWA()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm">
+                                        Export Jadwal PDF (WA)
+                                    </button>
+                                </div>
+                            </div>
+                            <input type="file" id="fileJadwalExcel" accept=".xlsx,.xls,.csv" onchange="previewJadwalExcel(event)"
+                                class="block w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-red-800 file:text-white file:font-semibold">
+                            <div id="previewJadwalTable" class="overflow-x-auto text-xs"></div>
+                            <button type="button" onclick="simpanJadwalExcelKeSupabase()"
+                                class="px-4 py-2.5 rounded-xl bg-red-800 hover:bg-red-900 text-white text-sm font-semibold">
+                                Simpan Jadwal ke Supabase
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 6. LOG TUKAR SHIFT -->
                     <div id="adminTukarLogBox" class="hide">
                         <div class="glass-card p-5 rounded-2xl space-y-3">
                             <h3 class="font-semibold text-gray-800 text-base">Riwayat Pertukaran Shift</h3>
@@ -534,21 +590,26 @@
                         </div>
                     </div>
 
-                    <!-- 6. FOTO & RADIUS -->
+                    <!-- 7. FOTO & RADIUS -->
                     <div id="adminFotoRadiusBox" class="hide">
                         <div class="glass-card p-5 rounded-2xl space-y-4">
                             <div class="flex flex-wrap justify-between items-center gap-2">
                                 <h3 class="font-semibold text-gray-800 text-base">Foto Selfie & Radius</h3>
-                                <select id="filterFotoRadius" onchange="loadFotoRadiusAdmin()" class="border rounded-xl px-3 py-1.5 text-xs bg-white">
-                                    <option value="all">Semua Absen</option>
-                                    <option value="outside">Di Luar Radius Saja</option>
-                                </select>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <select id="filterFotoRadius" onchange="loadFotoRadiusAdmin()" class="border rounded-xl px-3 py-1.5 text-xs bg-white">
+                                        <option value="all">Semua Absen</option>
+                                        <option value="outside">Di Luar Radius Saja</option>
+                                    </select>
+                                    <button type="button" onclick="hapusSemuaFotoAbsen()" class="px-3 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold">
+                                        Hapus Semua Foto
+                                    </button>
+                                </div>
                             </div>
                             <div id="adminFotoRadiusList" class="grid grid-cols-1 md:grid-cols-2 gap-3">Memuat...</div>
                         </div>
                     </div>
 
-                    <!-- 7. PERSETUJUAN IZIN -->
+                    <!-- 8. PERSETUJUAN IZIN -->
                     <div id="adminIzinBox" class="hide max-w-3xl">
                         <div class="glass-card p-5 rounded-2xl">
                             <h3 class="font-semibold text-gray-800 mb-3 text-base">Persetujuan Izin Pending</h3>
@@ -556,137 +617,107 @@
                         </div>
                     </div>
 
-                    <!-- 8. GAJI KARYAWAN (DAFTAR BISA DIKLIK + RUMUS REALTIME) -->
-<div id="adminGajiBox" class="hide space-y-4">
-    <div class="glass-card p-5 rounded-2xl flex flex-wrap items-center justify-between gap-3">
-        <div>
-            <h3 class="font-semibold text-gray-800 text-base">Gaji Karyawan (Realtime)</h3>
-            <p class="text-xs text-gray-500">Klik nama karyawan di kiri untuk menghitung dan menyimpan gaji bulan terpilih.</p>
-        </div>
-        <div class="flex items-center gap-2">
-            <label class="text-xs text-gray-600">Periode:</label>
-            <input type="month" id="gajiPeriodePicker" onchange="loadGajiAdminWorkspace()"
-                class="px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
-        </div>
-    </div>
+                    <!-- 9. GAJI KARYAWAN -->
+                    <div id="adminGajiBox" class="hide space-y-4">
+                        <div class="glass-card p-5 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h3 class="font-semibold text-gray-800 text-base">Gaji Karyawan (Realtime)</h3>
+                                <p class="text-xs text-gray-500">Klik nama karyawan di kiri untuk menghitung dan menyimpan gaji bulan terpilih.</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs text-gray-600">Periode:</label>
+                                <input type="month" id="gajiPeriodePicker" onchange="loadGajiAdminWorkspace()"
+                                    class="px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+                            </div>
+                        </div>
 
-    <div id="adminJadwalKaryawanBox" class="hide space-y-4">
-  <div class="glass-card p-5 rounded-2xl space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div>
-        <h3 class="font-semibold text-gray-800 text-base">Jadwal Karyawan & Piket Kebersihan (Import Excel)</h3>
-        <p class="text-xs text-gray-500">Kolom: <code>tanggal</code>, <code>nama_staf</code>, <code>divisi</code>, <code>shift_nama</code>, <code>piket_toilet</code>.</p>
-      </div>
-      <button type="button" onclick="downloadTemplateJadwalExcel()" class="px-3 py-2 rounded-xl bg-gray-900 text-white text-xs font-semibold">
-        Download Template .xlsx
-      </button>
-    </div>
-    <input type="file" id="fileJadwalExcel" accept=".xlsx,.xls,.csv" onchange="previewJadwalExcel(event)"
-      class="block w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-red-800 file:text-white file:font-semibold">
-    <div id="previewJadwalTable" class="overflow-x-auto text-xs"></div>
-    <button type="button" onclick="simpanJadwalExcelKeSupabase()"
-      class="px-4 py-2.5 rounded-xl bg-red-800 hover:bg-red-900 text-white text-sm font-semibold">
-      Simpan Jadwal ke Supabase
-    </button>
-      <button type="button" onclick="exportJadwalPdfWA()"
-  class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-  Export Jadwal PDF (WA)
-</button>
-<input type="month" id="jadwalPdfPeriode"
-  class="px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white">
-  </div>
-</div>
-    
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Daftar Nama Karyawan (Bisa Diklik) -->
-        <div class="lg:col-span-5 glass-card p-4 rounded-2xl space-y-2.5">
-            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Pilih Karyawan</p>
-            <div id="gajiEmployeeList" class="space-y-2">
-                <div class="text-center py-6 text-gray-400 text-xs">Memuat karyawan...</div>
-            </div>
-        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                            <div class="lg:col-span-5 glass-card p-4 rounded-2xl space-y-2.5">
+                                <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Pilih Karyawan</p>
+                                <div id="gajiEmployeeList" class="space-y-2">
+                                    <div class="text-center py-6 text-gray-400 text-xs">Memuat karyawan...</div>
+                                </div>
+                            </div>
 
-        <!-- Form Kalkulator & Simpan Gaji -->
-        <div class="lg:col-span-7 glass-card p-5 sm:p-6 rounded-2xl space-y-4">
-            <div class="flex items-center justify-between gap-2 border-b border-gray-100 pb-3">
-                <div>
-                    <p class="text-xs text-gray-500">Karyawan Terpilih</p>
-                    <h4 id="gajiSelectedName" class="text-lg font-bold text-red-950">Belum dipilih</h4>
-                </div>
-                <span id="gajiTelatBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800">
-                    Telat: 0 mnt
-                </span>
-            </div>
+                            <div class="lg:col-span-7 glass-card p-5 sm:p-6 rounded-2xl space-y-4">
+                                <div class="flex items-center justify-between gap-2 border-b border-gray-100 pb-3">
+                                    <div>
+                                        <p class="text-xs text-gray-500">Karyawan Terpilih</p>
+                                        <h4 id="gajiSelectedName" class="text-lg font-bold text-red-950">Belum dipilih</h4>
+                                    </div>
+                                    <span id="gajiTelatBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800">
+                                        Telat: 0 mnt
+                                    </span>
+                                </div>
 
-            <form id="formGajiRealtime" onsubmit="saveGajiRealtime(event)" class="space-y-4">
-                <input type="hidden" id="gajiSelectedUserId">
+                                <form id="formGajiRealtime" onsubmit="saveGajiRealtime(event)" class="space-y-4">
+                                    <input type="hidden" id="gajiSelectedUserId">
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-gray-600 mb-1">Gaji Pokok (Rp)</label>
-                        <input type="number" id="gajiPokokInput" min="0" step="1000" value="1100000"
-                            oninput="recalcGajiRealtime()"
-                            class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white font-semibold">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-medium text-gray-600 mb-1">Gaji Pokok (Rp)</label>
+                                            <input type="number" id="gajiPokokInput" min="0" step="1000" value="1100000"
+                                                oninput="recalcGajiRealtime()"
+                                                class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white font-semibold">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-medium text-gray-600 mb-1">Bonus (Rp)</label>
+                                            <input type="number" id="gajiBonusInput" min="0" step="1000" value="0"
+                                                oninput="recalcGajiRealtime()"
+                                                class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-medium text-gray-600 mb-1">Total Hari Kerja (Absen)</label>
+                                            <input type="number" id="gajiHariKerjaInput" min="0" max="31" value="0"
+                                                oninput="recalcGajiRealtime()"
+                                                class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-gray-50 font-bold text-emerald-800">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-medium text-gray-600 mb-1">Target Hari Efektif</label>
+                                            <input type="number" id="gajiTargetHariInput" min="1" max="31" value="26"
+                                                oninput="recalcGajiRealtime()"
+                                                class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-medium text-gray-600 mb-1">Potongan Manual (Rp)</label>
+                                            <input type="number" id="gajiPotonganInput" min="0" step="1000" value="0"
+                                                oninput="recalcGajiRealtime()"
+                                                class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-medium text-gray-600 mb-1">Status Pembayaran</label>
+                                            <select id="gajiStatusBayarInput" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white">
+                                                <option value="BELUM">Belum Dibayar</option>
+                                                <option value="LUNAS">Sudah Dibayar (Lunas)</option>
+                                            </select>
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-red-50 border border-red-100 flex flex-col justify-center">
+                                            <span class="text-[11px] text-red-800 font-medium">Total Bersih (Realtime)</span>
+                                            <strong id="gajiTotalBersihDisplay" class="text-xl font-bold text-red-950">Rp 0</strong>
+                                        </div>
+                                    </div>
+
+                                    <div id="gajiBreakdownText" class="text-xs text-gray-500 bg-gray-50 p-3 rounded-xl space-y-1">
+                                        <p>Gaji sesuai hari hadir: <strong id="gajiDariAbsenText">Rp 0</strong></p>
+                                        <p>Potongan telat otomatis: <strong id="gajiPotonganTelatText">Rp 0</strong></p>
+                                    </div>
+
+                                    <button type="submit" id="btnSimpanGajiRealtime"
+                                        class="w-full bg-red-800 hover:bg-red-900 text-white font-semibold py-3 rounded-xl shadow-md">
+                                        Simpan & Sinkronkan Slip Gaji
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-medium text-gray-600 mb-1">Bonus (Rp)</label>
-                        <input type="number" id="gajiBonusInput" min="0" step="1000" value="0"
-                            oninput="recalcGajiRealtime()"
-                            class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white">
-                    </div>
-                </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-gray-600 mb-1">Total Hari Kerja (Absen)</label>
-                        <input type="number" id="gajiHariKerjaInput" min="0" max="31" value="0"
-                            oninput="recalcGajiRealtime()"
-                            class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-gray-50 font-bold text-emerald-800">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-gray-600 mb-1">Target Hari Efektif</label>
-                        <input type="number" id="gajiTargetHariInput" min="1" max="31" value="26"
-                            oninput="recalcGajiRealtime()"
-                            class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-gray-600 mb-1">Potongan Manual (Rp)</label>
-                        <input type="number" id="gajiPotonganInput" min="0" step="1000" value="0"
-                            oninput="recalcGajiRealtime()"
-                            class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-gray-600 mb-1">Status Pembayaran</label>
-                        <select id="gajiStatusBayarInput" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white">
-                            <option value="BELUM">Belum Dibayar</option>
-                            <option value="LUNAS">Sudah Dibayar (Lunas)</option>
-                        </select>
-                    </div>
-                    <div class="p-3 rounded-xl bg-red-50 border border-red-100 flex flex-col justify-center">
-                        <span class="text-[11px] text-red-800 font-medium">Total Bersih (Realtime)</span>
-                        <strong id="gajiTotalBersihDisplay" class="text-xl font-bold text-red-950">Rp 0</strong>
-                    </div>
-                </div>
-
-                <div id="gajiBreakdownText" class="text-xs text-gray-500 bg-gray-50 p-3 rounded-xl space-y-1">
-                    <p>Gaji sesuai hari hadir: <strong id="gajiDariAbsenText">Rp 0</strong></p>
-                    <p>Potongan telat otomatis: <strong id="gajiPotonganTelatText">Rp 0</strong></p>
-                </div>
-
-                <button type="submit" id="btnSimpanGajiRealtime"
-                    class="w-full bg-red-800 hover:bg-red-900 text-white font-semibold py-3 rounded-xl shadow-md">
-                    Simpan & Sinkronkan Slip Gaji
-                </button>
-            </form>
-        </div>
-    </div>
-</div>
-
-
-                    <!-- 9. REKAP ABSEN -->
+                    <!-- 10. REKAP ABSEN -->
                     <div id="adminRekapBox" class="hide max-w-2xl">
                         <div class="glass-card p-5 sm:p-6 rounded-2xl space-y-4">
                             <h3 class="font-semibold text-gray-800 text-base">Rekap Absen PDF</h3>
@@ -694,7 +725,10 @@
                                 <div><label class="block text-xs text-gray-600 mb-1">Dari Tanggal</label><input type="date" id="rekapMulai" required class="w-full px-3 py-2.5 rounded-xl border text-sm"></div>
                                 <div><label class="block text-xs text-gray-600 mb-1">Sampai Tanggal</label><input type="date" id="rekapSelesai" required class="w-full px-3 py-2.5 rounded-xl border text-sm"></div>
                             </div>
-                            <button onclick="downloadRekapAbsenPDF()" class="w-full bg-red-800 hover:bg-red-900 text-white font-semibold py-3 rounded-xl">Cetak PDF Rekap</button>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button onclick="downloadRekapAbsenPDF()" class="w-full bg-red-800 hover:bg-red-900 text-white font-semibold py-3 rounded-xl">Cetak PDF Rekap</button>
+                                <button type="button" onclick="cetakRekapPdfSinkronGaji()" class="w-full bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 rounded-xl">Cetak PDF Sinkron Gaji</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -773,6 +807,8 @@
         let activeHarianDate = '';
         let gajiProfilesCache = [];
         let adminMap = null, geoMarker = null, geoCircle = null;
+        let draftJadwalImport = [];
+        let gajiWorkspaceCache = { profiles: [], logs: [], leaves: [], payrolls: [], selectedId: '' };
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
 
@@ -896,44 +932,47 @@
         }
 
         function enterApp() {
-    if (!currentUser) return;
-    const dispName = currentUser.nama || currentUser.username || 'User';
-    const dispRole = String(currentUser.role || 'staff').toLowerCase();
+            if (!currentUser) return;
+            const dispName = currentUser.nama || currentUser.username || 'User';
+            const dispRole = String(currentUser.role || 'staff').toLowerCase();
 
-    const setText = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.innerText = val;
-    };
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = val;
+            };
 
-    setText('userNameDisplay', dispName);
-    setText('userNameSidebar', dispName);
-    setText('userRoleBadge', dispRole);
-    setText('userRoleBadgeSidebar', dispRole);
+            setText('userNameDisplay', dispName);
+            setText('userNameSidebar', dispName);
+            setText('userRoleBadge', dispRole);
+            setText('userRoleBadgeSidebar', dispRole);
 
-    const showAdmin = hasAdminAccess(currentUser.role, currentUser.divisi);
-    document.getElementById('btnNavAdmin')?.classList.toggle('hide', !showAdmin);
-    document.getElementById('btnSideAdmin')?.classList.toggle('hide', !showAdmin);
+            const showAdmin = hasAdminAccess(currentUser.role, currentUser.divisi);
+            document.getElementById('btnNavAdmin')?.classList.toggle('hide', !showAdmin);
+            document.getElementById('btnSideAdmin')?.classList.toggle('hide', !showAdmin);
 
-    const akunInp = document.getElementById('akunNewUsername');
-    if (akunInp) akunInp.value = currentUser.username || '';
+            const akunInp = document.getElementById('akunNewUsername');
+            if (akunInp) akunInp.value = currentUser.username || '';
 
-    const nowBulan = getNowWita().tanggal.slice(0, 7);
-    const slipInp = document.getElementById('slipBulan');
-    if (slipInp && !slipInp.value) slipInp.value = nowBulan;
+            const nowBulan = getNowWita().tanggal.slice(0, 7);
+            const slipInp = document.getElementById('slipBulan');
+            if (slipInp && !slipInp.value) slipInp.value = nowBulan;
 
-    const gajiBulanInp = document.getElementById('adminGajiBulan') || document.getElementById('gajiPeriodePicker');
-    if (gajiBulanInp && !gajiBulanInp.value) gajiBulanInp.value = nowBulan;
+            const gajiBulanInp = document.getElementById('gajiPeriodePicker');
+            if (gajiBulanInp && !gajiBulanInp.value) gajiBulanInp.value = nowBulan;
 
-    activeHarianDate = activeHarianDate || getNowWita().tanggal;
-    const harianPicker = document.getElementById('harianTanggalPicker');
-    if (harianPicker) harianPicker.value = activeHarianDate;
+            const pdfBulanInp = document.getElementById('jadwalPdfPeriode');
+            if (pdfBulanInp && !pdfBulanInp.value) pdfBulanInp.value = nowBulan;
 
-    document.getElementById('loginScreen')?.classList.add('hide');
-    document.getElementById('appScreen')?.classList.remove('hide');
+            activeHarianDate = activeHarianDate || getNowWita().tanggal;
+            const harianPicker = document.getElementById('harianTanggalPicker');
+            if (harianPicker) harianPicker.value = activeHarianDate;
 
-    if (typeof lucide !== 'undefined') lucide.createIcons();
-    syncDashboard();
-}
+            document.getElementById('loginScreen')?.classList.add('hide');
+            document.getElementById('appScreen')?.classList.remove('hide');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            syncDashboard();
+        }
 
         function switchTab(tabName) {
             if (tabName === 'Admin' && !hasAdminAccess(currentUser?.role, currentUser?.divisi)) return;
@@ -958,16 +997,18 @@
         }
 
         function switchAdminSubTab(sub) {
-            ['Harian', 'Geo', 'Karyawan', 'Shift', 'TukarLog', 'FotoRadius', 'Izin', 'Gaji', 'Rekap'].forEach(s => {
-                document.getElementById('admin' + s + 'Box').classList.add('hide');
+            const subs = ['Harian', 'Geo', 'Karyawan', 'Shift', 'JadwalKaryawan', 'TukarLog', 'FotoRadius', 'Izin', 'Gaji', 'Rekap'];
+            subs.forEach(s => {
+                document.getElementById('admin' + s + 'Box')?.classList.add('hide');
                 const btn = document.getElementById('btnSubTab' + s);
-                btn.classList.remove('bg-red-50', 'text-red-800', 'border-red-100');
-                btn.classList.add('bg-white', 'text-gray-600', 'border-gray-200');
+                btn?.classList.remove('bg-red-50', 'text-red-800', 'border-red-100');
+                btn?.classList.add('bg-white', 'text-gray-600', 'border-gray-200');
             });
-            document.getElementById('admin' + sub + 'Box').classList.remove('hide');
+            document.getElementById('admin' + sub + 'Box')?.classList.remove('hide');
             const active = document.getElementById('btnSubTab' + sub);
-            active.classList.remove('bg-white', 'text-gray-600', 'border-gray-200');
-            active.classList.add('bg-red-50', 'text-red-800', 'border-red-100');
+            active?.classList.remove('bg-white', 'text-gray-600', 'border-gray-200');
+            active?.classList.add('bg-red-50', 'text-red-800', 'border-red-100');
+
             if (sub === 'Geo') setTimeout(() => initAdminMap(), 200);
             if (sub === 'Harian') loadRingkasanHarianAdmin(activeHarianDate);
             if (sub === 'Karyawan') loadKaryawanAdmin();
@@ -975,7 +1016,7 @@
             if (sub === 'TukarLog') loadTukarLogAdmin();
             if (sub === 'FotoRadius') loadFotoRadiusAdmin();
             if (sub === 'Izin') loadPendingLeavesAdmin();
-            if (sub === 'Gaji') loadGajiUsersAdmin();
+            if (sub === 'Gaji') loadGajiAdminWorkspace();
         }
 
         function renderShiftBannerAndButtons() {
@@ -1014,12 +1055,13 @@
         async function syncDashboard() {
             if (!currentUser) return;
             const { tanggal } = getNowWita();
-            const { data: shifts } = await sb.from('shift_schedules').select('*').order('id');
-            if (shifts && shifts[0]) {
+            const { data: sched } = await sb.from('shift_schedules').select('*').eq('tanggal', tanggal).ilike('nama_staf', currentUser.nama || currentUser.username).maybeSingle();
+            if (sched) {
+                const preset = SHIFT_PRESETS[sched.shift_nama] || {};
                 jadwalDbToday = {
-                    shift: shifts[0].nama_shift,
-                    jamMasuk: String(shifts[0].jam_masuk || '').slice(0, 5),
-                    jamPulang: String(shifts[0].jam_pulang || '').slice(0, 5)
+                    shift: sched.shift_nama,
+                    jamMasuk: preset.jamMasuk || '',
+                    jamPulang: preset.jamPulang || ''
                 };
             }
 
@@ -1229,7 +1271,7 @@
             document.getElementById('pdfBonus').innerText = formatRupiah(bonus);
             document.getElementById('pdfPotongan').innerText = formatRupiah(potongan);
             document.getElementById('pdfPotonganMenit').innerText = formatRupiah(potMenit);
-            document.getElementById('pdfTotal').innerText = formatRupiah(gapok + bonus - potongan - potMenit);
+            document.getElementById('pdfTotal').innerText = formatRupiah(Math.max(0, gapok + bonus - potongan - potMenit));
             html2pdf().set({ margin: 0.2, filename: `Slip_Gaji_${currentUser.username}_${bulanVal}.pdf`, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'a4' } })
                 .from(document.getElementById('slipTemplate')).save();
         }
@@ -1242,7 +1284,7 @@
             loadTukarLogAdmin();
             loadFotoRadiusAdmin();
             loadPendingLeavesAdmin();
-            loadGajiUsersAdmin();
+            loadGajiAdminWorkspace();
         }
 
         function geserTanggalHarian(delta) {
@@ -1285,6 +1327,88 @@
             ].join('') || '<p class="text-gray-400">Semua sudah hadir.</p>';
         }
 
+        function renderKaryawanCards(data) {
+            const box = document.getElementById('adminKaryawanCards');
+            if (!box) return;
+
+            box.innerHTML = data.map(k => {
+                const roleVal = String(k.role || 'STAFF').toUpperCase();
+                const divVal = String(k.divisi || 'BARISTA').toUpperCase();
+                const stVal = String(k.status_akun || 'AKTIF').toUpperCase();
+                return `
+                    <div class="p-4 border border-gray-100 rounded-xl bg-white space-y-3">
+                        <div class="flex justify-between items-start gap-2">
+                            <div>
+                                <p class="text-sm font-bold text-gray-900">${k.nama || k.username}</p>
+                                <p class="text-xs text-gray-500">@${k.username}</p>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stVal === 'AKTIF' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${stVal}</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-gray-100">
+                            <div>
+                                <label class="block text-[10px] text-gray-500 mb-0.5">Role</label>
+                                <select onchange="updateKaryawanField('${k.id}', 'role', this.value)" class="w-full border rounded-lg px-1.5 py-1 text-xs bg-white font-semibold">
+                                    <option value="BARISTA" ${roleVal === 'BARISTA' ? 'selected' : ''}>Barista</option>
+                                    <option value="KITCHEN" ${roleVal === 'KITCHEN' ? 'selected' : ''}>Chef Kitchen</option>
+                                    <option value="STAFF" ${roleVal === 'STAFF' ? 'selected' : ''}>Staff</option>
+                                    <option value="ADMIN" ${roleVal === 'ADMIN' ? 'selected' : ''}>Admin</option>
+                                    <option value="MANAGER" ${roleVal === 'MANAGER' ? 'selected' : ''}>Manager</option>
+                                    <option value="OWNER" ${roleVal === 'OWNER' ? 'selected' : ''}>Owner</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-gray-500 mb-0.5">Divisi</label>
+                                <select onchange="updateKaryawanField('${k.id}', 'divisi', this.value)" class="w-full border rounded-lg px-1.5 py-1 text-xs bg-white">
+                                    <option value="BARISTA" ${divVal === 'BARISTA' ? 'selected' : ''}>BARISTA</option>
+                                    <option value="KITCHEN" ${divVal === 'KITCHEN' ? 'selected' : ''}>KITCHEN</option>
+                                    <option value="SOSMED" ${divVal === 'SOSMED' ? 'selected' : ''}>SOSMED</option>
+                                    <option value="MANAGEMENT" ${divVal === 'MANAGEMENT' ? 'selected' : ''}>MANAGEMENT</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-gray-500 mb-0.5">Status</label>
+                                <select onchange="updateKaryawanField('${k.id}', 'status_akun', this.value)" class="w-full border rounded-lg px-1.5 py-1 text-xs bg-white">
+                                    <option value="AKTIF" ${stVal === 'AKTIF' ? 'selected' : ''}>AKTIF</option>
+                                    <option value="NONAKTIF" ${stVal === 'NONAKTIF' ? 'selected' : ''}>NONAKTIF</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        async function loadKaryawanAdmin() {
+            const box = document.getElementById('adminKaryawanCards');
+            if (!box) return;
+
+            const { data: { session } } = await sb.auth.getSession();
+            if (!session) {
+                box.innerHTML = '<div class="p-3 rounded-xl bg-amber-50 text-amber-800 text-xs">Sesi login belum siap. Silakan refresh atau login ulang.</div>';
+                return;
+            }
+
+            const { data, error } = await sb
+                .from('profiles')
+                .select('id, username, nama, role, divisi, status_akun')
+                .order('username', { ascending: true });
+
+            if (error) {
+                box.innerHTML = `<div class="p-3 rounded-xl bg-rose-50 text-rose-800 text-xs">Error profiles: ${error.message}</div>`;
+                return;
+            }
+
+            if (!data || !data.length) {
+                box.innerHTML = `
+                    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2">
+                        <p class="font-semibold">Data profiles terbaca kosong (0 baris).</p>
+                        <button type="button" onclick="loadKaryawanAdmin()" class="px-3 py-1.5 rounded-lg bg-red-800 text-white font-semibold">Coba Muat Ulang</button>
+                    </div>`;
+                return;
+            }
+
+            renderKaryawanCards(data);
+        }
+
         async function updateKaryawanField(id, field, value) {
             const payload = {};
             payload[field] = value;
@@ -1300,20 +1424,37 @@
         }
 
         async function loadShiftAdmin() {
-            const { data } = await sb.from('shift_schedules').select('*').order('id');
-            document.getElementById('adminShiftBody').innerHTML = (data || []).map(s => `
-                <tr class="border-b">
-                    <td class="py-2 px-3">${s.id}</td>
-                    <td class="py-2 px-3"><input id="shiftNama_${s.id}" value="${s.nama_shift}" class="border rounded px-2 py-1 text-xs"></td>
-                    <td class="py-2 px-3">${String(s.jam_masuk || '').slice(0, 5)}</td>
-                    <td class="py-2 px-3">${String(s.jam_pulang || '').slice(0, 5)}</td>
-                    <td class="py-2 px-3 text-center"><button onclick="saveShiftAdmin(${s.id})" class="bg-red-800 text-white px-3 py-1 rounded-lg text-xs">Simpan</button></td>
-                </tr>`).join('');
+            const { data } = await sb.from('shift_schedules').select('*').order('id').limit(30);
+            document.getElementById('adminShiftBody').innerHTML = (data || []).length
+                ? (data || []).map(s => `
+                    <tr class="border-b">
+                        <td class="py-2 px-3">${s.id}</td>
+                        <td class="py-2 px-3"><input id="shiftNama_${s.id}" value="${s.shift_nama || s.nama_shift || ''}" class="border rounded px-2 py-1 text-xs"></td>
+                        <td class="py-2 px-3">${s.tanggal || '-'}</td>
+                        <td class="py-2 px-3">${s.nama_staf || '-'}</td>
+                        <td class="py-2 px-3 text-center"><button onclick="saveShiftAdmin('${s.id}')" class="bg-red-800 text-white px-3 py-1 rounded-lg text-xs">Simpan</button></td>
+                    </tr>`).join('')
+                : '<tr><td colspan="5" class="py-4 text-center text-gray-400">Belum ada data shift.</td></tr>';
+        }
+
+        async function handleTambahShift(e) {
+            e.preventDefault();
+            const nama = document.getElementById('newShiftNama').value.trim();
+            const masuk = document.getElementById('newShiftMasuk').value;
+            const pulang = document.getElementById('newShiftPulang').value;
+            if (!nama) return;
+            SHIFT_PRESETS[nama] = { jamMasuk: masuk, jamPulang: pulang };
+            const opt = document.createElement('option');
+            opt.value = nama;
+            opt.textContent = `${nama} (${masuk} - ${pulang})`;
+            document.getElementById('shiftSelectToday')?.appendChild(opt);
+            document.getElementById('formTambahShift').reset();
+            Swal.fire({ icon: 'success', title: 'Shift Ditambahkan', text: `${nama} (${masuk} - ${pulang}) siap dipakai.`, timer: 1400, showConfirmButton: false });
         }
 
         async function saveShiftAdmin(id) {
-            const nama_shift = document.getElementById('shiftNama_' + id).value;
-            const { error } = await sb.from('shift_schedules').update({ nama_shift }).eq('id', id);
+            const shift_nama = document.getElementById('shiftNama_' + id).value;
+            const { error } = await sb.from('shift_schedules').update({ shift_nama }).eq('id', id);
             if (error) return Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
             Swal.fire({ icon: 'success', title: 'Tersimpan', timer: 1000, showConfirmButton: false });
         }
@@ -1348,6 +1489,39 @@
                     </div>`).join('');
         }
 
+        async function hapusSemuaFotoAbsen() {
+            const confirm = await Swal.fire({
+                title: 'Hapus Semua Foto?',
+                text: 'Semua file selfie di storage dan tautan foto pada log absen akan dihapus permanen. Data jam & kehadiran tetap aman.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#991b1b',
+                confirmButtonText: 'Ya, Hapus Semua',
+                cancelButtonText: 'Batal'
+            });
+            if (!confirm.isConfirmed) return;
+
+            const { data: logs, error } = await sb
+                .from('attendance_logs')
+                .select('id, foto_path, foto_url')
+                .not('foto_url', 'is', null);
+
+            if (error) return Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
+            if (!logs || !logs.length) return Swal.fire({ icon: 'info', title: 'Kosong', text: 'Tidak ada foto untuk dihapus.' });
+
+            const paths = logs
+                .map(l => l.foto_path || (String(l.foto_url || '').match(/absensi-selfie\/(.+)$/) || [])[1] || null)
+                .filter(Boolean);
+
+            if (paths.length) {
+                await sb.storage.from('absensi-selfie').remove(paths);
+            }
+
+            await sb.from('attendance_logs').update({ foto_url: null, foto_path: null }).not('foto_url', 'is', null);
+            Swal.fire({ icon: 'success', title: 'Berhasil', text: 'Semua foto absen telah dibersihkan.', timer: 1500, showConfirmButton: false });
+            loadFotoRadiusAdmin();
+        }
+
         async function loadPendingLeavesAdmin() {
             const { data } = await sb.from('leave_requests').select('*').eq('status', 'PENDING').order('created_at', { ascending: false });
             document.getElementById('adminIzinList').innerHTML = !(data && data.length)
@@ -1369,40 +1543,177 @@
         }
 
         async function loadGajiUsersAdmin() {
-            const { data } = await sb.from('profiles').select('id, username, nama').order('nama');
-            gajiProfilesCache = data || [];
-            document.getElementById('adminPilihGajiUser').innerHTML = '<option value="">-- Pilih Karyawan --</option>' +
-                gajiProfilesCache.map(p => `<option value="${p.id}">${p.nama} (@${p.username})</option>`).join('');
+            return loadGajiAdminWorkspace();
         }
 
-        async function onSelectGajiUser(userId) {
-            if (!userId) return;
-            const bulanVal = document.getElementById('adminGajiBulan').value || getNowWita().tanggal.slice(0, 7);
-            const { data } = await sb.from('payroll_records').select('*').eq('user_id', userId).eq('bulan_val', bulanVal).maybeSingle();
-            if (data) {
-                document.getElementById('adminHariKerja').value = data.hari_kerja_efektif || 26;
-                document.getElementById('adminGapok').value = data.gapok || 0;
-                document.getElementById('adminBonus').value = data.bonus || 0;
-                document.getElementById('adminPotongan').value = data.potongan || 0;
-                document.getElementById('adminStatusBayar').value = data.status_bayar || 'BELUM';
+        async function loadGajiAdminWorkspace() {
+            const picker = document.getElementById('gajiPeriodePicker');
+            const bulanVal = picker?.value || getNowWita().tanggal.slice(0, 7);
+            if (picker && !picker.value) picker.value = bulanVal;
+
+            const startDate = `${bulanVal}-01`;
+            const [y, m] = bulanVal.split('-').map(Number);
+            const lastDay = new Date(y, m, 0).getDate();
+            const endDate = `${bulanVal}-${String(lastDay).padStart(2, '0')}`;
+
+            const [{ data: profiles }, { data: logs }, { data: leaves }, { data: payrolls }] = await Promise.all([
+                sb.from('profiles').select('id, username, nama, role, divisi, status_akun').order('nama'),
+                sb.from('attendance_logs').select('user_id, tanggal_wita, tipe, menit_terlambat').gte('tanggal_wita', startDate).lte('tanggal_wita', endDate),
+                sb.from('leave_requests').select('user_id, tanggal_mulai, tanggal_selesai, status').eq('status', 'APPROVED'),
+                sb.from('payroll_records').select('*').eq('bulan_val', bulanVal)
+            ]);
+
+            gajiProfilesCache = profiles || [];
+            gajiWorkspaceCache = {
+                profiles: profiles || [],
+                logs: logs || [],
+                leaves: leaves || [],
+                payrolls: payrolls || [],
+                selectedId: gajiWorkspaceCache.selectedId || (profiles?.[0]?.id || '')
+            };
+
+            renderGajiEmployeeList();
+            if (gajiWorkspaceCache.selectedId) selectGajiEmployee(gajiWorkspaceCache.selectedId);
+        }
+
+        function getAttendanceStatsForUser(userId) {
+            const userLogs = gajiWorkspaceCache.logs.filter(l => l.user_id === userId);
+            const inLogs = userLogs.filter(l => String(l.tipe || '').toUpperCase().includes('IN'));
+            const uniqueDays = new Set(inLogs.map(l => l.tanggal_wita));
+            const totalMenitTelat = inLogs.reduce((acc, l) => acc + Number(l.menit_terlambat || 0), 0);
+
+            const picker = document.getElementById('gajiPeriodePicker');
+            const bulanVal = picker?.value || getNowWita().tanggal.slice(0, 7);
+            const [y, m] = bulanVal.split('-').map(Number);
+            const lastDay = new Date(y, m, 0).getDate();
+            const mStart = `${bulanVal}-01`, mEnd = `${bulanVal}-${String(lastDay).padStart(2, '0')}`;
+
+            let izinHari = 0;
+            gajiWorkspaceCache.leaves.filter(lv => lv.user_id === userId).forEach(lv => {
+                const s = lv.tanggal_mulai > mStart ? lv.tanggal_mulai : mStart;
+                const e = lv.tanggal_selesai < mEnd ? lv.tanggal_selesai : mEnd;
+                if (s <= e) {
+                    const d1 = new Date(s + 'T00:00:00');
+                    const d2 = new Date(e + 'T00:00:00');
+                    izinHari += Math.floor((d2 - d1) / 86400000) + 1;
+                }
+            });
+
+            return { hariHadir: uniqueDays.size, totalMenitTelat, izinHari };
+        }
+
+        function renderGajiEmployeeList() {
+            const box = document.getElementById('gajiEmployeeList');
+            if (!box) return;
+
+            if (!gajiWorkspaceCache.profiles.length) {
+                box.innerHTML = '<div class="text-center py-6 text-gray-400 text-xs">Belum ada karyawan.</div>';
+                return;
             }
+
+            box.innerHTML = gajiWorkspaceCache.profiles.map(p => {
+                const stats = getAttendanceStatsForUser(p.id);
+                const pay = gajiWorkspaceCache.payrolls.find(x => x.user_id === p.id);
+                const active = p.id === gajiWorkspaceCache.selectedId;
+                const statusBadge = pay?.status_bayar === 'LUNAS'
+                    ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">Lunas</span>'
+                    : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600">Belum</span>';
+
+                return `
+                    <button type="button" onclick="selectGajiEmployee('${p.id}')"
+                        class="w-full text-left p-3.5 rounded-xl border transition-all ${active ? 'border-red-800 bg-red-50/70' : 'border-gray-100 bg-white hover:border-red-200'}">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-sm font-bold text-gray-900 truncate">${p.nama}</p>
+                                <p class="text-[11px] text-gray-500">@${p.username} • ${p.divisi || 'BARISTA'}</p>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                        <p class="text-[11px] text-gray-600 mt-1.5">
+                            Hadir: <strong>${stats.hariHadir} hari</strong> • Izin: <strong>${stats.izinHari} hr</strong> • Telat: <strong>${stats.totalMenitTelat} mnt</strong>
+                        </p>
+                    </button>`;
+            }).join('');
         }
 
-        async function handleUpdateGaji(e) {
+        function selectGajiEmployee(userId) {
+            gajiWorkspaceCache.selectedId = userId;
+            const prof = gajiWorkspaceCache.profiles.find(p => p.id === userId);
+            if (!prof) return;
+
+            const pay = gajiWorkspaceCache.payrolls.find(x => x.user_id === userId);
+            const stats = getAttendanceStatsForUser(userId);
+
+            document.getElementById('gajiSelectedUserId').value = prof.id;
+            document.getElementById('gajiSelectedName').innerText = `${prof.nama} (@${prof.username})`;
+            document.getElementById('gajiTelatBadge').innerText = `Telat: ${stats.totalMenitTelat} mnt`;
+
+            document.getElementById('gajiPokokInput').value = pay?.gapok ?? 1100000;
+            document.getElementById('gajiBonusInput').value = pay?.bonus ?? 0;
+            document.getElementById('gajiHariKerjaInput').value = stats.hariHadir;
+            document.getElementById('gajiTargetHariInput').value = pay?.hari_kerja_efektif ?? 26;
+            document.getElementById('gajiPotonganInput').value = pay?.potongan ?? 0;
+            document.getElementById('gajiStatusBayarInput').value = pay?.status_bayar || 'BELUM';
+
+            renderGajiEmployeeList();
+            recalcGajiRealtime();
+        }
+
+        function recalcGajiRealtime() {
+            const userId = document.getElementById('gajiSelectedUserId').value;
+            const gapok = Number(document.getElementById('gajiPokokInput').value || 0);
+            const bonus = Number(document.getElementById('gajiBonusInput').value || 0);
+            const hariHadir = Number(document.getElementById('gajiHariKerjaInput').value || 0);
+            const targetHari = Math.max(1, Number(document.getElementById('gajiTargetHariInput').value || 26));
+            const potonganManual = Number(document.getElementById('gajiPotonganInput').value || 0);
+
+            const stats = userId ? getAttendanceStatsForUser(userId) : { totalMenitTelat: 0 };
+            const tarifHari = gapok / targetHari;
+            const gajiDariAbsen = Math.round(tarifHari * hariHadir);
+            const tarifMenit = tarifHari / 8 / 60;
+            const potonganTelat = Math.round(tarifMenit * stats.totalMenitTelat);
+            const totalBersih = Math.max(0, gajiDariAbsen + bonus - potonganManual - potonganTelat);
+
+            document.getElementById('gajiDariAbsenText').innerText = formatRupiah(gajiDariAbsen);
+            document.getElementById('gajiPotonganTelatText').innerText = formatRupiah(potonganTelat);
+            document.getElementById('gajiTotalBersihDisplay').innerText = formatRupiah(totalBersih);
+        }
+
+        async function saveGajiRealtime(e) {
             e.preventDefault();
-            const user_id = document.getElementById('adminPilihGajiUser').value;
-            const bulan_val = document.getElementById('adminGajiBulan').value;
+            const user_id = document.getElementById('gajiSelectedUserId').value;
+            if (!user_id) return Swal.fire({ icon: 'warning', title: 'Pilih Karyawan', text: 'Klik salah satu nama karyawan terlebih dahulu.' });
+
+            const bulan_val = document.getElementById('gajiPeriodePicker').value || getNowWita().tanggal.slice(0, 7);
+            const gapok = Number(document.getElementById('gajiPokokInput').value || 0);
+            const bonus = Number(document.getElementById('gajiBonusInput').value || 0);
+            const hariHadir = Number(document.getElementById('gajiHariKerjaInput').value || 0);
+            const targetHari = Math.max(1, Number(document.getElementById('gajiTargetHariInput').value || 26));
+            const potongan = Number(document.getElementById('gajiPotonganInput').value || 0);
+            const status_bayar = document.getElementById('gajiStatusBayarInput').value;
+
+            const stats = getAttendanceStatsForUser(user_id);
+            const tarifHari = gapok / targetHari;
+            const gajiDariAbsen = Math.round(tarifHari * hariHadir);
+            const nominal_potongan_menit = Math.round((tarifHari / 8 / 60) * stats.totalMenitTelat);
+
             const { error } = await sb.from('payroll_records').upsert({
-                user_id, bulan_val,
-                hari_kerja_efektif: Number(document.getElementById('adminHariKerja').value || 26),
-                gapok: Number(document.getElementById('adminGapok').value || 0),
-                bonus: Number(document.getElementById('adminBonus').value || 0),
-                potongan: Number(document.getElementById('adminPotongan').value || 0),
-                status_bayar: document.getElementById('adminStatusBayar').value,
+                user_id,
+                bulan_val,
+                gapok: gajiDariAbsen,
+                bonus,
+                potongan,
+                hari_kerja_efektif: hariHadir,
+                menit_potongan: stats.totalMenitTelat,
+                nominal_potongan_menit,
+                status_bayar,
                 updated_at: new Date().toISOString()
             }, { onConflict: 'user_id,bulan_val' });
-            if (error) return Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
-            Swal.fire({ icon: 'success', title: 'Gaji Tersimpan', timer: 1300, showConfirmButton: false });
+
+            if (error) return Swal.fire({ icon: 'error', title: 'Gagal Simpan', text: error.message });
+
+            Swal.fire({ icon: 'success', title: 'Tersimpan', text: 'Rekap gaji & slip PDF karyawan sudah tersinkron.', timer: 1400, showConfirmButton: false });
+            loadGajiAdminWorkspace();
         }
 
         async function downloadRekapAbsenPDF() {
@@ -1422,6 +1733,239 @@
             document.getElementById('pdfRekapPeriode').innerText = `${s} s/d ${e}`;
             html2pdf().set({ margin: 0.4, filename: `Rekap_Absensi_${s}_sd_${e}.pdf`, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'a4' } })
                 .from(document.getElementById('rekapTemplate')).save();
+        }
+
+        async function cetakRekapPdfSinkronGaji(bulanVal) {
+            const periode = bulanVal || document.getElementById('gajiPeriodePicker')?.value || getNowWita().tanggal.slice(0, 7);
+            const [{ data: profiles }, { data: payrolls }] = await Promise.all([
+                sb.from('profiles').select('id, nama, username, divisi').order('nama'),
+                sb.from('payroll_records').select('*').eq('bulan_val', periode)
+            ]);
+            const mapPay = new Map((payrolls || []).map(p => [p.user_id, p]));
+            const rowsHtml = (profiles || []).map(p => {
+                const pay = mapPay.get(p.id) || {};
+                const bersih = Math.max(0, Number(pay.gapok || 0) + Number(pay.bonus || 0) - Number(pay.potongan || 0) - Number(pay.nominal_potongan_menit || 0));
+                return `<tr><td>${p.nama}</td><td>${p.divisi || '-'}</td><td>${pay.hari_kerja_efektif || 0} hr</td><td>${pay.menit_potongan || 0} mnt</td><td>${formatRupiah(bersih)}</td><td>${pay.status_bayar || 'BELUM'}</td></tr>`;
+            }).join('');
+
+            const win = window.open('', '_blank');
+            win.document.write(`
+                <html><head><title>Rekap Absen & Gaji ${periode}</title>
+                <style>body{font-family:sans-serif;padding:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;font-size:12px}th{background:#7f1d1d;color:#fff}</style></head>
+                <body><h2>Mahesa Coffee — Rekap Absen & Gaji (${periode})</h2>
+                <table><thead><tr><th>Nama</th><th>Divisi</th><th>Hari Kerja</th><th>Telat</th><th>Total Bersih</th><th>Status</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+                <script>window.onload=()=>window.print();<\/script></body></html>
+            `);
+            win.document.close();
+        }
+
+        function downloadTemplateJadwalExcel() {
+            if (typeof XLSX === 'undefined') return;
+            const rows = [
+                { tanggal: '2026-12-07', nama_staf: 'Febri', divisi: 'BARISTA', shift_nama: 'Malam', piket_toilet: 'YA' },
+                { tanggal: '2026-12-07', nama_staf: 'Amin', divisi: 'BARISTA', shift_nama: 'LIBUR', piket_toilet: 'TIDAK' },
+                { tanggal: '2026-12-07', nama_staf: 'Abadi', divisi: 'KITCHEN', shift_nama: 'Pagi', piket_toilet: 'TIDAK' },
+                { tanggal: '2026-12-07', nama_staf: 'Ari Kappa', divisi: 'SOSMED', shift_nama: 'Flex', piket_toilet: 'TIDAK' }
+            ];
+            const ws = XLSX.utils.json_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Jadwal');
+            XLSX.writeFile(wb, 'Template_Jadwal_Mahesa.xlsx');
+        }
+
+        async function previewJadwalExcel(e) {
+            const file = e.target.files?.[0];
+            if (!file || typeof XLSX === 'undefined') return;
+            const buf = await file.arrayBuffer();
+            const wb = XLSX.read(buf, { type: 'array' });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const raw = XLSX.utils.sheet_to_json(ws, { defval: '' });
+
+            draftJadwalImport = raw
+                .map(r => ({
+                    tanggal: String(r.tanggal || '').trim(),
+                    nama_staf: String(r.nama_staf || '').trim(),
+                    divisi: String(r.divisi || 'BARISTA').trim().toUpperCase(),
+                    shift_nama: String(r.shift_nama || 'LIBUR').trim(),
+                    piket_toilet: ['YA', 'YES', 'TRUE', '1'].includes(String(r.piket_toilet || '').trim().toUpperCase())
+                }))
+                .filter(r => r.tanggal && r.nama_staf);
+
+            const el = document.getElementById('previewJadwalTable');
+            if (!el) return;
+            el.innerHTML = draftJadwalImport.length
+                ? `<p class="mb-2 text-emerald-700 font-semibold">Siap diimport: ${draftJadwalImport.length} baris</p>
+                   <table class="min-w-full border border-gray-200 bg-white rounded-xl overflow-hidden">
+                     <thead class="bg-gray-50"><tr><th class="p-2 text-left">Tanggal</th><th class="p-2 text-left">Nama</th><th class="p-2 text-left">Divisi</th><th class="p-2 text-left">Shift</th><th class="p-2 text-left">Toilet</th></tr></thead>
+                     <tbody>${draftJadwalImport.slice(0, 20).map(r => `<tr><td class="p-2 border-t">${r.tanggal}</td><td class="p-2 border-t">${r.nama_staf}</td><td class="p-2 border-t">${r.divisi}</td><td class="p-2 border-t">${r.shift_nama}</td><td class="p-2 border-t">${r.piket_toilet ? 'YA' : '-'}</td></tr>`).join('')}</tbody>
+                   </table>`
+                : '<p class="text-rose-600">Tidak ada baris valid ditemukan.</p>';
+        }
+
+        async function simpanJadwalExcelKeSupabase() {
+            if (!draftJadwalImport.length) {
+                return Swal.fire({ icon: 'warning', title: 'Kosong', text: 'Pilih file Excel/CSV terlebih dahulu.' });
+            }
+            const { error } = await sb
+                .from('shift_schedules')
+                .upsert(draftJadwalImport, { onConflict: 'tanggal,nama_staf' });
+
+            if (error) return Swal.fire({ icon: 'error', title: 'Gagal Import', text: error.message });
+            Swal.fire({ icon: 'success', title: 'Berhasil', text: `${draftJadwalImport.length} jadwal tersimpan.`, timer: 1500, showConfirmButton: false });
+        }
+
+        async function exportJadwalPdfWA() {
+            const bulanInput = document.getElementById('jadwalPdfPeriode')?.value || getNowWita().tanggal.slice(0, 7);
+
+            let data = [];
+            if (draftJadwalImport.length > 0) {
+                data = draftJadwalImport;
+            } else {
+                const [y, m] = bulanInput.split('-').map(Number);
+                const lastDay = new Date(y, m, 0).getDate();
+                const startDate = `${bulanInput}-01`;
+                const endDate = `${bulanInput}-${String(lastDay).padStart(2, '0')}`;
+
+                const { data: rows, error } = await sb
+                    .from('shift_schedules')
+                    .select('tanggal, nama_staf, divisi, shift_nama, piket_toilet')
+                    .gte('tanggal', startDate)
+                    .lte('tanggal', endDate)
+                    .order('tanggal', { ascending: true });
+
+                if (error) return Swal.fire({ icon: 'error', title: 'Gagal Memuat Jadwal', text: error.message });
+                data = rows || [];
+            }
+
+            if (!data.length) {
+                return Swal.fire({
+                    icon: 'warning',
+                    title: 'Jadwal Kosong',
+                    text: 'Upload Excel terlebih dahulu atau pastikan jadwal bulan ini sudah tersimpan di Supabase.'
+                });
+            }
+
+            const tanggalList = [...new Set(data.map(r => r.tanggal))].sort();
+            const piketList = data.filter(r => r.piket_toilet).sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+
+            const stafMap = new Map();
+            data.forEach(r => {
+                const key = `${r.divisi}__${r.nama_staf}`;
+                if (!stafMap.has(key)) stafMap.set(key, { divisi: r.divisi || 'STAFF', nama: r.nama_staf, shifts: {} });
+                stafMap.get(key).shifts[r.tanggal] = r.shift_nama || '-';
+            });
+
+            const divOrder = { BARISTA: 1, KITCHEN: 2, SOSMED: 3, MANAGEMENT: 4 };
+            const stafList = [...stafMap.values()].sort((a, b) => {
+                const d1 = divOrder[String(a.divisi).toUpperCase()] || 9;
+                const d2 = divOrder[String(b.divisi).toUpperCase()] || 9;
+                return d1 !== d2 ? d1 - d2 : a.nama.localeCompare(b.nama);
+            });
+
+            const chunks = [];
+            for (let i = 0; i < tanggalList.length; i += 7) chunks.push(tanggalList.slice(i, i + 7));
+
+            const namaHari = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+            const fmtTglPendek = (iso) => {
+                const d = new Date(iso + 'T00:00:00');
+                return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}<br><span style="font-weight:400;opacity:.85">(${namaHari[d.getDay()]})</span>`;
+            };
+
+            const badgeShift = (val) => {
+                const s = String(val || '-').trim();
+                const u = s.toUpperCase();
+                if (u === 'PAGI') return `<span class="b b-pagi">Pagi</span>`;
+                if (u === 'MIDDLE') return `<span class="b b-middle">Middle</span>`;
+                if (u === 'MALAM') return `<span class="b b-malam">Malam</span>`;
+                if (u === 'FLEX') return `<span class="b b-flex">Flex</span>`;
+                if (u === 'LIBUR' || u === 'OFF') return `<span class="b b-libur">LIBUR</span>`;
+                return `<span class="b b-other">${s}</span>`;
+            };
+
+            const weeksHtml = chunks.map((tglChunk, idx) => {
+                const thDates = tglChunk.map(t => `<th>${fmtTglPendek(t)}</th>`).join('');
+                const bodyRows = stafList.map(st => `
+                    <tr>
+                        <td class="col-div">${st.divisi}</td>
+                        <td class="col-nama">${st.nama}</td>
+                        ${tglChunk.map(t => `<td>${badgeShift(st.shifts[t])}</td>`).join('')}
+                    </tr>`).join('');
+
+                return `
+                    <div class="week-block">
+                        <div class="week-title">MINGGU KE-${idx + 1} (${tglChunk[0]} s/d ${tglChunk[tglChunk.length - 1]})</div>
+                        <table>
+                            <thead><tr><th style="width:90px">Divisi</th><th style="width:120px">Nama Staf</th>${thDates}</tr></thead>
+                            <tbody>${bodyRows}</tbody>
+                        </table>
+                    </div>`;
+            }).join('');
+
+            const piketRows = piketList.length
+                ? piketList.map((p, i) => {
+                    const d = new Date(p.tanggal + 'T00:00:00');
+                    return `<tr><td>${i + 1}</td><td>${p.tanggal}</td><td>${namaHari[d.getDay()]}</td><td>08.45 - 09.15</td><td style="font-weight:600;text-align:left">${p.nama_staf}</td><td>${p.divisi}</td><td>☐</td></tr>`;
+                }).join('')
+                : `<tr><td colspan="7" style="color:#888;padding:10px">Belum ada jadwal piket kebersihan pada periode ini.</td></tr>`;
+
+            const win = window.open('', '_blank');
+            win.document.write(`
+                <!DOCTYPE html>
+                <html lang="id">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Jadwal Shift Mahesa Coffee (${bulanInput})</title>
+                    <style>
+                        @page { size: A4 landscape; margin: 12mm; }
+                        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+                        body { margin: 0; color: #1f2937; background: #fff; }
+                        .header { background: #801502; color: #fff; padding: 14px 20px; border-radius: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+                        .header h1 { margin: 0; font-size: 18px; }
+                        .header p { margin: 3px 0 0; font-size: 11px; opacity: 0.9; }
+                        .legend { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 7px 12px; font-size: 10.5px; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 12px; }
+                        .week-block { margin-bottom: 14px; page-break-inside: avoid; }
+                        .week-title { font-size: 11px; font-weight: 700; color: #801502; margin-bottom: 4px; text-transform: uppercase; }
+                        table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+                        th, td { border: 1px solid #e5e7eb; padding: 6px 5px; text-align: center; }
+                        th { background: #450a0a; color: #fff; font-weight: 600; font-size: 10px; }
+                        .col-div { font-weight: 600; font-size: 9.5px; color: #4b5563; background: #f9fafb; text-transform: uppercase; }
+                        .col-nama { font-weight: 700; text-align: left; padding-left: 8px; }
+                        .b { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 9.5px; font-weight: 700; min-width: 54px; }
+                        .b-pagi { background: #dcfce7; color: #166534; }
+                        .b-middle { background: #fef3c7; color: #92400e; }
+                        .b-malam { background: #dbeafe; color: #1e40af; }
+                        .b-flex { background: #f3e8ff; color: #6b21a8; }
+                        .b-libur { background: #fee2e2; color: #991b1b; }
+                        .b-other { background: #f3f4f6; color: #374151; }
+                        .piket-section { margin-top: 16px; page-break-inside: avoid; }
+                        .piket-title { font-size: 12px; font-weight: 700; color: #801502; margin-bottom: 6px; }
+                        .footer { margin-top: 14px; font-size: 9.5px; color: #6b7280; text-align: right; }
+                        @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <div><h1>JADWAL SHIFT KERJA — MAHESA COFFEE</h1><p>Space &amp; Taste • Periode: ${tanggalList[0]} s/d ${tanggalList[tanggalList.length - 1]}</p></div>
+                        <div style="text-align:right;font-size:10px;opacity:.9"><div>Absensi Mahesa</div><div>Siap Share Grup WA</div></div>
+                    </div>
+                    <div class="legend">
+                        <span><strong>Pagi:</strong> 08.45 – 17.00</span>
+                        <span><strong>Middle (Barista):</strong> 11.00–14.00 &amp; 16.00–21.00</span>
+                        <span><strong>Malam:</strong> 16.00 – 23.00</span>
+                        <span><strong>Kitchen:</strong> Pagi &amp; Malam saja</span>
+                        <span><strong>Sosmed:</strong> Flex</span>
+                    </div>
+                    ${weeksHtml}
+                    <div class="piket-section">
+                        <div class="piket-title">JADWAL PIKET KEBERSIHAN TOILET MAHESA COFFEE (08.45 – 09.15)</div>
+                        <table><thead><tr><th style="width:40px">No</th><th style="width:100px">Tanggal</th><th style="width:70px">Hari</th><th style="width:100px">Waktu</th><th>Penanggung Jawab</th><th style="width:100px">Divisi</th><th style="width:65px">Status</th></tr></thead><tbody>${piketRows}</tbody></table>
+                    </div>
+                    <div class="footer">Dicetak dari Sistem Absensi Mahesa Coffee</div>
+                    <script>window.onload = () => setTimeout(() => window.print(), 250);<\/script>
+                </body>
+                </html>
+            `);
+            win.document.close();
         }
 
         function initAdminMap() {
@@ -1461,631 +2005,13 @@
             document.getElementById('appScreen').classList.add('hide');
             document.getElementById('loginScreen').classList.remove('hide');
         }
-        let gajiWorkspaceCache = { profiles: [], logs: [], leaves: [], payrolls: [], selectedId: '' };
 
-// Hubungkan otomatis saat sub-tab Gaji dibuka
-const _origSwitchAdminSubTab = switchAdminSubTab;
-switchAdminSubTab = function (sub) {
-    _origSwitchAdminSubTab(sub);
-    if (sub === 'Gaji') loadGajiAdminWorkspace();
-};
-
-async function loadGajiAdminWorkspace() {
-    const picker = document.getElementById('gajiPeriodePicker');
-    const bulanVal = picker?.value || getNowWita().tanggal.slice(0, 7);
-    if (picker && !picker.value) picker.value = bulanVal;
-
-    const startDate = `${bulanVal}-01`;
-    const [y, m] = bulanVal.split('-').map(Number);
-    const lastDay = new Date(y, m, 0).getDate();
-    const endDate = `${bulanVal}-${String(lastDay).padStart(2, '0')}`;
-
-    const [{ data: profiles }, { data: logs }, { data: leaves }, { data: payrolls }] = await Promise.all([
-        sb.from('profiles').select('id, username, nama, role, divisi, status_akun').order('nama'),
-        sb.from('attendance_logs').select('user_id, tanggal_wita, tipe, menit_terlambat').gte('tanggal_wita', startDate).lte('tanggal_wita', endDate),
-        sb.from('leave_requests').select('user_id, tanggal_mulai, tanggal_selesai, status').eq('status', 'APPROVED'),
-        sb.from('payroll_records').select('*').eq('bulan_val', bulanVal)
-    ]);
-
-    gajiWorkspaceCache = {
-        profiles: profiles || [],
-        logs: logs || [],
-        leaves: leaves || [],
-        payrolls: payrolls || [],
-        selectedId: gajiWorkspaceCache.selectedId || (profiles?.[0]?.id || '')
-    };
-
-    renderGajiEmployeeList();
-    if (gajiWorkspaceCache.selectedId) selectGajiEmployee(gajiWorkspaceCache.selectedId);
-}
-
-function getAttendanceStatsForUser(userId) {
-    const userLogs = gajiWorkspaceCache.logs.filter(l => l.user_id === userId);
-    const inLogs = userLogs.filter(l => String(l.tipe || '').toUpperCase().includes('IN'));
-    const uniqueDays = new Set(inLogs.map(l => l.tanggal_wita));
-    const totalMenitTelat = inLogs.reduce((acc, l) => acc + Number(l.menit_terlambat || 0), 0);
-
-    // Hitung hari izin APPROVED di bulan ini (sebagai informasi pengurang bila tidak diganti)
-    const picker = document.getElementById('gajiPeriodePicker');
-    const bulanVal = picker?.value || getNowWita().tanggal.slice(0, 7);
-    const [y, m] = bulanVal.split('-').map(Number);
-    const lastDay = new Date(y, m, 0).getDate();
-    const mStart = `${bulanVal}-01`, mEnd = `${bulanVal}-${String(lastDay).padStart(2, '0')}`;
-
-    let izinHari = 0;
-    gajiWorkspaceCache.leaves.filter(lv => lv.user_id === userId).forEach(lv => {
-        const s = lv.tanggal_mulai > mStart ? lv.tanggal_mulai : mStart;
-        const e = lv.tanggal_selesai < mEnd ? lv.tanggal_selesai : mEnd;
-        if (s <= e) {
-            const d1 = new Date(s + 'T00:00:00');
-            const d2 = new Date(e + 'T00:00:00');
-            izinHari += Math.floor((d2 - d1) / 86400000) + 1;
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .catch(err => console.log('SW gagal terdaftar:', err));
+            });
         }
-    });
-
-    return { hariHadir: uniqueDays.size, totalMenitTelat, izinHari };
-}
-
-function renderGajiEmployeeList() {
-    const box = document.getElementById('gajiEmployeeList');
-    if (!box) return;
-
-    if (!gajiWorkspaceCache.profiles.length) {
-        box.innerHTML = '<div class="text-center py-6 text-gray-400 text-xs">Belum ada karyawan.</div>';
-        return;
-    }
-
-    box.innerHTML = gajiWorkspaceCache.profiles.map(p => {
-        const stats = getAttendanceStatsForUser(p.id);
-        const pay = gajiWorkspaceCache.payrolls.find(x => x.user_id === p.id);
-        const active = p.id === gajiWorkspaceCache.selectedId;
-        const statusBadge = pay?.status_bayar === 'LUNAS'
-            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">Lunas</span>'
-            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600">Belum</span>';
-
-        return `
-            <button type="button" onclick="selectGajiEmployee('${p.id}')"
-                class="w-full text-left p-3.5 rounded-xl border transition-all ${active ? 'border-red-800 bg-red-50/70' : 'border-gray-100 bg-white hover:border-red-200'}">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                        <p class="text-sm font-bold text-gray-900 truncate">${p.nama}</p>
-                        <p class="text-[11px] text-gray-500">@${p.username} • ${p.divisi || 'BARISTA'}</p>
-                    </div>
-                    ${statusBadge}
-                </div>
-                <p class="text-[11px] text-gray-600 mt-1.5">
-                    Hadir: <strong>${stats.hariHadir} hari</strong> • Izin: <strong>${stats.izinHari} hr</strong> • Telat: <strong>${stats.totalMenitTelat} mnt</strong>
-                </p>
-            </button>`;
-    }).join('');
-}
-
-function selectGajiEmployee(userId) {
-    gajiWorkspaceCache.selectedId = userId;
-    const prof = gajiWorkspaceCache.profiles.find(p => p.id === userId);
-    if (!prof) return;
-
-    const pay = gajiWorkspaceCache.payrolls.find(x => x.user_id === userId);
-    const stats = getAttendanceStatsForUser(userId);
-
-    document.getElementById('gajiSelectedUserId').value = prof.id;
-    document.getElementById('gajiSelectedName').innerText = `${prof.nama} (@${prof.username})`;
-    document.getElementById('gajiTelatBadge').innerText = `Telat: ${stats.totalMenitTelat} mnt`;
-
-    document.getElementById('gajiPokokInput').value = pay?.gapok ?? 1100000;
-    document.getElementById('gajiBonusInput').value = pay?.bonus ?? 0;
-    document.getElementById('gajiHariKerjaInput').value = stats.hariHadir;
-    document.getElementById('gajiTargetHariInput').value = pay?.hari_kerja_efektif ?? 26;
-    document.getElementById('gajiPotonganInput').value = pay?.potongan ?? 0;
-    document.getElementById('gajiStatusBayarInput').value = pay?.status_bayar || 'BELUM';
-
-    renderGajiEmployeeList();
-    recalcGajiRealtime();
-}
-
-function recalcGajiRealtime() {
-    const userId = document.getElementById('gajiSelectedUserId').value;
-    const gapok = Number(document.getElementById('gajiPokokInput').value || 0);
-    const bonus = Number(document.getElementById('gajiBonusInput').value || 0);
-    const hariHadir = Number(document.getElementById('gajiHariKerjaInput').value || 0);
-    const targetHari = Math.max(1, Number(document.getElementById('gajiTargetHariInput').value || 26));
-    const potonganManual = Number(document.getElementById('gajiPotonganInput').value || 0);
-
-    const stats = userId ? getAttendanceStatsForUser(userId) : { totalMenitTelat: 0 };
-    const tarifHari = gapok / targetHari;
-    const gajiDariAbsen = Math.round(tarifHari * hariHadir);
-    const tarifMenit = tarifHari / 8 / 60;
-    const potonganTelat = Math.round(tarifMenit * stats.totalMenitTelat);
-    const totalBersih = Math.max(0, gajiDariAbsen + bonus - potonganManual - potonganTelat);
-
-    document.getElementById('gajiDariAbsenText').innerText = formatRupiah(gajiDariAbsen);
-    document.getElementById('gajiPotonganTelatText').innerText = formatRupiah(potonganTelat);
-    document.getElementById('gajiTotalBersihDisplay').innerText = formatRupiah(totalBersih);
-}
-
-async function saveGajiRealtime(e) {
-    e.preventDefault();
-    const user_id = document.getElementById('gajiSelectedUserId').value;
-    if (!user_id) return Swal.fire({ icon: 'warning', title: 'Pilih Karyawan', text: 'Klik salah satu nama karyawan terlebih dahulu.' });
-
-    const bulan_val = document.getElementById('gajiPeriodePicker').value || getNowWita().tanggal.slice(0, 7);
-    const gapok = Number(document.getElementById('gajiPokokInput').value || 0);
-    const bonus = Number(document.getElementById('gajiBonusInput').value || 0);
-    const hariHadir = Number(document.getElementById('gajiHariKerjaInput').value || 0);
-    const targetHari = Math.max(1, Number(document.getElementById('gajiTargetHariInput').value || 26));
-    const potongan = Number(document.getElementById('gajiPotonganInput').value || 0);
-    const status_bayar = document.getElementById('gajiStatusBayarInput').value;
-
-    const stats = getAttendanceStatsForUser(user_id);
-    const tarifHari = gapok / targetHari;
-    const gajiDariAbsen = Math.round(tarifHari * hariHadir);
-    const nominal_potongan_menit = Math.round((tarifHari / 8 / 60) * stats.totalMenitTelat);
-
-    const { error } = await sb.from('payroll_records').upsert({
-        user_id,
-        bulan_val,
-        gapok: gajiDariAbsen,
-        bonus,
-        potongan,
-        hari_kerja_efektif: hariHadir,
-        menit_potongan: stats.totalMenitTelat,
-        nominal_potongan_menit,
-        status_bayar,
-        updated_at: new Date().toISOString()
-    }, { onConflict: 'user_id,bulan_val' });
-
-    if (error) return Swal.fire({ icon: 'error', title: 'Gagal Simpan', text: error.message });
-
-    Swal.fire({ icon: 'success', title: 'Tersimpan', text: 'Rekap gaji & slip PDF karyawan sudah tersinkron.', timer: 1400, showConfirmButton: false });
-    loadGajiAdminWorkspace();
-}
-        async function loadKaryawanAdmin() {
-    const box = document.getElementById('adminKaryawanCards');
-    if (!box) return;
-
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session) {
-        box.innerHTML = '<div class="p-3 rounded-xl bg-amber-50 text-amber-800 text-xs">Sesi login belum siap. Silakan refresh atau login ulang.</div>';
-        return;
-    }
-
-    let { data, error } = await sb
-        .from('profiles')
-        .select('id, username, nama, role, divisi, status_akun')
-        .order('username', { ascending: true });
-
-    if (error) {
-        box.innerHTML = `<div class="p-3 rounded-xl bg-rose-50 text-rose-800 text-xs">Error profiles: ${error.message}</div>`;
-        return;
-    }
-
-    if (!data || !data.length) {
-        box.innerHTML = `
-            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2">
-                <p class="font-semibold">Data profiles terbaca kosong (0 baris).</p>
-                <p>Biasanya karena RLS policy SELECT di <code>public.profiles</code> belum mengizinkan baca semua baris untuk admin/owner.</p>
-                <button type="button" onclick="loadKaryawanAdmin()" class="px-3 py-1.5 rounded-lg bg-red-800 text-white font-semibold">Coba Muat Ulang</button>
-            </div>`;
-        return;
-    }
-
-    // Render kartu karyawan seperti sebelumnya
-    renderKaryawanCards(data);
-}
-function renderKaryawanCards(data) {
-    const box = document.getElementById('adminKaryawanCards');
-    if (!box) return;
-
-    box.innerHTML = data.map(k => {
-        const roleVal = String(k.role || 'STAFF').toUpperCase();
-        const divVal = String(k.divisi || 'BARISTA').toUpperCase();
-        const stVal = String(k.status_akun || 'AKTIF').toUpperCase();
-        const isSelf = currentUser && k.id === currentUser.id;
-        const deleteBtn = isSelf
-            ? ''
-            : `<button type="button" onclick="hapusKaryawanAdmin('${k.id}', '${String(k.nama || '').replace(/'/g, "\\'")}', '${k.username}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-semibold">Hapus</button>`;
-
-        return `
-            <div class="p-4 border border-gray-100 rounded-xl bg-white space-y-3">
-                <div class="flex justify-between items-start gap-2">
-                    <div>
-                        <p class="text-sm font-bold text-gray-900">${k.nama || k.username}</p>
-                        <p class="text-xs text-gray-500">@${k.username}</p>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stVal === 'AKTIF' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${stVal}</span>
-                        ${deleteBtn}
-                    </div>
-                </div>
-                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-gray-100">
-                    <div>
-                        <label class="block text-[10px] text-gray-500 mb-0.5">Role</label>
-                        <select onchange="updateKaryawanField('${k.id}', 'role', this.value)" class="w-full border rounded-lg px-1.5 py-1 text-xs bg-white font-semibold">
-                            <option value="BARISTA" ${roleVal === 'BARISTA' ? 'selected' : ''}>Barista</option>
-                            <option value="KITCHEN" ${roleVal === 'KITCHEN' ? 'selected' : ''}>Chef Kitchen</option>
-                            <option value="STAFF" ${roleVal === 'STAFF' ? 'selected' : ''}>Staff</option>
-                            <option value="ADMIN" ${roleVal === 'ADMIN' ? 'selected' : ''}>Admin</option>
-                            <option value="MANAGER" ${roleVal === 'MANAGER' ? 'selected' : ''}>Manager</option>
-                            <option value="OWNER" ${roleVal === 'OWNER' ? 'selected' : ''}>Owner</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[10px] text-gray-500 mb-0.5">Divisi</label>
-                        <select onchange="updateKaryawanField('${k.id}', 'divisi', this.value)" class="w-full border rounded-lg px-1.5 py-1 text-xs bg-white">
-                            <option value="BARISTA" ${divVal === 'BARISTA' ? 'selected' : ''}>BARISTA</option>
-                            <option value="KITCHEN" ${divVal === 'KITCHEN' ? 'selected' : ''}>KITCHEN</option>
-                            <option value="MANAGEMENT" ${divVal === 'MANAGEMENT' ? 'selected' : ''}>MANAGEMENT</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[10px] text-gray-500 mb-0.5">Status</label>
-                        <select onchange="updateKaryawanField('${k.id}', 'status_akun', this.value)" class="w-full border rounded-lg px-1.5 py-1 text-xs bg-white">
-                            <option value="AKTIF" ${stVal === 'AKTIF' ? 'selected' : ''}>AKTIF</option>
-                            <option value="NONAKTIF" ${stVal === 'NONAKTIF' ? 'selected' : ''}>NONAKTIF</option>
-                        </select>
-                    </div>
-                </div>
-            </div>`;
-    }).join('');
-}
-
-async function loadKaryawanAdmin() {
-    const box = document.getElementById('adminKaryawanCards');
-    if (!box) return;
-
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session) {
-        box.innerHTML = '<div class="p-3 rounded-xl bg-amber-50 text-amber-800 text-xs">Sesi login belum siap. Silakan refresh atau login ulang.</div>';
-        return;
-    }
-
-    const { data, error } = await sb
-        .from('profiles')
-        .select('id, username, nama, role, divisi, status_akun')
-        .order('username', { ascending: true });
-
-    if (error) {
-        box.innerHTML = `<div class="p-3 rounded-xl bg-rose-50 text-rose-800 text-xs">Error profiles: ${error.message}</div>`;
-        return;
-    }
-
-    if (!data || !data.length) {
-        box.innerHTML = `
-            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2">
-                <p class="font-semibold">Data profiles terbaca kosong (0 baris).</p>
-                <p>Biasanya karena RLS policy SELECT di <code>public.profiles</code> belum mengizinkan baca semua baris untuk admin/owner.</p>
-                <button type="button" onclick="loadKaryawanAdmin()" class="px-3 py-1.5 rounded-lg bg-red-800 text-white font-semibold">Coba Muat Ulang</button>
-            </div>`;
-        return;
-    }
-
-    renderKaryawanCards(data);
-}
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-            .catch(err => console.log('SW gagal terdaftar:', err));
-    });
-}
-
-// Taruh 1 blok ini tepat sebelum </body>
-let draftJadwalImport = [];
-
-function downloadTemplateJadwalExcel() {
-  if (typeof XLSX === 'undefined') return;
-  const rows = [
-    { tanggal: '2026-12-07', nama_staf: 'Febri', divisi: 'BARISTA', shift_nama: 'Malam', piket_toilet: 'YA' },
-    { tanggal: '2026-12-07', nama_staf: 'Amin', divisi: 'BARISTA', shift_nama: 'LIBUR', piket_toilet: 'TIDAK' },
-    { tanggal: '2026-12-07', nama_staf: 'Abadi', divisi: 'KITCHEN', shift_nama: 'Pagi', piket_toilet: 'TIDAK' },
-    { tanggal: '2026-12-07', nama_staf: 'Ari Kappa', divisi: 'SOSMED', shift_nama: 'Flex', piket_toilet: 'TIDAK' }
-  ];
-  const ws = XLSX.utils.json_to_sheet(rows);
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'Jadwal');
-  XLSX.writeFile(wb, 'Template_Jadwal_Mahesa.xlsx');
-}
-
-async function previewJadwalExcel(e) {
-  const file = e.target.files?.[0];
-  if (!file || typeof XLSX === 'undefined') return;
-  const buf = await file.arrayBuffer();
-  const wb = XLSX.read(buf, { type: 'array' });
-  const ws = wb.Sheets[wb.SheetNames[0]];
-  const raw = XLSX.utils.sheet_to_json(ws, { defval: '' });
-
-  draftJadwalImport = raw
-    .map(r => ({
-      tanggal: String(r.tanggal || '').trim(),
-      nama_staf: String(r.nama_staf || '').trim(),
-      divisi: String(r.divisi || 'BARISTA').trim().toUpperCase(),
-      shift_nama: String(r.shift_nama || 'LIBUR').trim(),
-      piket_toilet: ['YA', 'YES', 'TRUE', '1'].includes(String(r.piket_toilet || '').trim().toUpperCase())
-    }))
-    .filter(r => r.tanggal && r.nama_staf);
-
-  const el = document.getElementById('previewJadwalTable');
-  if (!el) return;
-  el.innerHTML = draftJadwalImport.length
-    ? `<p class="mb-2 text-emerald-700 font-semibold">Siap diimport: ${draftJadwalImport.length} baris</p>
-       <table class="min-w-full border border-gray-200 bg-white rounded-xl overflow-hidden">
-         <thead class="bg-gray-50"><tr><th class="p-2 text-left">Tanggal</th><th class="p-2 text-left">Nama</th><th class="p-2 text-left">Divisi</th><th class="p-2 text-left">Shift</th><th class="p-2 text-left">Toilet</th></tr></thead>
-         <tbody>${draftJadwalImport.slice(0, 20).map(r => `<tr><td class="p-2 border-t">${r.tanggal}</td><td class="p-2 border-t">${r.nama_staf}</td><td class="p-2 border-t">${r.divisi}</td><td class="p-2 border-t">${r.shift_nama}</td><td class="p-2 border-t">${r.piket_toilet ? 'YA' : '-'}</td></tr>`).join('')}</tbody>
-       </table>`
-    : '<p class="text-rose-600">Tidak ada baris valid ditemukan.</p>';
-}
-
-async function simpanJadwalExcelKeSupabase() {
-  if (!draftJadwalImport.length) {
-    return Swal.fire({ icon: 'warning', title: 'Kosong', text: 'Pilih file Excel/CSV terlebih dahulu.' });
-  }
-  const { error } = await sb
-    .from('shift_schedules')
-    .upsert(draftJadwalImport, { onConflict: 'tanggal,nama_staf' });
-
-  if (error) return Swal.fire({ icon: 'error', title: 'Gagal Import', text: error.message });
-  Swal.fire({ icon: 'success', title: 'Berhasil', text: `${draftJadwalImport.length} jadwal tersimpan.`, timer: 1500, showConfirmButton: false });
-}
-
-async function cetakRekapPdfSinkronGaji(bulanVal) {
-  const periode = bulanVal || document.getElementById('gajiPeriodePicker')?.value || getNowWita().tanggal.slice(0, 7);
-  const [{ data: profiles }, { data: payrolls }] = await Promise.all([
-    sb.from('profiles').select('id, nama, username, divisi').order('nama'),
-    sb.from('payroll_records').select('*').eq('bulan_val', periode)
-  ]);
-  const mapPay = new Map((payrolls || []).map(p => [p.user_id, p]));
-  const rowsHtml = (profiles || []).map(p => {
-    const pay = mapPay.get(p.id) || {};
-    const bersih = Math.max(0, Number(pay.gapok || 0) + Number(pay.bonus || 0) - Number(pay.potongan || 0) - Number(pay.nominal_potongan_menit || 0));
-    return `<tr><td>${p.nama}</td><td>${p.divisi || '-'}</td><td>${pay.hari_kerja_efektif || 0} hr</td><td>${pay.menit_potongan || 0} mnt</td><td>${formatRupiah(bersih)}</td><td>${pay.status_bayar || 'BELUM'}</td></tr>`;
-  }).join('');
-
-  const win = window.open('', '_blank');
-  win.document.write(`
-    <html><head><title>Rekap Absen & Gaji ${periode}</title>
-    <style>body{font-family:sans-serif;padding:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;font-size:12px}th{background:#7f1d1d;color:#fff}</style></head>
-    <body><h2>Mahesa Coffee — Rekap Absen & Gaji (${periode})</h2>
-    <table><thead><tr><th>Nama</th><th>Divisi</th><th>Hari Kerja</th><th>Telat</th><th>Total Bersih</th><th>Status</th></tr></thead><tbody>${rowsHtml}</tbody></table>
-    <script>window.onload=()=>window.print();<\/script></body></html>
-  `);
-  win.document.close();
-}
-
-async function exportJadwalPdfWA() {
-  const bulanInput = document.getElementById('jadwalPdfPeriode')?.value
-    || getNowWita().tanggal.slice(0, 7);
-
-  let data = [];
-  if (typeof draftJadwalImport !== 'undefined' && draftJadwalImport.length > 0) {
-    data = draftJadwalImport;
-  } else {
-    const [y, m] = bulanInput.split('-').map(Number);
-    const lastDay = new Date(y, m, 0).getDate();
-    const startDate = `${bulanInput}-01`;
-    const endDate = `${bulanInput}-${String(lastDay).padStart(2, '0')}`;
-
-    const { data: rows, error } = await sb
-      .from('shift_schedules')
-      .select('tanggal, nama_staf, divisi, shift_nama, piket_toilet')
-      .gte('tanggal', startDate)
-      .lte('tanggal', endDate)
-      .order('tanggal', { ascending: true });
-
-    if (error) {
-      return Swal.fire({ icon: 'error', title: 'Gagal Memuat Jadwal', text: error.message });
-    }
-    data = rows || [];
-  }
-
-  if (!data.length) {
-    return Swal.fire({
-      icon: 'warning',
-      title: 'Jadwal Kosong',
-      text: 'Upload Excel terlebih dahulu atau pastikan jadwal bulan ini sudah tersimpan di Supabase.'
-    });
-  }
-
-  // Ambil daftar tanggal unik & urutkan
-  const tanggalList = [...new Set(data.map(r => r.tanggal))].sort();
-  const piketList = data
-    .filter(r => r.piket_toilet)
-    .sort((a, b) => a.tanggal.localeCompare(b.tanggal));
-
-  // Kelompokkan per staf + divisi
-  const stafMap = new Map();
-  data.forEach(r => {
-    const key = `${r.divisi}__${r.nama_staf}`;
-    if (!stafMap.has(key)) {
-      stafMap.set(key, { divisi: r.divisi || 'STAFF', nama: r.nama_staf, shifts: {} });
-    }
-    stafMap.get(key).shifts[r.tanggal] = r.shift_nama || '-';
-  });
-
-  const divOrder = { BARISTA: 1, KITCHEN: 2, SOSMED: 3, MANAGEMENT: 4 };
-  const stafList = [...stafMap.values()].sort((a, b) => {
-    const d1 = divOrder[String(a.divisi).toUpperCase()] || 9;
-    const d2 = divOrder[String(b.divisi).toUpperCase()] || 9;
-    return d1 !== d2 ? d1 - d2 : a.nama.localeCompare(b.nama);
-  });
-
-  // Bagi tanggal per 7 hari agar rapi di A4 Landscape
-  const chunks = [];
-  for (let i = 0; i < tanggalList.length; i += 7) {
-    chunks.push(tanggalList.slice(i, i + 7));
-  }
-
-  const namaHari = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
-  const fmtTglPendek = (iso) => {
-    const d = new Date(iso + 'T00:00:00');
-    const dd = String(d.getDate()).padStart(2, '0');
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    return `${dd}/${mm}<br><span style="font-weight:400;opacity:.85">(${namaHari[d.getDay()]})</span>`;
-  };
-
-  const badgeShift = (val) => {
-    const s = String(val || '-').trim();
-    const u = s.toUpperCase();
-    if (u === 'PAGI') return `<span class="b b-pagi">Pagi</span>`;
-    if (u === 'MIDDLE') return `<span class="b b-middle">Middle</span>`;
-    if (u === 'MALAM') return `<span class="b b-malam">Malam</span>`;
-    if (u === 'FLEX') return `<span class="b b-flex">Flex</span>`;
-    if (u === 'LIBUR' || u === 'OFF') return `<span class="b b-libur">LIBUR</span>`;
-    return `<span class="b b-other">${s}</span>`;
-  };
-
-  const weeksHtml = chunks.map((tglChunk, idx) => {
-    const thDates = tglChunk.map(t => `<th>${fmtTglPendek(t)}</th>`).join('');
-    const bodyRows = stafList.map(st => {
-      const tds = tglChunk.map(t => `<td>${badgeShift(st.shifts[t])}</td>`).join('');
-      return `
-        <tr>
-          <td class="col-div">${st.divisi}</td>
-          <td class="col-nama">${st.nama}</td>
-          ${tds}
-        </tr>`;
-    }).join('');
-
-    return `
-      <div class="week-block">
-        <div class="week-title">MINGGU KE-${idx + 1} (${tglChunk[0]} s/d ${tglChunk[tglChunk.length - 1]})</div>
-        <table>
-          <thead>
-            <tr>
-              <th style="width:90px">Divisi</th>
-              <th style="width:120px">Nama Staf</th>
-              ${thDates}
-            </tr>
-          </thead>
-          <tbody>${bodyRows}</tbody>
-        </table>
-      </div>`;
-  }).join('');
-
-  const piketRows = piketList.length
-    ? piketList.map((p, i) => {
-        const d = new Date(p.tanggal + 'T00:00:00');
-        return `
-          <tr>
-            <td>${i + 1}</td>
-            <td>${p.tanggal}</td>
-            <td>${namaHari[d.getDay()]}</td>
-            <td>08.45 - 09.15</td>
-            <td style="font-weight:600;text-align:left">${p.nama_staf}</td>
-            <td>${p.divisi}</td>
-            <td>☐</td>
-          </tr>`;
-      }).join('')
-    : `<tr><td colspan="7" style="color:#888;padding:10px">Belum ada jadwal piket kebersihan pada periode ini.</td></tr>`;
-
-  const win = window.open('', '_blank');
-  win.document.write(`
-    <!DOCTYPE html>
-    <html lang="id">
-    <head>
-      <meta charset="UTF-8">
-      <title>Jadwal Shift Mahesa Coffee (${bulanInput})</title>
-      <style>
-        @page { size: A4 landscape; margin: 12mm; }
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { margin: 0; color: #1f2937; background: #fff; }
-        .header {
-          background: #801502;
-          color: #fff;
-          padding: 14px 20px;
-          border-radius: 10px;
-          margin-bottom: 12px;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-        }
-        .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.5px; }
-        .header p { margin: 3px 0 0; font-size: 11px; opacity: 0.9; }
-        .legend {
-          background: #f9fafb;
-          border: 1px solid #e5e7eb;
-          border-radius: 8px;
-          padding: 7px 12px;
-          font-size: 10.5px;
-          margin-bottom: 12px;
-          display: flex;
-          flex-wrap: wrap;
-          gap: 12px;
-        }
-        .week-block { margin-bottom: 14px; page-break-inside: avoid; }
-        .week-title {
-          font-size: 11px;
-          font-weight: 700;
-          color: #801502;
-          margin-bottom: 4px;
-          text-transform: uppercase;
-        }
-        table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
-        th, td { border: 1px solid #e5e7eb; padding: 6px 5px; text-align: center; }
-        th { background: #450a0a; color: #fff; font-weight: 600; font-size: 10px; }
-        .col-div { font-weight: 600; font-size: 9.5px; color: #4b5563; background: #f9fafb; text-transform: uppercase; }
-        .col-nama { font-weight: 700; text-align: left; padding-left: 8px; }
-        .b { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 9.5px; font-weight: 700; min-width: 54px; }
-        .b-pagi { background: #dcfce7; color: #166534; }
-        .b-middle { background: #fef3c7; color: #92400e; }
-        .b-malam { background: #dbeafe; color: #1e40af; }
-        .b-flex { background: #f3e8ff; color: #6b21a8; }
-        .b-libur { background: #fee2e2; color: #991b1b; }
-        .b-other { background: #f3f4f6; color: #374151; }
-        .piket-section { margin-top: 16px; page-break-inside: avoid; }
-        .piket-title { font-size: 12px; font-weight: 700; color: #801502; margin-bottom: 6px; }
-        .footer { margin-top: 14px; font-size: 9.5px; color: #6b7280; text-align: right; }
-        @media print {
-          body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        }
-      </style>
-    </head>
-    <body>
-      <div class="header">
-        <div>
-          <h1>JADWAL SHIFT KERJA — MAHESA COFFEE</h1>
-          <p>Space &amp; Taste • Periode: ${tanggalList[0]} s/d ${tanggalList[tanggalList.length - 1]}</p>
-        </div>
-        <div style="text-align:right;font-size:10px;opacity:.9">
-          <div>Absensi Mahesa</div>
-          <div>Siap Share Grup WA</div>
-        </div>
-      </div>
-
-      <div class="legend">
-        <span><strong>Pagi:</strong> 08.45 – 17.00</span>
-        <span><strong>Middle (Barista):</strong> 11.00–14.00 &amp; 16.00–21.00</span>
-        <span><strong>Malam:</strong> 16.00 – 23.00</span>
-        <span><strong>Kitchen:</strong> Pagi &amp; Malam saja</span>
-        <span><strong>Sosmed:</strong> Flex</span>
-      </div>
-
-      ${weeksHtml}
-
-      <div class="piket-section">
-        <div class="piket-title">JADWAL PIKET KEBERSIHAN TOILET MAHESA COFFEE (08.45 – 09.15)</div>
-        <table>
-          <thead>
-            <tr>
-              <th style="width:40px">No</th>
-              <th style="width:100px">Tanggal</th>
-              <th style="width:70px">Hari</th>
-              <th style="width:100px">Waktu</th>
-              <th>Penanggung Jawab</th>
-              <th style="width:100px">Divisi</th>
-              <th style="width:65px">Status</th>
-            </tr>
-          </thead>
-          <tbody>${piketRows}</tbody>
-        </table>
-      </div>
-
-      <div class="footer">Dicetak dari Sistem Absensi Mahesa Coffee</div>
-      <script>window.onload = () => setTimeout(() => window.print(), 250);<\/script>
-    </body>
-    </html>
-  `);
-  win.document.close();
-}
-
     </script>
 </body>
 
