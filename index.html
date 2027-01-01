@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
@@ -569,6 +570,33 @@
         </div>
     </div>
 
+    <div id="adminJadwalKaryawanBox" class="hide space-y-4">
+  <div class="glass-card p-5 rounded-2xl space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h3 class="font-semibold text-gray-800 text-base">Jadwal Karyawan & Piket Kebersihan (Import Excel)</h3>
+        <p class="text-xs text-gray-500">Kolom: <code>tanggal</code>, <code>nama_staf</code>, <code>divisi</code>, <code>shift_nama</code>, <code>piket_toilet</code>.</p>
+      </div>
+      <button type="button" onclick="downloadTemplateJadwalExcel()" class="px-3 py-2 rounded-xl bg-gray-900 text-white text-xs font-semibold">
+        Download Template .xlsx
+      </button>
+    </div>
+    <input type="file" id="fileJadwalExcel" accept=".xlsx,.xls,.csv" onchange="previewJadwalExcel(event)"
+      class="block w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-red-800 file:text-white file:font-semibold">
+    <div id="previewJadwalTable" class="overflow-x-auto text-xs"></div>
+    <button type="button" onclick="simpanJadwalExcelKeSupabase()"
+      class="px-4 py-2.5 rounded-xl bg-red-800 hover:bg-red-900 text-white text-sm font-semibold">
+      Simpan Jadwal ke Supabase
+    </button>
+      <button type="button" onclick="exportJadwalPdfWA()"
+  class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+  Export Jadwal PDF (WA)
+</button>
+<input type="month" id="jadwalPdfPeriode"
+  class="px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white">
+  </div>
+</div>
+    
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- Daftar Nama Karyawan (Bisa Diklik) -->
         <div class="lg:col-span-5 glass-card p-4 rounded-2xl space-y-2.5">
@@ -1738,6 +1766,324 @@ if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js')
             .catch(err => console.log('SW gagal terdaftar:', err));
     });
+}
+
+// Taruh 1 blok ini tepat sebelum </body>
+let draftJadwalImport = [];
+
+function downloadTemplateJadwalExcel() {
+  if (typeof XLSX === 'undefined') return;
+  const rows = [
+    { tanggal: '2026-12-07', nama_staf: 'Febri', divisi: 'BARISTA', shift_nama: 'Malam', piket_toilet: 'YA' },
+    { tanggal: '2026-12-07', nama_staf: 'Amin', divisi: 'BARISTA', shift_nama: 'LIBUR', piket_toilet: 'TIDAK' },
+    { tanggal: '2026-12-07', nama_staf: 'Abadi', divisi: 'KITCHEN', shift_nama: 'Pagi', piket_toilet: 'TIDAK' },
+    { tanggal: '2026-12-07', nama_staf: 'Ari Kappa', divisi: 'SOSMED', shift_nama: 'Flex', piket_toilet: 'TIDAK' }
+  ];
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Jadwal');
+  XLSX.writeFile(wb, 'Template_Jadwal_Mahesa.xlsx');
+}
+
+async function previewJadwalExcel(e) {
+  const file = e.target.files?.[0];
+  if (!file || typeof XLSX === 'undefined') return;
+  const buf = await file.arrayBuffer();
+  const wb = XLSX.read(buf, { type: 'array' });
+  const ws = wb.Sheets[wb.SheetNames[0]];
+  const raw = XLSX.utils.sheet_to_json(ws, { defval: '' });
+
+  draftJadwalImport = raw
+    .map(r => ({
+      tanggal: String(r.tanggal || '').trim(),
+      nama_staf: String(r.nama_staf || '').trim(),
+      divisi: String(r.divisi || 'BARISTA').trim().toUpperCase(),
+      shift_nama: String(r.shift_nama || 'LIBUR').trim(),
+      piket_toilet: ['YA', 'YES', 'TRUE', '1'].includes(String(r.piket_toilet || '').trim().toUpperCase())
+    }))
+    .filter(r => r.tanggal && r.nama_staf);
+
+  const el = document.getElementById('previewJadwalTable');
+  if (!el) return;
+  el.innerHTML = draftJadwalImport.length
+    ? `<p class="mb-2 text-emerald-700 font-semibold">Siap diimport: ${draftJadwalImport.length} baris</p>
+       <table class="min-w-full border border-gray-200 bg-white rounded-xl overflow-hidden">
+         <thead class="bg-gray-50"><tr><th class="p-2 text-left">Tanggal</th><th class="p-2 text-left">Nama</th><th class="p-2 text-left">Divisi</th><th class="p-2 text-left">Shift</th><th class="p-2 text-left">Toilet</th></tr></thead>
+         <tbody>${draftJadwalImport.slice(0, 20).map(r => `<tr><td class="p-2 border-t">${r.tanggal}</td><td class="p-2 border-t">${r.nama_staf}</td><td class="p-2 border-t">${r.divisi}</td><td class="p-2 border-t">${r.shift_nama}</td><td class="p-2 border-t">${r.piket_toilet ? 'YA' : '-'}</td></tr>`).join('')}</tbody>
+       </table>`
+    : '<p class="text-rose-600">Tidak ada baris valid ditemukan.</p>';
+}
+
+async function simpanJadwalExcelKeSupabase() {
+  if (!draftJadwalImport.length) {
+    return Swal.fire({ icon: 'warning', title: 'Kosong', text: 'Pilih file Excel/CSV terlebih dahulu.' });
+  }
+  const { error } = await sb
+    .from('shift_schedules')
+    .upsert(draftJadwalImport, { onConflict: 'tanggal,nama_staf' });
+
+  if (error) return Swal.fire({ icon: 'error', title: 'Gagal Import', text: error.message });
+  Swal.fire({ icon: 'success', title: 'Berhasil', text: `${draftJadwalImport.length} jadwal tersimpan.`, timer: 1500, showConfirmButton: false });
+}
+
+async function cetakRekapPdfSinkronGaji(bulanVal) {
+  const periode = bulanVal || document.getElementById('gajiPeriodePicker')?.value || getNowWita().tanggal.slice(0, 7);
+  const [{ data: profiles }, { data: payrolls }] = await Promise.all([
+    sb.from('profiles').select('id, nama, username, divisi').order('nama'),
+    sb.from('payroll_records').select('*').eq('bulan_val', periode)
+  ]);
+  const mapPay = new Map((payrolls || []).map(p => [p.user_id, p]));
+  const rowsHtml = (profiles || []).map(p => {
+    const pay = mapPay.get(p.id) || {};
+    const bersih = Math.max(0, Number(pay.gapok || 0) + Number(pay.bonus || 0) - Number(pay.potongan || 0) - Number(pay.nominal_potongan_menit || 0));
+    return `<tr><td>${p.nama}</td><td>${p.divisi || '-'}</td><td>${pay.hari_kerja_efektif || 0} hr</td><td>${pay.menit_potongan || 0} mnt</td><td>${formatRupiah(bersih)}</td><td>${pay.status_bayar || 'BELUM'}</td></tr>`;
+  }).join('');
+
+  const win = window.open('', '_blank');
+  win.document.write(`
+    <html><head><title>Rekap Absen & Gaji ${periode}</title>
+    <style>body{font-family:sans-serif;padding:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;font-size:12px}th{background:#7f1d1d;color:#fff}</style></head>
+    <body><h2>Mahesa Coffee — Rekap Absen & Gaji (${periode})</h2>
+    <table><thead><tr><th>Nama</th><th>Divisi</th><th>Hari Kerja</th><th>Telat</th><th>Total Bersih</th><th>Status</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+    <script>window.onload=()=>window.print();<\/script></body></html>
+  `);
+  win.document.close();
+}
+
+async function exportJadwalPdfWA() {
+  const bulanInput = document.getElementById('jadwalPdfPeriode')?.value
+    || getNowWita().tanggal.slice(0, 7);
+
+  let data = [];
+  if (typeof draftJadwalImport !== 'undefined' && draftJadwalImport.length > 0) {
+    data = draftJadwalImport;
+  } else {
+    const [y, m] = bulanInput.split('-').map(Number);
+    const lastDay = new Date(y, m, 0).getDate();
+    const startDate = `${bulanInput}-01`;
+    const endDate = `${bulanInput}-${String(lastDay).padStart(2, '0')}`;
+
+    const { data: rows, error } = await sb
+      .from('shift_schedules')
+      .select('tanggal, nama_staf, divisi, shift_nama, piket_toilet')
+      .gte('tanggal', startDate)
+      .lte('tanggal', endDate)
+      .order('tanggal', { ascending: true });
+
+    if (error) {
+      return Swal.fire({ icon: 'error', title: 'Gagal Memuat Jadwal', text: error.message });
+    }
+    data = rows || [];
+  }
+
+  if (!data.length) {
+    return Swal.fire({
+      icon: 'warning',
+      title: 'Jadwal Kosong',
+      text: 'Upload Excel terlebih dahulu atau pastikan jadwal bulan ini sudah tersimpan di Supabase.'
+    });
+  }
+
+  // Ambil daftar tanggal unik & urutkan
+  const tanggalList = [...new Set(data.map(r => r.tanggal))].sort();
+  const piketList = data
+    .filter(r => r.piket_toilet)
+    .sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+
+  // Kelompokkan per staf + divisi
+  const stafMap = new Map();
+  data.forEach(r => {
+    const key = `${r.divisi}__${r.nama_staf}`;
+    if (!stafMap.has(key)) {
+      stafMap.set(key, { divisi: r.divisi || 'STAFF', nama: r.nama_staf, shifts: {} });
+    }
+    stafMap.get(key).shifts[r.tanggal] = r.shift_nama || '-';
+  });
+
+  const divOrder = { BARISTA: 1, KITCHEN: 2, SOSMED: 3, MANAGEMENT: 4 };
+  const stafList = [...stafMap.values()].sort((a, b) => {
+    const d1 = divOrder[String(a.divisi).toUpperCase()] || 9;
+    const d2 = divOrder[String(b.divisi).toUpperCase()] || 9;
+    return d1 !== d2 ? d1 - d2 : a.nama.localeCompare(b.nama);
+  });
+
+  // Bagi tanggal per 7 hari agar rapi di A4 Landscape
+  const chunks = [];
+  for (let i = 0; i < tanggalList.length; i += 7) {
+    chunks.push(tanggalList.slice(i, i + 7));
+  }
+
+  const namaHari = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+  const fmtTglPendek = (iso) => {
+    const d = new Date(iso + 'T00:00:00');
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    return `${dd}/${mm}<br><span style="font-weight:400;opacity:.85">(${namaHari[d.getDay()]})</span>`;
+  };
+
+  const badgeShift = (val) => {
+    const s = String(val || '-').trim();
+    const u = s.toUpperCase();
+    if (u === 'PAGI') return `<span class="b b-pagi">Pagi</span>`;
+    if (u === 'MIDDLE') return `<span class="b b-middle">Middle</span>`;
+    if (u === 'MALAM') return `<span class="b b-malam">Malam</span>`;
+    if (u === 'FLEX') return `<span class="b b-flex">Flex</span>`;
+    if (u === 'LIBUR' || u === 'OFF') return `<span class="b b-libur">LIBUR</span>`;
+    return `<span class="b b-other">${s}</span>`;
+  };
+
+  const weeksHtml = chunks.map((tglChunk, idx) => {
+    const thDates = tglChunk.map(t => `<th>${fmtTglPendek(t)}</th>`).join('');
+    const bodyRows = stafList.map(st => {
+      const tds = tglChunk.map(t => `<td>${badgeShift(st.shifts[t])}</td>`).join('');
+      return `
+        <tr>
+          <td class="col-div">${st.divisi}</td>
+          <td class="col-nama">${st.nama}</td>
+          ${tds}
+        </tr>`;
+    }).join('');
+
+    return `
+      <div class="week-block">
+        <div class="week-title">MINGGU KE-${idx + 1} (${tglChunk[0]} s/d ${tglChunk[tglChunk.length - 1]})</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:90px">Divisi</th>
+              <th style="width:120px">Nama Staf</th>
+              ${thDates}
+            </tr>
+          </thead>
+          <tbody>${bodyRows}</tbody>
+        </table>
+      </div>`;
+  }).join('');
+
+  const piketRows = piketList.length
+    ? piketList.map((p, i) => {
+        const d = new Date(p.tanggal + 'T00:00:00');
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${p.tanggal}</td>
+            <td>${namaHari[d.getDay()]}</td>
+            <td>08.45 - 09.15</td>
+            <td style="font-weight:600;text-align:left">${p.nama_staf}</td>
+            <td>${p.divisi}</td>
+            <td>☐</td>
+          </tr>`;
+      }).join('')
+    : `<tr><td colspan="7" style="color:#888;padding:10px">Belum ada jadwal piket kebersihan pada periode ini.</td></tr>`;
+
+  const win = window.open('', '_blank');
+  win.document.write(`
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="UTF-8">
+      <title>Jadwal Shift Mahesa Coffee (${bulanInput})</title>
+      <style>
+        @page { size: A4 landscape; margin: 12mm; }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { margin: 0; color: #1f2937; background: #fff; }
+        .header {
+          background: #801502;
+          color: #fff;
+          padding: 14px 20px;
+          border-radius: 10px;
+          margin-bottom: 12px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+        .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.5px; }
+        .header p { margin: 3px 0 0; font-size: 11px; opacity: 0.9; }
+        .legend {
+          background: #f9fafb;
+          border: 1px solid #e5e7eb;
+          border-radius: 8px;
+          padding: 7px 12px;
+          font-size: 10.5px;
+          margin-bottom: 12px;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        .week-block { margin-bottom: 14px; page-break-inside: avoid; }
+        .week-title {
+          font-size: 11px;
+          font-weight: 700;
+          color: #801502;
+          margin-bottom: 4px;
+          text-transform: uppercase;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+        th, td { border: 1px solid #e5e7eb; padding: 6px 5px; text-align: center; }
+        th { background: #450a0a; color: #fff; font-weight: 600; font-size: 10px; }
+        .col-div { font-weight: 600; font-size: 9.5px; color: #4b5563; background: #f9fafb; text-transform: uppercase; }
+        .col-nama { font-weight: 700; text-align: left; padding-left: 8px; }
+        .b { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 9.5px; font-weight: 700; min-width: 54px; }
+        .b-pagi { background: #dcfce7; color: #166534; }
+        .b-middle { background: #fef3c7; color: #92400e; }
+        .b-malam { background: #dbeafe; color: #1e40af; }
+        .b-flex { background: #f3e8ff; color: #6b21a8; }
+        .b-libur { background: #fee2e2; color: #991b1b; }
+        .b-other { background: #f3f4f6; color: #374151; }
+        .piket-section { margin-top: 16px; page-break-inside: avoid; }
+        .piket-title { font-size: 12px; font-weight: 700; color: #801502; margin-bottom: 6px; }
+        .footer { margin-top: 14px; font-size: 9.5px; color: #6b7280; text-align: right; }
+        @media print {
+          body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="header">
+        <div>
+          <h1>JADWAL SHIFT KERJA — MAHESA COFFEE</h1>
+          <p>Space &amp; Taste • Periode: ${tanggalList[0]} s/d ${tanggalList[tanggalList.length - 1]}</p>
+        </div>
+        <div style="text-align:right;font-size:10px;opacity:.9">
+          <div>Absensi Mahesa</div>
+          <div>Siap Share Grup WA</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><strong>Pagi:</strong> 08.45 – 17.00</span>
+        <span><strong>Middle (Barista):</strong> 11.00–14.00 &amp; 16.00–21.00</span>
+        <span><strong>Malam:</strong> 16.00 – 23.00</span>
+        <span><strong>Kitchen:</strong> Pagi &amp; Malam saja</span>
+        <span><strong>Sosmed:</strong> Flex</span>
+      </div>
+
+      ${weeksHtml}
+
+      <div class="piket-section">
+        <div class="piket-title">JADWAL PIKET KEBERSIHAN TOILET MAHESA COFFEE (08.45 – 09.15)</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40px">No</th>
+              <th style="width:100px">Tanggal</th>
+              <th style="width:70px">Hari</th>
+              <th style="width:100px">Waktu</th>
+              <th>Penanggung Jawab</th>
+              <th style="width:100px">Divisi</th>
+              <th style="width:65px">Status</th>
+            </tr>
+          </thead>
+          <tbody>${piketRows}</tbody>
+        </table>
+      </div>
+
+      <div class="footer">Dicetak dari Sistem Absensi Mahesa Coffee</div>
+      <script>window.onload = () => setTimeout(() => window.print(), 250);<\/script>
+    </body>
+    </html>
+  `);
+  win.document.close();
 }
 
     </script>
